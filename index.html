@@ -695,6 +695,6 @@ if(!S){const cv=document.createElement('canvas');document.querySelector('.closin
 
 <style>#gmProtoTag{position:fixed;left:14px;bottom:14px;z-index:2147483000;font:500 10px/1 Jost,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F4F0E9;background:rgba(36,29,24,.72);padding:8px 11px;border-radius:999px;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}</style>
 <div id="gmProtoTag">Design prototype by Jingwen Li · not the official Glowmere store</div>
-<script>(function(){if(window.top!==window){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https?:/.test(h)){e.preventDefault();e.stopPropagation();window.open(a.href,'_blank','noopener');}},true);}})();</script>
+<script>(function(){if(window.top!==window){document.addEventListener('keydown',function(e){if(e.key==='Escape'){try{parent.postMessage('gm-live-close','*')}catch(_){}}});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https?:/.test(h)){e.preventDefault();e.stopPropagation();window.open(a.href,'_blank','noopener');}},true);}})();</script>
 </body>
 </html>
