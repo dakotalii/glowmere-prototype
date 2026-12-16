@@ -85,3 +85,35 @@ function init(){
 }
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0)):setTimeout(init,0);
 })();
+
+/* Header text adapts to the photo behind it: when the area under the transparent header is light,
+   the words and logo switch to the house ink (dark brown) so they never disappear into the picture. */
+(function boot(tries){const hd=document.querySelector('header.hd');if(!hd){if(tries<60)setTimeout(()=>boot(tries+1),50);return}
+ const cache=new Map();
+ const sampler=img=>{let c=cache.get(img);if(c&&c.src===img.currentSrc)return c;
+   if(!img.complete||!img.naturalWidth)return null;
+   const w=160,h=Math.max(1,Math.round(160*img.naturalHeight/img.naturalWidth)),cv=document.createElement('canvas');cv.width=w;cv.height=h;
+   try{const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,w,h);c={src:img.currentSrc,w,h,d:g.getImageData(0,0,w,h).data}}catch(e){c={src:img.currentSrc,bad:1}}
+   cache.set(img,c);return c};
+ const lum=(img,x,y)=>{const c=sampler(img);if(!c||c.bad)return null;const r=img.getBoundingClientRect(),cs=getComputedStyle(img);
+   const nw=img.naturalWidth,nh=img.naturalHeight,fit=cs.objectFit;
+   let s=fit==='contain'?Math.min(r.width/nw,r.height/nh):fit==='cover'?Math.max(r.width/nw,r.height/nh):null;
+   let dw,dh,ox,oy;if(s===null){dw=r.width;dh=r.height;ox=oy=0}else{dw=nw*s;dh=nh*s;const p=cs.objectPosition.split(' ').map(v=>parseFloat(v)/100);ox=(r.width-dw)*(isNaN(p[0])?.5:p[0]);oy=(r.height-dh)*(isNaN(p[1])?.5:p[1])}
+   const u=(x-r.left-ox)/dw,v=(y-r.top-oy)/dh;if(u<0||u>1||v<0||v>1)return null;
+   const i=(Math.min(c.h-1,Math.floor(v*c.h))*c.w+Math.min(c.w-1,Math.floor(u*c.w)))*4,d=c.d;
+   return (0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])/255};
+ const transparent=()=>{const b=getComputedStyle(hd).backgroundColor;const m=b.match(/rgba?\(([^)]+)\)/);if(!m)return true;const a=m[1].split(',');return a.length===4&&parseFloat(a[3])<.5};
+ let on=false,raf=0;
+ /* elementsFromPoint skips images with pointer-events:none, so look at the large photos directly */
+ const pick=(x,y)=>{let best=null,ba=0;for(const im of document.querySelectorAll('img')){if(hd.contains(im))continue;const r=im.getBoundingClientRect();if(r.width<300||x<r.left||x>r.right||y<r.top||y>r.bottom)continue;const cs=getComputedStyle(im);if(cs.visibility==='hidden'||+cs.opacity<.3)continue;const a=r.width*r.height;if(a>ba){ba=a;best=im}}return best};
+ const zones={l:[.04,.08,.12,.16,.2,.24],c:[.44,.47,.5,.53,.56],r:[.76,.8,.84,.88,.92,.96]};const st={l:false,c:false,r:false};
+ const check=()=>{raf=0;const tr=transparent();const hr=hd.getBoundingClientRect(),y=hr.top+hr.height/2;
+   for(const k in zones){let sum=0,n=0;if(tr)for(const f of zones[k]){const x=f*innerWidth,img=pick(x,y);if(!img)continue;const L=lum(img,x,y);if(L!=null){sum+=L;n++}}
+     const avg=n?sum/n:0,next=tr&&n?(st[k]?avg>.55:avg>.62):false;if(next!==st[k]){st[k]=next;hd.classList.toggle('onlight-'+k,next)}}
+   hd.classList.toggle('onlight',st.l&&st.c&&st.r)};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(check)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);
+ document.addEventListener('load',e=>{if(e.target.tagName==='IMG')req()},true);
+ new MutationObserver(req).observe(hd,{attributes:true,attributeFilter:['class']});
+ setTimeout(req,300);setTimeout(req,1200);req();
+})(0);

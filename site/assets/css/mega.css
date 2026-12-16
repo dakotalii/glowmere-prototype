@@ -110,3 +110,11 @@ header.hd .nav a:hover::after,header.hd .nav a:focus-visible::after,header.hd .n
 /* photos breathe on hover: a slow, slight zoom */
 .ci img,.gi img,.pi img,.mtile .mega-im img,.mega-feat .mega-im img,.ab-img img,.pt-look img{transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
 .c:hover .ci img,a:hover>.gi img,.p:hover .pi img,.mtile:hover .mega-im img,.mega-feat:hover .mega-im img{transform:scale(1.035)}
+/* light photo behind a transparent header → house ink */
+header.hd.onlight{color:var(--ink)!important}
+header.hd.onlight .logo img{filter:none!important}
+header.hd.onlight .nav a::after{background:var(--ink)!important}
+header.hd.onlight-l .nav:not(.r){color:var(--ink)!important}
+header.hd.onlight-r .nav.r{color:var(--ink)!important}
+header.hd.onlight-c .logo img{filter:none!important}
+header.hd.onlight-l .nav:not(.r) a::after,header.hd.onlight-r .nav.r a::after{background:var(--ink)!important}
