@@ -60,7 +60,7 @@ function build(k){
 function init(){
   const hd=document.querySelector('header.hd');if(!hd||hd.dataset.mega)return;hd.dataset.mega=1;
   const links=[...hd.querySelectorAll('.nav a')].filter(keyOf);if(!links.length)return;
-  const wrap=document.createElement('div');wrap.className='mega-wrap';document.body.appendChild(wrap);const pin=()=>{wrap.style.top=Math.round(hd.getBoundingClientRect().bottom)+'px'};pin();addEventListener('resize',pin);
+  const wrap=document.createElement('div');wrap.className='mega-wrap';document.documentElement.appendChild(wrap);const pin=()=>{wrap.style.cssText='position:fixed;left:0;right:0;z-index:39;margin:0;transform:none;top:'+Math.max(0,Math.round(hd.getBoundingClientRect().bottom))+'px'};pin();addEventListener('resize',pin);
   const panels={};let open=null,tIn=0,tOut=0;
   const show=k=>{clearTimeout(tOut);if(open===k)return;Object.values(panels).forEach(p=>{p.hidden=true;p.classList.remove('on')});
     const p=panels[k]||(panels[k]=wrap.appendChild(MENU[k]?build(k):special(k)));if(p._open)p._open();pin();p.hidden=false;requestAnimationFrame(()=>p.classList.add('on'));

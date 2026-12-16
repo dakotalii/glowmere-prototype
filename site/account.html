@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="assets/css/gm.css">
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/gm.js"></script>
-<link rel="stylesheet" href="assets/css/mega.css">
+<link rel="stylesheet" href="assets/css/mega.css?v=3">
 </head>
 <body>
 <main>
@@ -29,5 +29,5 @@
 </main>
 <script>document.addEventListener('DOMContentLoaded',()=>{const{$,$$}=GM;
 {const b=$('#acctbox'),up=$('#up'),inn=$('#in');const fit=()=>{const h1=up.hidden,h2=inn.hidden;up.hidden=false;inn.hidden=true;b.style.minHeight='';const h=b.offsetHeight;up.hidden=h1;inn.hidden=h2;b.style.minHeight=h+'px'};fit();addEventListener('resize',fit);}$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#in').hidden=t.dataset.t!=='in';$('#up').hidden=t.dataset.t!=='up'});$$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();GM.toast('Design preview — accounts work on the live store.')})})</script>
-<script src="assets/js/mega.js"></script>
+<script src="assets/js/mega.js?v=3"></script>
 </body></html>
