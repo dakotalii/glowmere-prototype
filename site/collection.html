@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="assets/css/gm.css">
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/gm.js"></script>
+<link rel="stylesheet" href="assets/css/mega.css">
 </head>
 <body data-over="1">
 <main>
@@ -48,6 +49,8 @@ const st={z:new Set(),fr:new Set(),ser:new Set(),t:new Set(),sort:'series'};
 $$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(p=>Array.isArray(p[k])?p[k]:[p[k]]))];
   o.innerHTML=vals.map(v=>`<button class="chip" data-v="${v}">${(LB[k]||{})[v]||v}</button>`).join('');
   $$('button',o).forEach(b=>b.onclick=()=>{st[k].has(b.dataset.v)?st[k].delete(b.dataset.v):st[k].add(b.dataset.v);b.classList.toggle('on');draw()})});
+// filters preset from the menu links, e.g. ?ser=brushed or ?t=Scarf,Shawl
+['ser','t','fr','z'].forEach(k=>{const v=qs(k);if(!v)return;v.split(',').forEach(x=>{st[k].add(x);$$(`.opts[data-k="${k}"] .chip`).forEach(b=>{if(b.dataset.v===x)b.classList.add('on')})})});
 {const f=$('#filters'),t=$('#ftog');let y0=0;
  const close=()=>{f.hidden=true;t.setAttribute('aria-expanded',false)};
  t.onclick=e=>{e.stopPropagation();f.hidden=!f.hidden;t.setAttribute('aria-expanded',!f.hidden);y0=scrollY};
@@ -76,4 +79,5 @@ function draw(){
 draw();
 });
 </script>
+<script src="assets/js/mega.js"></script>
 </body></html>

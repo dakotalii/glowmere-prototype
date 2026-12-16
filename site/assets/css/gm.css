@@ -913,3 +913,10 @@ body{background:var(--bg)}
 .setp b{font-weight:400;color:var(--ink)}
 .setnote{margin:-8px 0 var(--s2);font:400 12px/1.4 var(--sans);letter-spacing:.04em;color:var(--mute);text-align:right}
 .singles .head{margin-bottom:var(--s3)}
+/* one size for uppercase labels: hero tags, section kickers, "See more", buttons */
+.film .tag h1,.film .tag h2{font-size:13px!important;letter-spacing:.16em!important}
+.film .tag{padding:16px 28px}
+.cap .lb,.seemore{font-size:13px!important;letter-spacing:.16em!important}
+/* gift set: price block and buttons kept to a product-page width instead of spanning the column */
+.edit>div:first-child{max-width:420px}
+.edit .setbtn{width:100%}
