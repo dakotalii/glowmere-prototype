@@ -727,3 +727,4 @@ main>section:last-child:has(> .s3)+*{}
 .s3 p{max-width:360px;font-size:18px}
 .s3 .lb{margin-bottom:20px}
 @media (max-width:760px){.s3{padding:72px var(--g)!important}}
+.s3 p{max-width:300px}
