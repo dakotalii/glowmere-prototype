@@ -709,3 +709,6 @@ html{overflow-x:hidden}
 .sortbtn,.sortmenu,.seemore{border-width:.5px!important}
 .sortmenu{border-top:0!important}
 .sortbtn[aria-expanded="true"]{border-bottom-width:.5px!important}
+/* menu as a column of cells: a hairline between every option */
+.sortmenu{padding:0!important}
+.sortmenu li{padding:13px 14px!important;border-top:.5px solid var(--frame)}
