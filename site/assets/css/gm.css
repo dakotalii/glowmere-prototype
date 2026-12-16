@@ -920,3 +920,5 @@ body{background:var(--bg)}
 /* gift set: price block and buttons kept to a product-page width instead of spanning the column */
 .edit>div:first-child{max-width:420px}
 .edit .setbtn{width:100%}
+/* gallery arrows: disabled keeps the same white tile, only the arrow greys */
+.galnav button:disabled{opacity:1!important;background:#fff!important;color:#c9c3bd!important;cursor:default}
