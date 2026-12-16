@@ -851,3 +851,15 @@ body{background:var(--bg)}
 .kv div:last-child{border-bottom:1px solid var(--line)}
 .kv dt,.kv dd{margin:0;font-size:13px}
 .kv dt{color:var(--mute)}
+/* fit scale */
+.fitscale{margin:8px 0 20px}
+.fitscale .bar{position:relative;display:block;height:1px;background:var(--line);margin:14px 0 12px}
+.fitscale .bar::before,.fitscale .bar::after{content:"";position:absolute;top:-5px;width:1px;height:11px;background:var(--line)}
+.fitscale .bar::before{left:0}.fitscale .bar::after{right:0}
+.fitscale .bar i{position:absolute;top:-10px;width:1px;height:21px;background:var(--ink);transform:translateX(-.5px)}
+.fitscale .lbls{display:flex;justify-content:space-between;font:400 12px/1 var(--sans);letter-spacing:.02em;color:var(--mute)}
+.fitscale .lbls em{font-style:normal}
+.fitscale .lbls em.on{color:var(--ink)}
+.fitlink{margin-left:auto;background:none;border:0;padding:0 0 2px;border-bottom:1px solid currentColor;color:var(--mute);cursor:pointer}
+.fitlink:hover{color:var(--ink)}
+#szw .row{display:flex;align-items:baseline}

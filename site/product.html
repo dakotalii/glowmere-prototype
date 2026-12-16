@@ -72,6 +72,12 @@ $$('#sw button').forEach(b=>{b.onclick=()=>{$$('#sw button').forEach(x=>x.classL
 if(p.sz){$('#szn').textContent=size;$('#sz').innerHTML=p.sz.map((s,i)=>`<button class="${i?'':'on'}" data-s="${s}">${s}</button>`).join('');
   $$('#sz button').forEach(b=>b.onclick=()=>{$$('#sz button').forEach(x=>x.classList.toggle('on',x===b));size=b.dataset.s;$('#szn').textContent=size});}
 else $('#szw').remove();
+// size & fit panel (Reformation-style scale) — only for pieces that come in sizes. Placeholder reading until real fit data exists.
+if(p.sz){const acc=$('.acc'),d=document.createElement('details');d.open=true;
+ d.innerHTML=`<summary>Size &amp; fit</summary><div class="ab"><div class="fitscale" role="img" aria-label="Fit: true to size"><span class="bar"><i style="left:50%"></i></span><span class="lbls"><em>Runs small</em><em class="on">True to size</em><em>Runs large</em></span></div><p>This style runs true to size.</p><dl class="kv"><div><dt>Available sizes</dt><dd>${p.sz.join(' · ')}</dd></div></dl></div>`;
+ acc.prepend(d);acc.querySelectorAll('details')[1].open=false;
+ const row=$('#szw .row'),a=document.createElement('button');a.type='button';a.className='lb fitlink';a.textContent='Size & fit';row.append(a);
+ a.onclick=()=>{if(!d.open)d.querySelector('summary').click();const info=$('.info');info.scrollTo({top:d.offsetTop-80,behavior:'smooth'})};}
 $('.wrapopt').onclick=e=>{e.preventDefault();wrap=!wrap;$('#wraplb').textContent=wrap?'Added':'Add'};
 $('#add').onclick=()=>{bag.add(p.id,color,size,1,wrap);GM.openPanel('bag')};
 $('#buy').onclick=()=>{bag.add(p.id,color,size,1,wrap);location.href='bag.html'};
