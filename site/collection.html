@@ -15,7 +15,8 @@
   <div class="coll-bar">
     <div class="l"><button class="lb more" id="ftog" aria-expanded="false">Filters <span id="fcount"></span></button></div>
     <div class="r"><span class="lb count" id="cnt"></span>
-      <label class="lb">Sort by:&nbsp;<select id="sort"><option value="series">Cashmere series</option><option value="new">New In</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label></div>
+      <div class="sortw"><span class="lb">Sort by:</span><button class="lb sortbtn" id="sortbtn" aria-haspopup="listbox" aria-expanded="false"><span id="sortlbl">Cashmere series</span><svg viewBox="0 0 12 12"><path d="M2 4.5l4 3.5 4-3.5"/></svg></button>
+        <ul class="sortmenu" id="sortmenu" role="listbox" hidden><li role="option" data-v="series" class="on">Cashmere series</li><li role="option" data-v="new">New In</li><li role="option" data-v="lo">Price: low to high</li><li role="option" data-v="hi">Price: high to low</li></ul></div></div>
   </div>
   <div class="filters" id="filters" hidden>
     <div><span class="lb">Head to Toe</span><div class="opts" data-k="z"></div></div>
@@ -48,7 +49,10 @@ $$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(
   o.innerHTML=vals.map(v=>`<button class="chip" data-v="${v}">${(LB[k]||{})[v]||v}</button>`).join('');
   $$('button',o).forEach(b=>b.onclick=()=>{st[k].has(b.dataset.v)?st[k].delete(b.dataset.v):st[k].add(b.dataset.v);b.classList.toggle('on');draw()})});
 $('#ftog').onclick=()=>{const f=$('#filters');f.hidden=!f.hidden;$('#ftog').setAttribute('aria-expanded',!f.hidden)};
-$('#sort').onchange=e=>{st.sort=e.target.value;draw()};
+{const b=$('#sortbtn'),m=$('#sortmenu');
+ b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};
+ $$('li',m).forEach(li=>li.onclick=()=>{$$('li',m).forEach(x=>x.classList.toggle('on',x===li));$('#sortlbl').textContent=li.textContent;st.sort=li.dataset.v;m.hidden=true;b.setAttribute('aria-expanded',false);draw()});
+ document.addEventListener('click',()=>{m.hidden=true;b.setAttribute('aria-expanded',false)});}
 const ok=(k,p)=>!st[k].size||(Array.isArray(p[k])?p[k].some(v=>st[k].has(v)):st[k].has(p[k]));
 const order=Object.keys(P);
 let limit=12;

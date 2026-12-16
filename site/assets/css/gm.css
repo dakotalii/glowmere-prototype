@@ -669,3 +669,15 @@ main>.coll-bar+.filters+section{margin-top:var(--s2)!important}
 .seemore{font-size:14px!important;letter-spacing:.1em;color:var(--ink);padding:14px 24px;border:0;background:none;cursor:pointer}
 .seemore:hover{opacity:.6}
 html{overflow-x:hidden}
+/* thin-outline, transparent controls */
+.seemore{border:1px solid var(--ink)!important;background:transparent!important;padding:15px 36px!important;font-size:12px!important;letter-spacing:.14em}
+.seemore:hover{opacity:1;background:transparent!important;border-color:var(--mute)!important;color:var(--mute)}
+.sortw{position:relative;display:flex;align-items:center;gap:10px}
+.sortbtn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-width:210px;height:36px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.sortbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1}
+.sortbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sortmenu{position:absolute;right:0;top:calc(100% - 1px);min-width:210px;list-style:none;border:1px solid var(--ink);background:transparent;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:40;padding:6px 0}
+.sortmenu[hidden]{display:none}
+.sortmenu li{font:400 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:11px 14px;cursor:pointer;color:var(--mute)}
+.sortmenu li:hover,.sortmenu li.on{color:var(--ink)}
+.sortmenu li.on::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border-radius:50%;background:var(--ink);vertical-align:2px}
