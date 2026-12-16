@@ -681,3 +681,7 @@ html{overflow-x:hidden}
 .sortmenu li{font:400 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:11px 14px;cursor:pointer;color:var(--mute)}
 .sortmenu li:hover,.sortmenu li.on{color:var(--ink)}
 .sortmenu li.on::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border-radius:50%;background:var(--ink);vertical-align:2px}
+/* one outline language: 1px ink, square corners, page-coloured fill */
+.sortmenu{background:var(--bg)!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+.sortbtn,.seemore,.sortmenu,.btn{border-radius:0;border-width:1px;border-color:var(--ink)}
+.sortbtn,.seemore{background:var(--bg)!important}
