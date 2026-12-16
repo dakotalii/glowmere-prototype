@@ -1014,3 +1014,4 @@ body{background:var(--bg)}
 .drawer .dco{background:var(--bg)!important;color:var(--ink)!important;border:.5px solid var(--frame)!important}
 .drawer .dco:hover{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
 .empty,.empty p{font:400 15px/1.6 var(--sans)!important;color:var(--ink-2)}
+#lines .lede{font:400 15px/1.6 var(--sans)!important;color:var(--ink-2)}
