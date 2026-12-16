@@ -9,7 +9,7 @@
 <body>
 <main>
   <section class="pdp">
-    <div class="gal" id="gal"></div>
+    <div class="galw"><div class="gal" id="gal"></div><div class="galnav"><button class="lb" id="gp" aria-label="Previous image">‹</button><span class="lb" id="gc"></span><button class="lb" id="gn" aria-label="Next image">›</button></div></div>
     <div class="info">
       <span class="lb crumbs" id="crumb"></span>
       <h1 id="pn"></h1>
@@ -52,7 +52,13 @@ $('#desc').textContent=p.d;
 $('#craft').textContent=`Brushed cashmere is gently raised after knitting to release a soft halo of fine fibres. This finishing process creates ${p.n} — ${p.s}’s airy, exceptionally soft texture while preserving cashmere’s natural warmth and lightness.`;
 
 const ims=p.im;
-$('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s"${i===0?' style="grid-column:span 2"':''}>${s?`<img src="${I+s}" alt="${i?'':p.n+' — '+p.s}">`:media(p)}</div>`).join('');
+$('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img src="${I+s}" alt="${i?'':p.n+' — '+p.s}">`:media(p)}</div>`).join('');
+{const g=$('#gal'),n=g.children.length,cnt=()=>Math.round(g.scrollLeft/g.clientWidth)+1;
+ const upd=()=>{$('#gc').textContent=cnt()+' / '+n};upd();g.addEventListener('scroll',upd,{passive:true});
+ const go=d=>g.scrollTo({left:(cnt()-1+d)*g.clientWidth,behavior:'smooth'});
+ $('#gp').onclick=()=>go(-1);$('#gn').onclick=()=>go(1);
+ addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+ if(n<2)$('.galnav').hidden=true;}
 
 let color=p.c[0], size=p.sz?p.sz[0]:null, wrap=false;
 $('#sw').innerHTML=p.c.map((c,i)=>`<button class="${i?'':'on'}" style="background:${C[c]||'#ccc'}" aria-label="${c}" data-c="${c}"></button>`).join('');

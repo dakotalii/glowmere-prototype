@@ -607,3 +607,15 @@ section.sec:has(> .grid) .head{padding:0 var(--g)}
 .gal .s:only-child{grid-column:span 2!important;max-width:60%}
 .pdp+section{padding-top:var(--band)}
 @media (max-width:760px){.gal .s:only-child{max-width:none}}
+/* ===== product page, final: two equal halves ===== */
+.pdp{grid-template-columns:1fr 1fr;gap:0;padding:72px 0 0;align-items:start}
+.galw{position:sticky;top:72px;height:calc(100vh - 72px);min-height:520px;background:#EFEBE5}
+.gal{display:flex;gap:0;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;grid-template-columns:none}
+.gal::-webkit-scrollbar{display:none}
+.gal .s{flex:0 0 100%;min-width:0;height:100%;aspect-ratio:auto;max-width:none!important;scroll-snap-align:start;background:#EFEBE5}
+.galnav{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center;align-items:center;gap:20px}
+.galnav button{width:36px;height:36px;background:#fff;font-size:16px;letter-spacing:0}
+.galnav span{background:#fff;padding:10px 14px}
+.galnav[hidden]{display:none}
+.info{position:static;width:min(420px,100%);margin:0 auto;padding:var(--s3) var(--g) var(--band)}
+@media (max-width:760px){.pdp{grid-template-columns:1fr;padding-top:60px}.galw{position:relative;top:0;height:75vh;min-height:0}.info{width:auto;padding:var(--s3) var(--g)}}
