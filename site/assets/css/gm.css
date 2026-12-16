@@ -900,3 +900,5 @@ body{background:var(--bg)}
 .fitlink{font-size:12px!important}
 .ddbtn span:empty::before{content:"Select";color:var(--mute)}
 .info .ddw.open{z-index:5}
+.gift-img figure{margin-top:0;margin-bottom:0}
+.gift-img .ab-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
