@@ -9,12 +9,12 @@
 <body data-over="1">
 <main>
   <section class="film"><img id="gfi" src="assets/img/house-arrival.jpg" alt=""><i class="shade"></i>
-    <div class="ttl"><div><span class="lb" id="gk"></span><h1 id="gt" style="margin-top:12px"></h1><p id="gd"></p></div></div>
+    <div class="ttl"><div><span class="lb" id="gk"></span><h1 id="gt" style="margin-top:var(--s2)"></h1><p id="gd"></p></div></div>
   </section>
 
   <section class="giftnote">
     <div class="ph-img"><img src="assets/img/gift-hand.jpg" alt="A hand holding a wrapped gift tied with red ribbon" style="object-position:50% 45%"></div>
-    <div class="txt"><span class="lb mute">A thoughtful finishing touch</span><h2 style="margin:12px 0 14px">Made personal, given with care.</h2>
+    <div class="txt"><span class="lb mute">A thoughtful finishing touch</span><h2 style="margin:var(--s2) 0 var(--s2)">Made personal, given with care.</h2>
       <p class="lede">Choose complimentary gift wrapping and add a personal message with a greeting card. Select your gift options on the product page, and bring together pieces in colours they will love.</p></div>
   </section>
 
@@ -22,16 +22,16 @@
 
   <section class="sec narrow" style="text-align:center;padding-top:40px">
     <span class="lb mute">Thoughtfully paired</span>
-    <h2 style="margin:12px 0 14px">A little collection, just for them.</h2>
+    <h2 style="margin:var(--s2) 0 var(--s2)">A little collection, just for them.</h2>
     <p class="lede">Explore pieces that work beautifully together. Choose a colour and size for each piece, then add the three-piece edit to your bag together.</p>
   </section>
 
-  <section class="sec" style="padding-top:56px">
+  <section class="sec">
     <div class="gift-tabs tabs" style="justify-content:center;border:0"><button class="tab on" data-w="her">Gifts for her</button><button class="tab" data-w="him">Gifts for him</button></div>
     <div id="edits"></div>
   </section>
 
-  <section class="sec" id="close" style="text-align:center"><p class="serif" style="font-size:20px" id="cl"></p><a class="more lb" style="margin-top:20px" href="collection.html?c=all-gifts">Explore the gift edit</a></section>
+  <section class="sec" id="close" style="text-align:center"><p class="serif" style="font-size:20px" id="cl"></p><a class="more lb" style="margin-top:var(--s2)" href="collection.html?c=all-gifts">Explore the gift edit</a></section>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -58,7 +58,7 @@ function draw(w){
     return `<div class="edit rv"><div><h3>${e[0]}</h3><p class="lede">${e[1]}</p>
       <div class="sum"><span class="lb">Total for three pieces:</span><span class="serif" style="font-size:20px">$${tot.toFixed(2)}</span></div>
       <button class="btn solid wide" data-set="${i}">Add all three to bag</button>
-      <button class="btn wide" style="margin-top:8px" data-buy="${i}">Buy all three now</button></div>
+      <button class="btn wide" style="margin-top:var(--s1)" data-buy="${i}">Buy all three now</button></div>
       <div class="trio">${ps.map(p=>`<div><a class="p" href="product.html?p=${p.id}"><span class="pi">${media(p)}</span><span class="pn">${p.n}</span><span class="ps">${p.s}</span><span class="pp">$${p.pr.toFixed(2)}</span></a>
         <select aria-label="${p.n} colour" data-id="${p.id}">${p.c.map(c=>`<option>${c}</option>`).join('')}</select>${p.sz?`<select aria-label="${p.n} size" data-sz="${p.id}">${p.sz.map(s=>`<option>${s}</option>`).join('')}</select>`:''}</div>`).join('')}</div></div>`}).join('');
   const addSet=box=>$$('select[data-id]',box).forEach(s=>{const id=s.dataset.id,sz=$(`select[data-sz="${id}"]`,box);bag.add(id,s.value,sz?sz.value:null,1,false)});

@@ -9,41 +9,41 @@
 <body>
 <main>
   <section class="gc">
-    <div class="gc-stage"><div class="gcard"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/img/logo.png" alt="Glowmere"><span class="lb" style="font-size:9px">Digital gift card</span></div><div><div class="mute serif" style="font-size:14px;margin-bottom:6px">Made to be felt</div><div class="v" id="gv">€150</div></div></div></div>
+    <div class="gc-stage"><div class="gcard"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/img/logo.png" alt="Glowmere"><span class="lb" style="font-size:9px">Digital gift card</span></div><div><div class="mute serif" style="font-size:14px;margin-bottom:var(--s1)">Made to be felt</div><div class="v" id="gv">€150</div></div></div></div>
     <div>
       <span class="lb mute">01 — The digital gift card</span>
-      <h1 style="margin:12px 0 12px">A gift, chosen by them.</h1>
+      <h1 style="margin:var(--s2) 0 var(--s2)">A gift, chosen by them.</h1>
       <p class="lede">The card is delivered by email and can be used for any Glowmere piece online. It is valid for 24 months from the date of delivery.</p>
 
-      <div class="form" style="margin-top:40px">
+      <div class="form" style="margin-top:var(--s3)">
         <span class="lb mute">02 — Write a personal message</span>
         <div class="pair"><label class="field"><span>Recipient’s first name</span><input id="fn"></label><label class="field"><span>Recipient’s last name</span><input id="ln"></label></div>
         <label class="field"><span>Your message</span><textarea id="m" maxlength="200" rows="2"></textarea></label>
         <span class="mute" style="font-size:12px" id="mc">200 characters remaining</span>
       </div>
 
-      <div class="form" style="margin-top:36px">
+      <div class="form" style="margin-top:var(--s3)">
         <span class="lb mute">03 — Choose when it arrives</span>
         <p class="mute">Send it directly to the recipient, or receive it yourself to deliver personally.</p>
-        <div class="seg" style="margin-top:6px;justify-self:start" id="to"><button class="on">Send to recipient</button><button>Send to myself</button></div>
+        <div class="seg" style="margin-top:var(--s1);justify-self:start" id="to"><button class="on">Send to recipient</button><button>Send to myself</button></div>
         <label class="field" id="re"><span>Recipient’s email address</span><input type="email"></label>
-        <label class="check" style="margin-top:12px"><input type="radio" name="w" checked><span>Send the digital gift card immediately</span></label>
+        <label class="check" style="margin-top:var(--s2)"><input type="radio" name="w" checked><span>Send the digital gift card immediately</span></label>
         <label class="check"><input type="radio" name="w" id="dsel"><span>Select a delivery date</span></label>
         <label class="field" id="dt" hidden><span>Delivery date</span><input type="date"></label>
       </div>
 
-      <div style="margin-top:36px"><span class="lb mute">04 — Choose the value</span>
-        <div class="vals" id="vals" style="margin-top:14px"></div>
+      <div style="margin-top:var(--s3)"><span class="lb mute">04 — Choose the value</span>
+        <div class="vals" id="vals" style="margin-top:var(--s2)"></div>
         <label class="field"><span>€ Custom gift card value</span><input type="number" min="25" max="1000" id="cv"></label>
-        <p class="mute" style="font-size:12px;margin-top:8px">Choose between €25 and €1,000. Gift cards are non-refundable and cannot be exchanged for cash.</p></div>
+        <p class="mute" style="font-size:12px;margin-top:var(--s1)">Choose between €25 and €1,000. Gift cards are non-refundable and cannot be exchanged for cash.</p></div>
 
-      <div class="form" style="margin-top:36px">
+      <div class="form" style="margin-top:var(--s3)">
         <span class="lb mute">05 — Complete your order</span>
         <div class="pair"><label class="field"><span>Your first name</span><input></label><label class="field"><span>Your last name</span><input></label></div>
         <div class="pair"><label class="field"><span>Your email address</span><input type="email"></label><label class="field"><span>Confirm your email address</span><input type="email"></label></div>
-        <label class="check" style="margin-top:14px"><input type="checkbox"><span>I accept the Gift Card Terms and Conditions and understand that delivery is digital.</span></label>
+        <label class="check" style="margin-top:var(--s2)"><input type="checkbox"><span>I accept the Gift Card Terms and Conditions and understand that delivery is digital.</span></label>
       </div>
-      <button class="btn solid wide" style="margin-top:28px" id="add">Proceed to payment · <span id="bv">€150</span></button>
+      <button class="btn solid wide" style="margin-top:var(--s3)" id="add">Proceed to payment · <span id="bv">€150</span></button>
     </div>
   </section>
 </main>

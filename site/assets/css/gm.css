@@ -69,7 +69,7 @@ main{display:block}
 /* section rhythm */
 .sec{padding:96px var(--g) 0}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
-.narrow{max-width:720px;margin:0 auto}
+.narrow{max-width:720px;margin-left:auto;margin-right:auto}
 .crumbs{display:flex;gap:10px;color:var(--mute)}
 .crumbs a:hover{color:var(--ink)}
 .crumbs span+span::before{content:"/";margin-right:10px;opacity:.5}
@@ -468,3 +468,55 @@ h3{font-size:17px}
 .duo.flip .im{order:2}
 .steps li{border:0!important}
 @media (max-width:760px){.duo{grid-template-columns:1fr;min-height:0}.duo .im{height:80vh}.duo.flip .im{order:0}.duo .tx{padding:56px var(--g) 0}}
+
+/* ===== Spacing system — the only values used between and inside sections =====
+   --s1  8px   title ↔ text
+   --s2 16px   image ↔ caption, text ↔ link
+   --s3 48px   section heading ↔ content
+   --s4 160px  section ↔ section (96px on phones)
+   --top       first block on pages without a hero (header + s4/2) */
+:root{--s1:8px;--s2:16px;--s3:48px;--s4:160px;--top:calc(72px + 96px);--gut:24px}
+@media (max-width:760px){:root{--s4:96px;--top:calc(60px + 56px);--gut:12px}}
+main>section,main>div{margin-top:var(--s4)}
+main>section:first-child{margin-top:0}
+main>.coll-bar,main>.filters{margin-top:0}
+.coll-bar+.filters+section{margin-top:var(--s3)}
+main>.film+.film,main>.film+.duo,main>.duo+.film{margin-top:var(--s1)}
+.sec{padding-top:0}
+.pdp,.two,.bag,.policy,.gc{padding-top:var(--top)}
+main>section.sec:first-child{padding-top:var(--top)}
+.head{margin-bottom:var(--s3)}
+.grid,.map3,.halo,.trio{gap:var(--s3) var(--gut)}
+.grid{row-gap:72px}
+.map3 h3,.halo h3,.map3 .lb,.halo .lb{margin-top:var(--s2)}
+.map3 h3+p,.halo h3+p,.map3 .lb+h3{margin-top:var(--s1)}
+.map3 .more,.halo .more{margin-top:var(--s2)}
+.lede+.more,.lede+.lede,p+.more{margin-top:var(--s2)}
+.film .ttl{bottom:var(--s3)}
+.duo .tx>*+*{margin-top:var(--s2)}
+.edit{padding:0;margin-top:var(--s4)}
+.edit:first-child{margin-top:var(--s3)}
+.giftnote{padding-top:0}
+.giftnote .txt{margin-top:var(--s3)}
+.s3>div{padding:0 var(--gut)}
+/* one gap between every section, no exceptions */
+main>.film+.film,main>.film+.duo,main>.duo+.film{margin-top:var(--s4)}
+/* split blocks sit on the same side margins as every grid */
+.duo{padding:0 var(--g);gap:var(--gut);min-height:0}
+.duo .im{height:auto;min-height:0;aspect-ratio:4/5}
+.duo .tx{padding:0 clamp(24px,5vw,96px)}
+/* every card in a row is built the same way */
+.map3>*{display:flex;flex-direction:column;align-items:flex-start}
+.map3>* .frame{align-self:stretch}
+.map3 .lb{margin-top:var(--s2)}
+.map3 .lb+h3{margin-top:var(--s1)}
+.map3 .frame+h3{margin-top:var(--s2)}
+.map3 h3+p{margin-top:var(--s1)}
+.map3 p+.more{margin-top:var(--s2)}
+.head{justify-content:center;text-align:center}
+@media (max-width:760px){.duo{padding:0 var(--g)}}
+.steps{gap:var(--gut)}
+.steps li{padding:0!important}
+.steps h3{margin:var(--s2) 0 var(--s1)}
+.narrow{text-align:center}
+.narrow .lede{margin-left:auto;margin-right:auto}

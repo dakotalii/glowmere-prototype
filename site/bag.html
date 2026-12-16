@@ -9,12 +9,12 @@
 <body>
 <main>
   <section class="bag">
-    <div><h1 style="margin-bottom:8px">Shopping cart</h1><div id="lines"></div></div>
+    <div><h1 style="margin-bottom:var(--s1)">Shopping cart</h1><div id="lines"></div></div>
     <aside class="sumbox" id="sum">
       <div class="row"><span>Subtotal</span><span id="st"></span></div>
       <div class="row tot"><span>Total</span><span id="tt"></span></div>
-      <button class="btn solid wide" style="margin-top:20px" id="co">Checkout</button>
-      <p class="mute" style="font-size:12px;margin-top:14px">Shipping and returns follow our store policies.</p>
+      <button class="btn solid wide" style="margin-top:var(--s2)" id="co">Checkout</button>
+      <p class="mute" style="font-size:12px;margin-top:var(--s2)">Shipping and returns follow our store policies.</p>
     </aside>
   </section>
 </main>
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 const {$,money,bag,lineItem,bindQty}=GM;
 function draw(){
   const it=bag.items(),t=bag.total();
-  $('#lines').innerHTML=it.length?it.map(x=>lineItem(x)).join(''):`<p class="lede" style="margin-top:12px">Your shopping bag,<br>is still empty</p><a class="more lb" style="margin-top:22px" href="collection.html?c=all">Discover the collections</a>`;
+  $('#lines').innerHTML=it.length?it.map(x=>lineItem(x)).join(''):`<p class="lede" style="margin-top:var(--s2)">Your shopping bag,<br>is still empty</p><a class="more lb" style="margin-top:var(--s2)" href="collection.html?c=all">Discover the collections</a>`;
   bindQty($('#lines'));
   $('#sum').hidden=!it.length;
   $('#st').textContent=money(t);$('#tt').textContent=money(t);
