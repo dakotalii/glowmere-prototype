@@ -40,7 +40,7 @@ const {P,COLL,I,$,$$,qs,card}=GM;
 const key=COLL[qs('c')]?qs('c'):'all', M=COLL[key];
 document.title=M.t+' — Glowmere';
 $('#cfi').src=I+M.im; $('#cfi').style.objectPosition=M.pos; $('#cfi').alt=M.t;
-$('#ct').textContent=M.t; $('#cd').textContent=M.d;
+$('#ct').textContent=M.t;
 const base=Object.values(P).filter(M.f||(()=>true));
 const LB={ser:{brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'},fr:{women:'Women',men:'Men',kids:'Kids',unisex:'Unisex'}};
 const st={z:new Set(),fr:new Set(),ser:new Set(),t:new Set(),sort:'series'};
