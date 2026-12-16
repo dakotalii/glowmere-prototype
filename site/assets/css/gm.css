@@ -568,3 +568,4 @@ main>section:not(.film):not(.duo)+.scene{margin-top:var(--band)}
 .giftnote .txt{padding:0 var(--g)}
 main>section.sec{padding-top:var(--band)}
 main>section.sec:first-child{padding-top:var(--top)}
+.cap .more{display:inline-block;color:var(--ink)}
