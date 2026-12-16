@@ -8,9 +8,9 @@
 </head>
 <body>
 <main>
-  <section class="two" style="align-items:start">
+  <section class="two" style="align-items:center">
     <div class="frame"><div class="cv" style="aspect-ratio:4/5"><img src="assets/img/hero-sofa.jpg" alt="" style="object-position:35% 50%"></div></div>
-    <div>
+    <div class="acctbox" id="acctbox">
       <div class="tabs" style="margin-bottom:var(--s3)"><button class="tab on" data-t="in">Log in</button><button class="tab" data-t="up">Create account</button></div>
       <form class="form" id="in">
         <label class="field"><span>E-mail address</span><input type="email" required></label>
@@ -26,5 +26,6 @@
     </div>
   </section>
 </main>
-<script>document.addEventListener('DOMContentLoaded',()=>{const{$,$$}=GM;$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#in').hidden=t.dataset.t!=='in';$('#up').hidden=t.dataset.t!=='up'});$$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();GM.toast('Design preview — accounts work on the live store.')})})</script>
+<script>document.addEventListener('DOMContentLoaded',()=>{const{$,$$}=GM;
+{const b=$('#acctbox'),up=$('#up'),inn=$('#in');const fit=()=>{const h1=up.hidden,h2=inn.hidden;up.hidden=false;inn.hidden=true;b.style.minHeight='';const h=b.offsetHeight;up.hidden=h1;inn.hidden=h2;b.style.minHeight=h+'px'};fit();addEventListener('resize',fit);}$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===t));$('#in').hidden=t.dataset.t!=='in';$('#up').hidden=t.dataset.t!=='up'});$$('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();GM.toast('Design preview — accounts work on the live store.')})})</script>
 </body></html>
