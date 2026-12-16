@@ -169,7 +169,7 @@ function parallax(){
     for(const i of imgs){const box=i.parentElement.getBoundingClientRect();
       if(box.bottom<-200||box.top>vh+200)continue;
       const p=((box.top+box.height/2)-vh/2)/(vh/2+box.height/2); // -1 … 1 across the viewport
-      i.style.transform=`translate3d(0,${(-p*6).toFixed(2)}%,0) scale(1.14)`;}};
+      i.style.transform=`translate3d(0,${(-p*14).toFixed(2)}%,0) scale(1.3)`;}};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
   addEventListener('resize',run);run();
 }
