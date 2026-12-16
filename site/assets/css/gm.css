@@ -569,3 +569,13 @@ main>section:not(.film):not(.duo)+.scene{margin-top:var(--band)}
 main>section.sec{padding-top:var(--band)}
 main>section.sec:first-child{padding-top:var(--top)}
 .cap .more{display:inline-block;color:var(--ink)}
+/* product grid, Hermès listing: edge to edge, hairline gutters, tall images, left-aligned name and price */
+section.sec:has(> .grid),section.sec:has(> .head + .grid){padding-left:0;padding-right:0}
+section.sec:has(> .grid) .head{padding:0 var(--g)}
+.grid{gap:56px var(--hair)}
+.pi{aspect-ratio:3/4}
+.pn,.pp{text-align:left;padding:0 12px;font-family:var(--sans);font-size:14px;letter-spacing:0;color:var(--ink);text-transform:none}
+.pn{margin-top:14px}
+.pp{margin-top:2px}
+.trio .pn,.trio .pp{padding:0}
+@media (max-width:760px){.pn,.pp{font-size:13px;padding:0 8px}}
