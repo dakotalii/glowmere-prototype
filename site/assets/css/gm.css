@@ -1018,3 +1018,8 @@ body{background:var(--bg)}
 /* only one pair of arrows at a time: hovering a card's photo hides the rail's end arrows */
 .rarw{transition:opacity .3s,color .3s}
 .railsec:has(.pi:hover) .rarw{opacity:0;pointer-events:none}
+/* "See more products" behaves like every other button: soft fade to brown */
+.seemore{opacity:1!important;background:var(--bg)!important;color:var(--ink)!important;text-decoration:none;
+  transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s cubic-bezier(.4,0,.2,1)!important}
+.seemore:hover,.seemore:focus-visible{opacity:1!important;background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.seemore:active{background:#1a1613!important;transition-duration:.1s!important}
