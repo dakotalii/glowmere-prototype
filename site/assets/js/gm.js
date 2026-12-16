@@ -15,8 +15,8 @@ const has=(p,t)=>p.tg.includes(t);
 // Collection titles and descriptions as on glowmere.com
 const COLL = {
  all:{t:'All',d:'The finest cashmere, for a vibrant life in softness.',im:'gift-stack.jpg',pos:'50% 60%'},
- women:{t:"Women's Cashmere",d:"Women's cashmere scarves, beanies, and layers—brushed and classic knits for everyday warmth.",im:'women.jpg',pos:'50% 30%',f:p=>has(p,'women')},
- men:{t:"Men's Cashmere",d:"Men's cashmere beanies, scarves, and layers—clean rib and brushed finishes for winter.",im:'men.jpg',pos:'50% 30%',f:p=>has(p,'men')},
+ women:{t:"Women's Cashmere",d:"Women's cashmere scarves, beanies, and layers—brushed and classic knits for everyday warmth.",im:'women.jpg',pos:'50% 30%',f:p=>has(p,'women')||has(p,'unisex')},
+ men:{t:"Men's Cashmere",d:"Men's cashmere beanies, scarves, and layers—clean rib and brushed finishes for winter.",im:'men.jpg',pos:'50% 30%',f:p=>has(p,'men')||has(p,'unisex')},
  'all-gifts':{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'gift-hand.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
  gifts:{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'gift-hand.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
  scarves:{t:'Scarves',d:'',im:'scarves-tree.jpg',pos:'50% 20%',f:p=>has(p,'scarf')||has(p,'shawl')},
