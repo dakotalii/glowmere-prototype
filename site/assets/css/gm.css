@@ -1046,3 +1046,5 @@ body{background:var(--bg)}
 .film img[src*="her-him-cover"]{object-position:50% 25%}
 .film img[src*="mongolia.jpg"]{object-position:50% 55%}
 .film img[src*="men-park"]{object-position:50% 20%}
+/* text links keep their hairline to the length of the words */
+.ab-text .more,.ab-text a.lb{display:inline-block!important;width:auto!important;margin-top:40px}
