@@ -98,3 +98,4 @@ header.hd .nav a:hover::after,header.hd .nav a:focus-visible::after,header.hd .n
 .mega-cap{display:none!important}
 .mega-feat .mega-va{margin-top:14px}
 .msall .mega-va{margin-top:0}
+.mega-search .mt-p{display:none}
