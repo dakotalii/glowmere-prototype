@@ -659,3 +659,6 @@ main>section.sec:first-child{padding-top:var(--top)!important}
 .qadd:hover{opacity:1}
 .qadd svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1}
 .trio .pmeta{padding:12px 0 0}
+/* filter bar: fixed height, no inherited padding, solid background so it never overlaps the grid */
+main>.coll-bar{padding:0 var(--g)!important;height:56px;background:var(--bg);margin-top:var(--s3)!important}
+main>.coll-bar+.filters+section{margin-top:var(--s2)!important}
