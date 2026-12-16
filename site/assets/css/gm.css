@@ -907,3 +907,9 @@ body{background:var(--bg)}
   transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s cubic-bezier(.4,0,.2,1)!important}
 .btn:not(.light):hover,.btn:not(.light):focus-visible,.setbtn:hover,.setbtn:focus-visible{background:var(--ink)!important;background-image:none!important;color:#fff!important;border-color:var(--ink)!important}
 .btn:not(.light):active,.setbtn:active{background:#1a1613!important;background-image:none!important;transition-duration:.1s!important}
+/* set price: original struck through, set price beside it */
+.setp{display:inline-flex;gap:12px;align-items:baseline}
+.setp s{color:var(--mute);text-decoration-thickness:1px}
+.setp b{font-weight:400;color:var(--ink)}
+.setnote{margin:-8px 0 var(--s2);font:400 12px/1.4 var(--sans);letter-spacing:.04em;color:var(--mute);text-align:right}
+.singles .head{margin-bottom:var(--s3)}
