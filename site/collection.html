@@ -48,7 +48,13 @@ const st={z:new Set(),fr:new Set(),ser:new Set(),t:new Set(),sort:'series'};
 $$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(p=>Array.isArray(p[k])?p[k]:[p[k]]))];
   o.innerHTML=vals.map(v=>`<button class="chip" data-v="${v}">${(LB[k]||{})[v]||v}</button>`).join('');
   $$('button',o).forEach(b=>b.onclick=()=>{st[k].has(b.dataset.v)?st[k].delete(b.dataset.v):st[k].add(b.dataset.v);b.classList.toggle('on');draw()})});
-$('#ftog').onclick=()=>{const f=$('#filters');f.hidden=!f.hidden;$('#ftog').setAttribute('aria-expanded',!f.hidden)};
+{const f=$('#filters'),t=$('#ftog');let y0=0;
+ const close=()=>{f.hidden=true;t.setAttribute('aria-expanded',false)};
+ t.onclick=e=>{e.stopPropagation();f.hidden=!f.hidden;t.setAttribute('aria-expanded',!f.hidden);y0=scrollY};
+ f.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('click',close);
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ addEventListener('scroll',()=>{if(!f.hidden&&Math.abs(scrollY-y0)>160)close()},{passive:true});}
 {const b=$('#sortbtn'),m=$('#sortmenu');
  b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};
  $$('li',m).forEach(li=>li.onclick=()=>{$$('li',m).forEach(x=>x.classList.toggle('on',x===li));$('#sortlbl').textContent=li.textContent;st.sort=li.dataset.v;m.hidden=true;b.setAttribute('aria-expanded',false);draw()});
