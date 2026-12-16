@@ -705,3 +705,7 @@ html{overflow-x:hidden}
 .sortmenu li.on::after{display:none!important}
 .seemore{border:1px solid var(--frame)!important}
 .seemore:hover{border-color:var(--ink)!important;color:var(--ink)}
+/* hairline frames: 0.5px on high-density screens */
+.sortbtn,.sortmenu,.seemore{border-width:.5px!important}
+.sortmenu{border-top:0!important}
+.sortbtn[aria-expanded="true"]{border-bottom-width:.5px!important}
