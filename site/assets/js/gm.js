@@ -167,7 +167,7 @@ function captions(){
 // parallax: large photos drift inside their frames, slower than the page
 function parallax(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const sel='.film>img,.ab-img img,.duo .im img,.acct .frame .cv img,.giftnote .ph-img img,.art figure .cv img';
+  const sel='.film>img,.ab-img img,.duo .im img,.acct .frame .cv img,.giftnote .ph-img img,.art figure .cv img,.pdet figure img';
   const imgs=$$(sel);if(!imgs.length)return;
   imgs.forEach(i=>i.classList.add('plx'));
   let tick=false;

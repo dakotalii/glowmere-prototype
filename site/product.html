@@ -47,7 +47,7 @@ const {P,C,I,$,$$,money,qs,card,media,bag}=GM;
 const p=P[qs('p')]||P['hearth-classic-cashmere-vest'];
 // detail strip between the product and "You may also like" (stand-in close-ups for now)
 {const t=(p.t||'').toLowerCase();
- const set=/beanie|hat/.test(t)?['beanies-macro.jpg','fibre.jpg','scarf-detail.jpg']:/scarf|shawl|stole/.test(t)?['scarf-detail.jpg','fibre.jpg','beanies-macro.jpg']:['fibre.jpg','scarf-detail.jpg','beanies-macro.jpg'];
+ const set=/beanie|hat|snood|neck/.test(t)?['det-lilac.jpg','det-olive.jpg','det-fibre.jpg']:/scarf|shawl|stole/.test(t)?['det-tie.jpg','det-back.jpg','det-fibre.jpg']:['det-back.jpg','det-lilac.jpg','det-fibre-wind.jpg'];
  document.getElementById('pdet').innerHTML=set.map(f=>`<figure><img src="assets/img/${f}" alt="" loading="lazy"></figure>`).join('');}
 document.title=`${p.n} — ${p.s} | Glowmere`;
 const serName={brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'}[p.ser];
