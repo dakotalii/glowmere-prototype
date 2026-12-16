@@ -1,42 +1,35 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your bag — Glowmere</title>
+<title>Shopping cart — Glowmere</title>
 <link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/gm.js"></script>
 </head>
 <body>
 <main>
   <section class="bag">
-    <div><span class="lb mute">Your bag</span><h1 style="margin:14px 0 8px" id="bt">Your bag</h1><div id="ship" style="max-width:420px;margin-top:20px"></div><div id="lines"></div></div>
-    <aside class="sumbox">
+    <div><h1 style="margin-bottom:8px">Shopping cart</h1><div id="lines"></div></div>
+    <aside class="sumbox" id="sum">
       <div class="row"><span>Subtotal</span><span id="st"></span></div>
-      <div class="row"><span>Delivery</span><span id="dl"></span></div>
-      <div class="row"><span>Import duties</span><span>Paid by Glowmere</span></div>
       <div class="row tot"><span>Total</span><span id="tt"></span></div>
-      <label class="wrapopt" style="margin:22px 0 0"><img src="assets/img/harl.webp" alt=""><span><span class="serif" style="font-size:17px">Wrap everything as a gift</span><small>Complimentary — with a handwritten card</small></span><input type="checkbox" id="wa" style="margin-left:auto;appearance:auto"></label>
       <button class="btn solid wide" style="margin-top:20px" id="co">Checkout</button>
-      <p class="note" style="margin-top:16px">Online payment is not yet open — checkout does not place orders during the soft launch.</p>
+      <p class="mute" style="font-size:12px;margin-top:14px">Shipping and returns follow our store policies.</p>
     </aside>
   </section>
-  <section class="sec"><div class="head"><h2>You might also wrap</h2></div><div class="grid" id="rec"></div></section>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-const {P,$,money,bag,lineItem,shipLine,bindQty,card,FREE}=GM;
+const {$,money,bag,lineItem,bindQty}=GM;
 function draw(){
   const it=bag.items(),t=bag.total();
-  $('#bt').textContent=it.length?`Your bag (${bag.count()})`:'Your bag is empty';
-  $('#ship').innerHTML=it.length?shipLine():'';
-  $('#lines').innerHTML=it.length?it.map(x=>lineItem(x)).join(''):`<p class="lede" style="margin-top:12px">Begin with <a class="more" href="collection.html?c=new-arrivals">the winter selection</a> or <a class="more" href="gifts.html?g=festive">the gift edit</a>.</p>`;
+  $('#lines').innerHTML=it.length?it.map(x=>lineItem(x)).join(''):`<p class="lede" style="margin-top:12px">Your shopping bag,<br>is still empty</p><a class="more lb" style="margin-top:22px" href="collection.html?c=all">Discover the collections</a>`;
   bindQty($('#lines'));
-  $('#st').textContent=money(t);$('#dl').textContent=!it.length?'—':t>=FREE?'Complimentary':'Shown at checkout';$('#tt').textContent=money(t);
-  $('#co').disabled=!it.length;
+  $('#sum').hidden=!it.length;
+  $('#st').textContent=money(t);$('#tt').textContent=money(t);
 }
 document.addEventListener('gm:bag',draw);draw();
-$('#co').onclick=()=>GM.toast('Checkout opens with the live store.');
-const ids=bag.items().map(x=>x.id);
-$('#rec').innerHTML=Object.values(P).filter(p=>p.im.length&&p.pr<200&&!ids.includes(p.id)).slice(0,4).map(p=>card(p)).join('');GM.observe($('#rec'));
+$('#co').onclick=()=>GM.toast('Online payments are not yet available.');
 });
 </script>
 </body></html>

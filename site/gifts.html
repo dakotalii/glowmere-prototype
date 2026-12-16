@@ -3,19 +3,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gifts — Glowmere</title>
 <link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/gm.js"></script>
 </head>
 <body data-over="1">
 <main>
-  <section class="film" id="gf"><img id="gfi" src="assets/img/house-arrival.jpg" alt=""><i class="shade"></i><span class="tc" id="gtc">SC. 03 — ARRIVING</span>
-    <div class="ttl"><div><span class="lb" id="gk">A season of giving</span><h1 id="gt" style="margin-top:14px">Gifts for festive gatherings</h1><p id="gd">Three pieces, chosen together, wrapped together, opened together.</p></div>
-    <nav class="lb" style="display:flex;gap:24px"><a class="more" href="gifts.html?g=her-him">Her &amp; him</a><a class="more" href="gifts.html?g=family">Family</a><a class="more" href="gifts.html?g=festive">Festive</a></nav></div>
+  <section class="film"><img id="gfi" src="assets/img/house-arrival.jpg" alt=""><i class="shade"></i>
+    <div class="ttl"><div><span class="lb" id="gk"></span><h1 id="gt" style="margin-top:12px"></h1><p id="gd"></p></div></div>
   </section>
 
-  <section class="sec narrow" style="text-align:center">
+  <section class="wrapband">
+    <div class="boxes"><img src="assets/img/grn.webp" alt=""><img src="assets/img/harl.webp" alt=""><img src="assets/img/pin.webp" alt=""></div>
+    <div class="txt"><span class="lb mute">A thoughtful finishing touch</span><h2 style="margin:12px 0 14px">Made personal, given with care.</h2>
+      <p class="lede">Choose complimentary gift wrapping and add a personal message with a greeting card. Select your gift options on the product page, and bring together pieces in colours they will love.</p></div>
+  </section>
+
+  <section class="sec" style="text-align:center"><span class="lb mute">Let us help you choose</span></section>
+
+  <section class="sec narrow" style="text-align:center;padding-top:40px">
     <span class="lb mute">Thoughtfully paired</span>
-    <h2 style="font-size:30px;margin:14px 0 12px">A little collection, just for them.</h2>
-    <p class="lede">Choose a colour and size for each piece, then add the set to your bag in one gesture.</p>
+    <h2 style="margin:12px 0 14px">A little collection, just for them.</h2>
+    <p class="lede">Explore pieces that work beautifully together. Choose a colour and size for each piece, then add the three-piece edit to your bag together.</p>
   </section>
 
   <section class="sec" style="padding-top:56px">
@@ -23,56 +31,43 @@
     <div id="edits"></div>
   </section>
 
-  <section class="wrapband rv">
-    <div class="boxes"><img src="assets/img/grn.webp" alt=""><img src="assets/img/harl.webp" alt=""><img src="assets/img/pin.webp" alt=""></div>
-    <div class="txt"><span class="lb mute">A thoughtful finishing touch</span><h2 style="font-size:30px;margin:14px 0 12px">Made personal, given with care.</h2>
-      <p class="lede">Gift wrapping is complimentary. Add a card and we will write your message by hand.</p>
-      <div class="card-mock"><div class="lb"><span>To —</span><span id="cc">0 / 200</span></div><textarea id="msg" maxlength="200" placeholder="Write a few words…" aria-label="Card message"></textarea><div class="lb" style="justify-content:flex-end">— Glowmere</div></div>
-    </div>
-  </section>
-
-  <section class="sec"><div class="head"><h2>Or choose one piece</h2><a class="more lb" href="collection.html?c=all-gifts">All gifts</a></div><div class="grid" id="singles"></div></section>
-
-  <section class="sec" style="text-align:center"><p class="serif it" style="font-size:26px">A personal gesture, made to be worn and remembered.</p><a class="btn" style="margin-top:28px" href="gift-card.html">Or give a gift card</a></section>
+  <section class="sec" id="close" style="text-align:center"><p class="serif" style="font-size:20px" id="cl"></p><a class="more lb" style="margin-top:20px" href="collection.html?c=all-gifts">Explore the gift edit</a></section>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-const {P,I,$,$$,money,qs,card,media,bag}=GM;
+const {P,I,$,$$,money,qs,media,bag}=GM;
+// Hero and closing copy as on glowmere.com/pages/gifts-*
 const V={
- 'her-him':{k:'Gifts for her & him',t:'Cashmere pairings for every day',d:'Pieces that add warmth to the ordinary hours — the walk, the desk, the evening in.',im:'park-bench.jpg',tc:'SC. 03 — GIVEN'},
- family:{k:'Warmth, shared',t:'Gifts for family',d:'Scarves, beanies, gloves and socks — for everyone around the table.',im:'family.jpg',tc:'SC. 03 — KEPT'},
- festive:{k:'A season of giving',t:'Gifts for festive gatherings',d:'Three pieces, chosen together, wrapped together, opened together.',im:'house-arrival.jpg',tc:'SC. 03 — CHOSEN'}
+ 'her-him':{k:'For someone special',t:'Gifts for her & him',d:'Thoughtful cashmere pairings, chosen to bring a quiet sense of warmth to every day.',im:'park-bench.jpg',cl:'A personal gesture, made to be worn and remembered.'},
+ family:{k:'Warmth, shared',t:'Gifts for family',d:'Soft pieces for the people who make winter feel like home—across generations and everyday rituals.',im:'family.jpg',cl:''},
+ festive:{k:'A season of giving',t:'Gifts for festive gatherings',d:'A considered edit for candlelit rooms, thoughtful wrapping and the small traditions that return each winter.',im:'house-arrival.jpg',cl:'Celebrate with colour, softness and gifts chosen with care.'}
 };
 const g=V[qs('g')]?qs('g'):'festive', v=V[g];
 document.title=v.t+' — Glowmere';
-$('#gk').textContent=v.k;$('#gt').textContent=v.t;$('#gd').textContent=v.d;$('#gtc').textContent=v.tc;
-$('#gfi').src=I+v.im;
-$$('.ttl nav a').forEach(a=>{if(a.href.includes('g='+g))a.style.opacity=.55});
+$('#gk').textContent=v.k;$('#gt').textContent=v.t;$('#gd').textContent=v.d;$('#gfi').src=I+v.im;
+if(v.cl)$('#cl').textContent=v.cl; else $('#close').remove();
 
 const E={
- her:[['The winter accessories edit','Hat, gloves, scarf — the three things reached for at the door.',['acorn-brushed-cashmere-cuff-beanie','letter-fingerless-brushed-cashmere-gloves','sophies-world-brushed-cashmere-triangle-scarf']],
-      ['The warm layers edit','Knitwear, thermals and socks — warmth from the inside out.',['wisp-brushed-cashmere-sleeveless-top','june-womens-cashmere-thermal-leggings','step-classic-cashmere-ankle-socks']]],
- him:[['The winter accessories edit','Hat, gloves, scarf — the three things reached for at the door.',['cloud-brushed-cashmere-beanie','letter-fingerless-brushed-cashmere-gloves','paper-plane-brushed-cashmere-scarf']],
-      ['The warm layers edit','Knitwear, thermals and socks — warmth from the inside out.',['hearth-classic-cashmere-vest','june-mens-cashmere-thermal-pants','step-classic-cashmere-ankle-socks']]]
+ her:[['The winter accessories edit','A hat, gloves and scarf — soft layers for everyday outings.',['acorn-brushed-cashmere-cuff-beanie','letter-fingerless-brushed-cashmere-gloves','sophies-world-brushed-cashmere-triangle-scarf']],
+      ['The warm layers edit','Knitwear, thermal pants and socks — warmth from top to toe.',['wisp-brushed-cashmere-sleeveless-top','june-womens-cashmere-thermal-leggings','step-classic-cashmere-ankle-socks']]],
+ him:[['The winter accessories edit','A hat, gloves and scarf — soft layers for everyday outings.',['cloud-brushed-cashmere-beanie','letter-fingerless-brushed-cashmere-gloves','paper-plane-brushed-cashmere-scarf']],
+      ['The warm layers edit','Knitwear, thermal pants and socks — warmth from top to toe.',['hearth-classic-cashmere-vest','june-mens-cashmere-thermal-pants','step-classic-cashmere-ankle-socks']]]
 };
 function draw(w){
   $('#edits').innerHTML=E[w].map((e,i)=>{const ps=e[2].map(id=>P[id]),tot=ps.reduce((a,p)=>a+p.pr,0);
-    return `<div class="edit rv"><div><span class="n">EDIT ${['I','II'][i]} · THREE PIECES</span><h3>${e[0]}</h3><p class="lede">${e[1]}</p>
-      <div class="sum"><span class="lb">The set</span><span class="serif" style="font-size:24px">${money(tot)}</span></div>
-      <button class="btn solid wide" data-set="${w}${i}">Add the set to bag</button>
-      <p class="mute" style="font-size:12px;margin-top:12px">Wrapped together in one box, with a card.</p></div>
-      <div class="trio">${ps.map(p=>`<div><a class="p" href="product.html?p=${p.id}"><span class="pi">${media(p)}</span><span class="pn">${p.n}</span><span class="ps">${p.s}</span><span class="pp">${money(p.pr)}</span></a>
+    return `<div class="edit rv"><div><h3>${e[0]}</h3><p class="lede">${e[1]}</p>
+      <div class="sum"><span class="lb">Total for three pieces:</span><span class="serif" style="font-size:20px">$${tot.toFixed(2)}</span></div>
+      <button class="btn solid wide" data-set="${i}">Add all three to bag</button>
+      <button class="btn wide" style="margin-top:8px" data-buy="${i}">Buy all three now</button></div>
+      <div class="trio">${ps.map(p=>`<div><a class="p" href="product.html?p=${p.id}"><span class="pi">${media(p)}</span><span class="pn">${p.n}</span><span class="ps">${p.s}</span><span class="pp">$${p.pr.toFixed(2)}</span></a>
         <select aria-label="${p.n} colour" data-id="${p.id}">${p.c.map(c=>`<option>${c}</option>`).join('')}</select>${p.sz?`<select aria-label="${p.n} size" data-sz="${p.id}">${p.sz.map(s=>`<option>${s}</option>`).join('')}</select>`:''}</div>`).join('')}</div></div>`}).join('');
-  $$('[data-set]').forEach(b=>b.onclick=()=>{const box=b.closest('.edit');
-    $$('select[data-id]',box).forEach(s=>{const id=s.dataset.id,sz=$(`select[data-sz="${id}"]`,box);bag.add(id,s.value,sz?sz.value:null,1,true)});
-    GM.openPanel('bag')});
+  const addSet=box=>$$('select[data-id]',box).forEach(s=>{const id=s.dataset.id,sz=$(`select[data-sz="${id}"]`,box);bag.add(id,s.value,sz?sz.value:null,1,false)});
+  $$('[data-set]').forEach(b=>b.onclick=()=>{addSet(b.closest('.edit'));GM.openPanel('bag')});
+  $$('[data-buy]').forEach(b=>b.onclick=()=>{addSet(b.closest('.edit'));location.href='bag.html'});
   GM.observe($('#edits'));
 }
 $$('.gift-tabs .tab').forEach(t=>t.onclick=()=>{$$('.gift-tabs .tab').forEach(x=>x.classList.toggle('on',x===t));draw(t.dataset.w)});
 draw('her');
-$('#msg').oninput=e=>$('#cc').textContent=e.target.value.length+' / 200';
-const singles=Object.values(P).filter(p=>p.g&&p.im.length).slice(0,8);
-$('#singles').innerHTML=singles.map(p=>card(p)).join('');GM.observe($('#singles'));GM.observe(document);
 });
 </script>
 </body></html>

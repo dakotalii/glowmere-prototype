@@ -24,7 +24,7 @@ Design idea carried from the homepage — cinema meets oil painting:
 - **Painting**: a mat and hairline around key images, with a museum placard (No., title, medium) under the product hero and story plates.
 
 Notes
-- Copy, prices and colours come from glowmere.com (Dec 2026). The 8 homepage pieces keep the homepage prices (live site differs by $1 on Cello, Hearth, Dawn).
-- Pieces without photography in the repo (Wisp, Letter, Paper Plane, June, Step) show a "Photography to come" placard. Colours for Letter, Paper Plane and Step are placeholders.
-- Privacy and Terms are structure only; the legal text comes over unchanged from the live policies.
+- All page copy, product names, prices, colours, sizes and descriptions are the live glowmere.com content (read 15 Dec 2026); only the layout and visual language are redesigned.
+- Pieces without photography in this repo show a plain name tile; the live product photos can be dropped into `assets/img/` and mapped in `assets/js/catalog.js`.
+- `/collections/scarves` and `/collections/gifts` return 404 on the live site; here they show scarves/shawls and the gift collection.
 - Checkout, sign-in and forms are front-end only.

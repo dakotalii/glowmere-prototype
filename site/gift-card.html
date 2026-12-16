@@ -1,47 +1,63 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Digital gift card — Glowmere</title>
+<title>Glowmere Digital Gift Card | Cashmere Gifts</title>
 <link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/gm.js"></script>
 </head>
 <body>
 <main>
   <section class="gc">
-    <div class="gc-stage"><img src="assets/img/park-dusk.jpg" alt=""><div class="gcard"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/img/logo.png" alt="Glowmere"><span class="lb" style="font-size:9px">Gift card</span></div><div><div class="v" id="gv">$150</div><div class="to" id="gto">For someone you love</div></div></div></div>
+    <div class="gc-stage"><div class="gcard"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/img/logo.png" alt="Glowmere"><span class="lb" style="font-size:9px">Digital gift card</span></div><div><div class="mute serif" style="font-size:14px;margin-bottom:6px">Made to be felt</div><div class="v" id="gv">€150</div></div></div></div>
     <div>
-      <span class="lb mute">Digital gift card</span>
-      <h1 style="margin:14px 0 12px">Let them choose their winter.</h1>
-      <p class="lede">Delivered by email, with your message, on the day you choose. Valid on any Glowmere piece online for 24 months.</p>
+      <span class="lb mute">01 — The digital gift card</span>
+      <h1 style="margin:12px 0 12px">A gift, chosen by them.</h1>
+      <p class="lede">The card is delivered by email and can be used for any Glowmere piece online. It is valid for 24 months from the date of delivery.</p>
 
-      <div class="opt" style="margin-top:34px"><div class="row" style="margin-bottom:12px"><span class="lb">Value</span></div>
-        <div class="vals" id="vals"></div>
-        <label class="field"><span>Or a value of your own ($25 – $1,000)</span><input type="number" min="25" max="1000" step="5" id="cv" placeholder="—"></label></div>
-
-      <div class="form">
-        <div class="pair"><label class="field"><span>Their first name</span><input id="fn"></label><label class="field"><span>Their last name</span><input id="ln"></label></div>
-        <label class="field"><span>Your message (200 characters)</span><textarea id="m" maxlength="200" rows="2"></textarea></label>
-        <div class="pair" style="margin-top:14px"><div><span class="lb mute">Send to</span><div class="seg" style="margin-top:10px" id="to"><button class="on">Them</button><button>Me</button></div></div>
-          <div><span class="lb mute">Arrives</span><div class="seg" style="margin-top:10px" id="when"><button class="on">Now</button><button>On a date</button></div><input type="date" id="dt" hidden class="field" style="margin-top:8px"></div></div>
+      <div class="form" style="margin-top:40px">
+        <span class="lb mute">02 — Write a personal message</span>
+        <div class="pair"><label class="field"><span>Recipient’s first name</span><input id="fn"></label><label class="field"><span>Recipient’s last name</span><input id="ln"></label></div>
+        <label class="field"><span>Your message</span><textarea id="m" maxlength="200" rows="2"></textarea></label>
+        <span class="mute" style="font-size:12px" id="mc">200 characters remaining</span>
       </div>
-      <button class="btn solid wide" style="margin-top:32px" id="add">Add gift card — <span id="bv">$150</span></button>
 
-      <ol class="how"><li>Choose the value.</li><li>Write a message, with their first and last name.</li><li>Send it to them, or to yourself — now, or on a chosen date.</li><li>Add your details, accept the gift card terms, and pay.</li></ol>
-      <p class="mute" style="font-size:12px;margin-top:18px">Non-refundable and not exchangeable for cash.</p>
+      <div class="form" style="margin-top:36px">
+        <span class="lb mute">03 — Choose when it arrives</span>
+        <p class="mute">Send it directly to the recipient, or receive it yourself to deliver personally.</p>
+        <div class="seg" style="margin-top:6px;justify-self:start" id="to"><button class="on">Send to recipient</button><button>Send to myself</button></div>
+        <label class="field" id="re"><span>Recipient’s email address</span><input type="email"></label>
+        <label class="check" style="margin-top:12px"><input type="radio" name="w" checked><span>Send the digital gift card immediately</span></label>
+        <label class="check"><input type="radio" name="w" id="dsel"><span>Select a delivery date</span></label>
+        <label class="field" id="dt" hidden><span>Delivery date</span><input type="date"></label>
+      </div>
+
+      <div style="margin-top:36px"><span class="lb mute">04 — Choose the value</span>
+        <div class="vals" id="vals" style="margin-top:14px"></div>
+        <label class="field"><span>€ Custom gift card value</span><input type="number" min="25" max="1000" id="cv"></label>
+        <p class="mute" style="font-size:12px;margin-top:8px">Choose between €25 and €1,000. Gift cards are non-refundable and cannot be exchanged for cash.</p></div>
+
+      <div class="form" style="margin-top:36px">
+        <span class="lb mute">05 — Complete your order</span>
+        <div class="pair"><label class="field"><span>Your first name</span><input></label><label class="field"><span>Your last name</span><input></label></div>
+        <div class="pair"><label class="field"><span>Your email address</span><input type="email"></label><label class="field"><span>Confirm your email address</span><input type="email"></label></div>
+        <label class="check" style="margin-top:14px"><input type="checkbox"><span>I accept the Gift Card Terms and Conditions and understand that delivery is digital.</span></label>
+      </div>
+      <button class="btn solid wide" style="margin-top:28px" id="add">Proceed to payment · <span id="bv">€150</span></button>
     </div>
   </section>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-const {$,$$}=GM; let v=150;
-$('#vals').innerHTML=[50,100,150,200,300].map(x=>`<button class="chip${x===150?' on':''}" data-v="${x}">$${x}</button>`).join('');
-const set=x=>{v=x;$('#gv').textContent='$'+x;$('#bv').textContent='$'+x};
-$$('#vals .chip').forEach(b=>b.onclick=()=>{$$('#vals .chip').forEach(c=>c.classList.toggle('on',c===b));$('#cv').value='';set(+b.dataset.v)});
+const {$,$$}=GM;
+$('#vals').innerHTML=[50,100,150,200,300].map(x=>`<button class="chip${x===150?' on':''}" data-v="${x}">€${x}</button>`).join('');
+const set=x=>{$('#gv').textContent='€'+x;$('#bv').textContent='€'+x};
+$$('#vals .chip').forEach(b=>b.onclick=()=>{$$('#vals .chip').forEach(c=>c.classList.toggle('on',c===b));$('#cv').value='';set(b.dataset.v)});
 $('#cv').oninput=e=>{const x=+e.target.value;$$('#vals .chip').forEach(c=>c.classList.remove('on'));if(x>=25&&x<=1000)set(x)};
-const nm=()=>{const n=($('#fn').value+' '+$('#ln').value).trim();$('#gto').textContent=$('#m').value.trim()?`“${$('#m').value.trim().slice(0,60)}${$('#m').value.length>60?'…':''}”`:(n?'For '+n:'For someone you love')};
-['#fn','#ln','#m'].forEach(s=>$(s).oninput=nm);
-$$('.seg').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>{$$('button',g).forEach(x=>x.classList.toggle('on',x===b));if(g.id==='when')$('#dt').hidden=b.textContent==='Now'}));
-$('#add').onclick=()=>GM.toast('Gift card of $'+v+' added — checkout opens with the live store.');
+$('#m').oninput=e=>$('#mc').textContent=(200-e.target.value.length)+' characters remaining';
+$$('#to button').forEach(b=>b.onclick=()=>{$$('#to button').forEach(x=>x.classList.toggle('on',x===b));$('#re').hidden=b.textContent.includes('myself')});
+$$('input[name=w]').forEach(r=>r.onchange=()=>{$('#dt').hidden=!$('#dsel').checked});
+$('#add').onclick=()=>GM.toast('Online payments are not yet available.');
 });
 </script>
 </body></html>

@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Glowmere</title>
 <link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/catalog.js"></script>
 <script src="assets/js/gm.js"></script>
 </head>
 <body>
@@ -16,78 +17,61 @@
       <div class="price" id="pp"></div>
 
       <div class="opt"><div class="row"><span class="lb">Colour</span><span class="lb mute" id="cname"></span></div><div class="sw" id="sw"></div></div>
-      <div class="opt" id="szw" hidden><div class="row"><span class="lb">Size</span><a class="lb more" href="#" id="szg">Measurements</a></div><div class="sz" id="sz"></div></div>
+      <div class="opt" id="szw"><div class="row"><span class="lb">Size: <span id="szn"></span></span></div><div class="sz" id="sz"></div></div>
 
-      <label class="wrapopt"><input type="checkbox" id="wrap" style="display:none"><img src="assets/img/pin.webp" alt=""><span><span class="serif" style="font-size:17px">Gift wrap, with a card</span><small>Complimentary — ivory paper, red ribbon</small></span><span class="lb" id="wraplb" style="margin-left:auto">Add</span></label>
-      <button class="btn solid wide" id="add">Add to bag</button>
-      <p class="mute" style="font-size:12px;margin-top:12px;text-align:center">Complimentary delivery over $198 · Returns within 30 days</p>
+      <label class="wrapopt"><span class="serif" style="font-size:17px">Gift service</span><span class="lb" id="wraplb" style="margin-left:auto">Add</span></label>
+      <button class="btn solid wide" id="add">Add to shopping bag</button>
+      <button class="btn wide" style="margin-top:8px" id="buy">Buy now</button>
+      <p class="mute" style="font-size:12px;margin-top:14px">See shipping estimates at checkout<br>30-day returns; change-of-mind return postage is paid by the customer</p>
 
-      <div class="series-note" id="ser">
-        <div data-s="brushed"><span class="lb mute">Finish</span><b>Brushed</b><p>Brushed after knitting for a soft, airy halo.</p></div>
-        <div data-s="classic"><span class="lb mute">Finish</span><b>Classic</b><p>A clean, close knit with a quiet surface.</p></div>
-      </div>
+      <p class="lede" style="margin-top:28px" id="desc"></p>
+      <div class="series-note" style="grid-template-columns:auto 1fr;gap:6px 28px;font-size:13px"><span class="lb mute">Dimensions</span><span>—</span><span class="lb mute">Material</span><span>100% Cashmere</span></div>
 
       <div class="acc">
-        <details open><summary>The piece</summary><div class="ab" id="desc"></div></details>
-        <details><summary>Material &amp; origin</summary><div class="ab"><p>100% cashmere from Inner Mongolia, where long, cold winters grow a fine, light fibre.</p><p>Shaped by Italian, German and French perspectives; designed in Munich.</p></div></details>
-        <details><summary>Care</summary><div class="ab"><p>Hand wash cold with a little cashmere detergent. Dry flat on a towel, away from heat and sunlight. No bleach, no tumble dryer.</p><p>Light pilling is natural — lift it with a cashmere comb. <a class="more" href="care.html">The full care guide</a></p></div></details>
-        <details><summary>Delivery &amp; returns</summary><div class="ab"><p>Tracked delivery with couriers such as DHL and UPS. Import duties are paid by Glowmere; costs and times are shown at checkout.</p><p>Return within 30 days of delivery, unworn and with the tag attached. <a class="more" href="policy.html?p=refund-policy">Returns policy</a></p></div></details>
+        <details><summary>Cashmere Craftsmanship &amp; Origin</summary><div class="ab"><p>Composition: 100% Cashmere.</p><p>Our cashmere fibres are sourced from Inner Mongolia, a region known for the long, fine undercoat developed by cashmere goats through its severe winters.</p><p id="craft"></p></div></details>
+        <details><summary>Cashmere Care</summary><div class="ab"><p>Hand wash gently in cold water using a small amount of cashmere detergent. Do not soak, rub or wring.</p><p>Press out excess water in a clean towel, reshape and dry flat away from direct heat and sunlight. Do not bleach or tumble dry; use a cool iron only if needed.</p><p>Air between wears and store folded in a cool, dry place. Light pilling is natural and can be removed gently with a cashmere comb.</p><p>Learn more: <a class="more" href="care.html">How to wash cashmere</a></p></div></details>
+        <details><summary>Payment methods</summary><div class="ab"><p>Available payment methods are displayed at checkout.</p><p>Only payment methods available for your order and destination can be selected.</p><p>Every transaction is protected by the highest encryption standards.</p><p>Learn more: <a class="more" href="contact.html">Customer care &amp; FAQ</a></p></div></details>
+        <details><summary>Shipping &amp; returns</summary><div class="ab"><p><b>Shipping and delivery</b><br>We offer flexible delivery options to suit your every need, with fully trackable shipments handled by the most reliable and secure couriers such as DHL and UPS:</p><p><b>Standard shipping</b><br>Available services, shipping costs and estimated delivery times are shown at checkout. Import duties are paid by Glowmere.</p><p><b>Express shipping</b><br>Express shipping is offered only when available at checkout, with its price and estimated delivery time shown before payment.</p><p><b>Returns</b><br>Request a return within 30 days of delivery. Customers pay return postage for change-of-mind returns; Glowmere covers return postage for defective or incorrect items. Contact us for return instructions before sending an item. See our Returns policy for full conditions.</p><p>Learn more: <a class="more" href="policy.html?p=shipping-policy">Shipping &amp; returns</a></p></div></details>
+        <details><summary>More questions?</summary><div class="ab"><p>Our Customer care team is at your disposal. We'll be happy to help. We reply within 48 hours.</p><p><a class="more" href="contact.html">Contact us here</a></p></div></details>
       </div>
     </div>
   </section>
 
-  <section class="scene" id="scene">
-    <div class="film"><img id="sci" src="" alt=""><i class="shade"></i><span class="tc">SC. 02 — WORN</span></div>
-    <div class="txt rv"><span class="lb mute">In the film</span><h2 class="serif" style="font-size:30px;margin-top:14px" id="sct"></h2><p class="lede" id="scp"></p><a class="more lb" style="margin-top:28px" href="gifts.html?g=festive">The gift edit</a></div>
-  </section>
+  <section class="scene"><div class="film"><img id="sci" src="" alt=""><i class="shade"></i></div></section>
 
-  <section class="sec"><div class="head"><h2>Worn with</h2><a class="more lb" href="collection.html?c=all">View all</a></div><div class="grid" id="with"></div></section>
+  <section class="sec"><div class="head"><h2>You may also like</h2><a class="more lb" href="collection.html?c=all">Discover the collections</a></div><div class="grid" id="with"></div></section>
 </main>
 
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 const {P,C,I,$,$$,money,qs,card,media,bag}=GM;
 const p=P[qs('p')]||P['hearth-classic-cashmere-vest'];
-document.title=`${p.n}, ${p.s} — Glowmere`;
-const coll=p.f==='men'?['men','Men']:p.f==='women'?['women','Women']:['all','All cashmere'];
-$('#crumb').innerHTML=`<span><a href="index.html">Home</a></span><span><a href="collection.html?c=${coll[0]}">${coll[1]}</a></span><span>${p.t}</span>`;
-$('#pn').textContent=p.n; $('#ps').textContent=p.s; $('#pp').textContent=money(p.pr);
+document.title=`${p.n} — ${p.s} | Glowmere`;
+const serName={brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'}[p.ser];
+$('#crumb').innerHTML=`<span><a href="index.html">Home</a></span><span><a href="collection.html?c=all">${serName}</a></span>`;
+$('#pn').textContent=p.n; $('#ps').textContent=p.s; $('#pp').textContent='$'+p.pr.toFixed(2);
+$('#desc').textContent=p.d;
+$('#craft').textContent=`Brushed cashmere is gently raised after knitting to release a soft halo of fine fibres. This finishing process creates ${p.n} — ${p.s}’s airy, exceptionally soft texture while preserving cashmere’s natural warmth and lightness.`;
 
-// gallery: first image hangs in a frame with a museum placard; the rest sit plain
-const yr='2026';
-const pl=`<div class="placard"><span class="no">No. ${String(Object.keys(P).indexOf(p.id)+1).padStart(2,'0')}</span><b>${p.n}</b><span>${p.s}, ${yr}</span><i>100% cashmere · Inner Mongolia · ${p.ser==='brushed'?'brushed':'classic'} finish</i></div>`;
-const ims=p.im.length?p.im:[];
-$('#gal').innerHTML=`<div class="frame"><div class="cv" style="aspect-ratio:4/5;position:relative">${ims.length?`<img id="hero" src="${I+ims[0]}" alt="${p.n}, ${p.s}">`:media(p)}</div>${pl}</div>`+
-  ims.slice(1).map(s=>`<div class="s"><img src="${I+s}" alt="" loading="lazy"></div>`).join('')+
-  (ims.length===1?`<div class="s"><img src="${I}fibre.jpg" alt="The cashmere fibre, close up" loading="lazy"></div>`:'')+
-  (ims.length?`<div class="s"><img src="${I}${p.ser==='brushed'?'beanies-macro.jpg':'finished.jpg'}" alt="" loading="lazy"></div>`:'');
+const ims=p.im;
+$('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s"${i===0?' style="grid-column:span 2"':''}>${s?`<img src="${I+s}" alt="${i?'':p.n+' — '+p.s}">`:media(p)}</div>`).join('');
 
-// colour + size
-let color=p.c[0], size=null, wrap=false;
+let color=p.c[0], size=p.sz?p.sz[0]:null, wrap=false;
 $('#sw').innerHTML=p.c.map((c,i)=>`<button class="${i?'':'on'}" style="background:${C[c]||'#ccc'}" aria-label="${c}" data-c="${c}"></button>`).join('');
 $('#cname').textContent=color;
-$$('#sw button').forEach(b=>{b.onclick=()=>{$$('#sw button').forEach(x=>x.classList.toggle('on',x===b));color=b.dataset.c;$('#cname').textContent=color};b.onmouseenter=()=>$('#cname').textContent=b.dataset.c;b.onmouseleave=()=>$('#cname').textContent=color});
-if(p.sz){$('#szw').hidden=false;$('#sz').innerHTML=p.sz.map(s=>`<button data-s="${s}">${s}</button>`).join('');
-  $$('#sz button').forEach(b=>b.onclick=()=>{$$('#sz button').forEach(x=>x.classList.toggle('on',x===b));size=b.dataset.s;$('#add').textContent='Add to bag'});
-  $('#szg').onclick=e=>{e.preventDefault();GM.toast('Measurements are listed on each piece — guide coming with the full catalogue')};}
+$$('#sw button').forEach(b=>{b.onclick=()=>{$$('#sw button').forEach(x=>x.classList.toggle('on',x===b));color=b.dataset.c;$('#cname').textContent=color}});
+if(p.sz){$('#szn').textContent=size;$('#sz').innerHTML=p.sz.map((s,i)=>`<button class="${i?'':'on'}" data-s="${s}">${s}</button>`).join('');
+  $$('#sz button').forEach(b=>b.onclick=()=>{$$('#sz button').forEach(x=>x.classList.toggle('on',x===b));size=b.dataset.s;$('#szn').textContent=size});}
 else $('#szw').remove();
-$('.wrapopt').onclick=e=>{e.preventDefault();wrap=!wrap;$('#wraplb').textContent=wrap?'Added ✓':'Add';$('.wrapopt').style.borderColor=wrap?'var(--ink)':''};
-$('#add').onclick=()=>{
-  if(p.sz&&!size){$('#add').textContent='Choose a size first';$('#szw').scrollIntoView({block:'center',behavior:'smooth'});return}
-  bag.add(p.id,color,size,1,wrap);GM.openPanel('bag');
-};
-$$('#ser div').forEach(d=>d.classList.toggle('on',d.dataset.s===p.ser));
-$$('#ser div').forEach(d=>{if(d.dataset.s!==p.ser){d.style.cursor='pointer';d.title='See the other finish';d.onclick=()=>location.href='collection.html?c=all'}});
+$('.wrapopt').onclick=e=>{e.preventDefault();wrap=!wrap;$('#wraplb').textContent=wrap?'Added':'Add'};
+$('#add').onclick=()=>{bag.add(p.id,color,size,1,wrap);GM.openPanel('bag')};
+$('#buy').onclick=()=>{bag.add(p.id,color,size,1,wrap);location.href='bag.html'};
 
-const D={Beanie:'A close, light beanie that sits soft at the crown and keeps its shape through the season.',Wrap:'A generous triangle to fold over the shoulders, knot at the chest or wear loose over a coat.',Vest:'A V-neck vest made for layering — over a shirt by day, over a tee by the fire.',Scarf:'A scarf light enough to wear indoors and warm enough for the walk home.','Neck Warmer':'A seamless ring of cashmere that slips over the head and stays put in the wind.',Balaclava:'A hood of brushed cashmere for the coldest mornings, tied softly under the chin.',Sweater:'A sweater with the warmth of a coat and almost none of the weight.','Leg Warmers':'Long, ribbed leg warmers to wear over tights, leggings or bare legs.',Top:'A sleeveless layer of brushed cashmere, close to the body and light as a breath.',Gloves:'Fingerless gloves for writing letters, holding cups and turning pages.',Thermal:'A base layer of cashmere to wear beneath everything else, all winter.',Socks:'Ankle socks in classic cashmere — the small luxury no one else sees.'};
-$('#desc').innerHTML=`<p>${D[p.t]||''}</p><p>${p.ser==='brushed'?'The cashmere is brushed after knitting, which raises a soft, airy halo across the surface.':'Knitted close and left unbrushed, for a clean line and a quiet surface.'}</p>`;
+const S={men:'field-scarf.jpg',women:'city-mother.jpg'};
+$('#sci').src=I+(p.fr.includes('women')?S.women:p.fr.includes('men')?S.men:'park-bench.jpg');
 
-// the cinematic scene: a still of the piece in the world
-const S={men:['field-scarf.jpg','A field in late November.','Worn the way it was meant to be: outside, in the wind, for years.'],women:['city-mother.jpg','The long way home.','Close to the body, through the city, through the season.'],unisex:['park-bench.jpg','A bench, a father, a winter afternoon.','The pieces that get passed between people are the ones that last.']};
-const s=S[p.f]; $('#sci').src=I+s[0]; $('#sci').alt=''; $('#sct').textContent=s[1]; $('#scp').textContent=s[2];
-
-const w=Object.values(P).filter(x=>x.id!==p.id&&x.im.length&&x.t!==p.t).sort((a,b)=>(b.f===p.f)-(a.f===p.f)).slice(0,4);
-$('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with')); GM.observe($('#scene'));
+const w=Object.values(P).filter(x=>x.id!==p.id&&x.ser===p.ser&&x.t!==p.t).sort((a,b)=>(b.im.length>0)-(a.im.length>0)).slice(0,4);
+$('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with'));
 });
 </script>
 </body></html>
