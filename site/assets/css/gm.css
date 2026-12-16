@@ -961,3 +961,12 @@ body{background:var(--bg)}
 .drawer .dh{height:52px!important;border-bottom:.5px solid var(--line)!important}
 .drawer .db{flex:1 1 auto;min-height:0}
 .drawer .df{border-top:.5px solid var(--line)!important}
+/* You may also like: a side-scrolling rail, four in view */
+.railsec{position:relative}
+.grid.rail{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:calc((100% - 3*var(--hair))/4);gap:var(--hair)!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.grid.rail::-webkit-scrollbar{display:none}
+.grid.rail>.p{scroll-snap-align:start}
+.rarw{position:absolute;z-index:3;transform:translateY(-50%);width:36px;height:36px;background:#fff;border:0;display:grid;place-items:center;font:400 16px/1 var(--sans);color:var(--ink);cursor:pointer;transition:color .3s}
+.rarw.l{left:12px}.rarw.r{right:12px}
+.rarw:disabled{color:#c9c3bd;cursor:default}
+@media (max-width:760px){.grid.rail{grid-auto-columns:calc((100% - var(--hair))/2)}}

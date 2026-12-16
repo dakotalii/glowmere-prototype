@@ -19,7 +19,7 @@ const MENU={
 const keyOf=a=>{const t=a.textContent.trim().toLowerCase();if(t.startsWith('bag'))return 'bag';return {women:'women',men:'men',gifts:'gifts','our story':'story',search:'search',account:'account'}[t]||null};
 const IMG='assets/img/',money=n=>'$'+Number(n).toLocaleString('en-US');
 const cat=()=>window.GMCAT||{},readBag=()=>{try{return JSON.parse(localStorage.getItem('gm-bag'))||[]}catch(e){return []}};
-const tile=(p,extra='')=>`<a class="mtile" href="product.html?p=${p.id||''}"><span class="mega-im">${p.im&&p.im.length?`<img src="${IMG+p.im[0]}" alt="" loading="lazy">`:''}</span><span class="mt-n">${p.n}</span><span class="mt-p">${extra||money(p.pr)}</span></a>`;
+const tile=(p,meta='',price)=>`<a class="mtile" href="product.html?p=${p.id||''}"><span class="mega-im">${p.im&&p.im.length?`<img src="${IMG+p.im[0]}" alt="" loading="lazy">`:''}</span><span class="mt-n">${p.n}</span>${meta?`<span class="mt-m">${meta}</span>`:''}<span class="mt-p">${money(price??p.pr)}</span></a>`;
 function special(k){
   const el=document.createElement('div');el.className='mega mega-'+k;el.dataset.k=k;el.hidden=true;
   if(k==='account'){
@@ -44,7 +44,7 @@ function special(k){
     el.innerHTML=`<div class="mega-in"><ul class="mega-cols"><li><button type="button" class="on">Your bag</button></li></ul><div class="mrow mbag"></div><div class="mega-sum"></div></div>`;
     el._open=()=>{const P=cat(),B=readBag(),row=el.querySelector('.mbag'),sum=el.querySelector('.mega-sum');
       const tot=B.reduce((a,x)=>a+(P[x.id]?P[x.id].pr*x.q:0),0),left=Math.max(0,198-tot);
-      row.innerHTML=B.length?B.slice(0,4).map(x=>{const p=Object.assign({id:x.id},P[x.id]||{n:x.id,pr:0,im:[]});return tile(p,[x.color,x.size].filter(Boolean).join(' · ')+(x.q>1?' × '+x.q:'')+' — '+money(p.pr*x.q))}).join('')+(B.length>4?`<a class="mtile more" href="bag.html"><span class="mt-n">+${B.length-4} more</span></a>`:''):`<p class="mempty">Your shopping bag, is still empty</p>`;
+      row.innerHTML=B.length?B.map(x=>{const p=Object.assign({id:x.id},P[x.id]||{n:x.id,pr:0,im:[]});return tile(p,[x.color,x.size].filter(Boolean).join(' · ')+(x.q>1?' × '+x.q:''),p.pr*x.q)}).join('')+(B.length>0?`<a class="mega-va mmore" href="bag.html">${B.length} ${B.length>1?'pieces':'piece'} in your bag</a>`:''):`<p class="mempty">Your shopping bag, is still empty</p>`;
       sum.innerHTML=`<span class="lb">${left>0?money(left)+' away from complimentary shipping':'Complimentary shipping'}</span><div class="ms-t"><span>Subtotal</span><span>${money(tot)}</span></div><a class="btn wide" href="bag.html">${B.length?'Checkout':'Discover the collections'}</a><a class="mega-va" href="bag.html">View bag</a>`;};
   }
   return el;
@@ -60,10 +60,10 @@ function build(k){
 function init(){
   const hd=document.querySelector('header.hd');if(!hd||hd.dataset.mega)return;hd.dataset.mega=1;
   const links=[...hd.querySelectorAll('.nav a')].filter(keyOf);if(!links.length)return;
-  const wrap=document.createElement('div');wrap.className='mega-wrap';hd.appendChild(wrap);
+  const wrap=document.createElement('div');wrap.className='mega-wrap';document.body.appendChild(wrap);const pin=()=>{wrap.style.top=Math.round(hd.getBoundingClientRect().bottom)+'px'};pin();addEventListener('resize',pin);
   const panels={};let open=null,tIn=0,tOut=0;
   const show=k=>{clearTimeout(tOut);if(open===k)return;Object.values(panels).forEach(p=>{p.hidden=true;p.classList.remove('on')});
-    const p=panels[k]||(panels[k]=wrap.appendChild(MENU[k]?build(k):special(k)));if(p._open)p._open();p.hidden=false;requestAnimationFrame(()=>p.classList.add('on'));
+    const p=panels[k]||(panels[k]=wrap.appendChild(MENU[k]?build(k):special(k)));if(p._open)p._open();pin();p.hidden=false;requestAnimationFrame(()=>p.classList.add('on'));
     links.forEach(a=>a.classList.toggle('mega-on',keyOf(a)===k));hd.classList.add('mega-open');open=k};
   const hide=()=>{Object.values(panels).forEach(p=>{p.classList.remove('on');setTimeout(()=>{if(!p.classList.contains('on'))p.hidden=true},300)});
     links.forEach(a=>a.classList.remove('mega-on'));hd.classList.remove('mega-open');open=null};
@@ -73,12 +73,13 @@ function init(){
     a.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches||open!==k){e.preventDefault();open===k?hide():show(k)}});});
   hd.addEventListener('mouseleave',()=>{clearTimeout(tIn);tOut=setTimeout(hide,220)});
   hd.addEventListener('mouseenter',()=>clearTimeout(tOut));
+  wrap.addEventListener('mouseenter',()=>clearTimeout(tOut));wrap.addEventListener('mouseleave',()=>{tOut=setTimeout(hide,220)});
   hd.querySelectorAll('.nav a:not(.mega-on)').forEach(a=>{if(!keyOf(a))a.addEventListener('mouseenter',()=>{tOut=setTimeout(hide,120)})});
   addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('header.hd .nav a');if(!a)return;const k=keyOf(a);if(k==='search'||k==='bag'||k==='account'){e.stopPropagation();if(open!==k||k==='search'){e.preventDefault();show(k)}}},true);
   window.GM=window.GM||{};window.GM.openPanel=w=>show(w==='search'?'search':'bag');
   if(/search\.html/.test(location.pathname)){show('search');const q=new URLSearchParams(location.search).get('q');if(q){const i=panels.search.querySelector('input');i.value=q;i.dispatchEvent(new Event('input'))}}
-  document.addEventListener('click',e=>{if(open&&!hd.contains(e.target))hide()});
+  document.addEventListener('click',e=>{if(open&&!hd.contains(e.target)&&!wrap.contains(e.target))hide()});
   addEventListener('scroll',()=>{if(open&&!(open==='search'&&document.activeElement&&document.activeElement.tagName==='INPUT'))hide()},{passive:true});
 }
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0)):setTimeout(init,0);

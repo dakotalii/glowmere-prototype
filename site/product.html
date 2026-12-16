@@ -85,8 +85,16 @@ $('#add').onclick=()=>{if(needSize())return;bag.add(p.id,color,size,1,wrap);GM.o
 $('#buy').onclick=()=>{if(needSize())return;bag.add(p.id,color,size,1,wrap);location.href='bag.html'};
 
 
-const w=Object.values(P).filter(x=>x.id!==p.id&&x.ser===p.ser&&x.t!==p.t).sort((a,b)=>(b.im.length>0)-(a.im.length>0)).slice(0,4);
+const w=Object.values(P).filter(x=>x.id!==p.id&&x.im.length).sort((a,b)=>((b.ser===p.ser)-(a.ser===p.ser))||((a.t===p.t)-(b.t===p.t))).slice(0,12);
 $('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with'));
+// "You may also like" slides sideways: four in view, more to the right
+{const r=$('#with');r.classList.add('rail');const sec=r.parentElement;sec.classList.add('railsec');
+ sec.insertAdjacentHTML('beforeend','<button class="rarw l" aria-label="Previous">‹</button><button class="rarw r" aria-label="Next">›</button>');
+ const L=sec.querySelector('.rarw.l'),R=sec.querySelector('.rarw.r'),step=()=>r.clientWidth;
+ const upd=()=>{L.disabled=r.scrollLeft<4;R.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-4};
+ L.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});R.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
+ r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ const pos=()=>{const im=r.querySelector('.pi');if(im){const t=im.offsetTop+im.offsetHeight/2;L.style.top=R.style.top=(r.offsetTop+t)+'px'}};pos();addEventListener('resize',pos);setTimeout(pos,400);}
 // pairs well with: four pieces of other types, one of each, not already shown above
 {const seen=new Set(w.map(x=>x.id).concat(p.id)),types=new Set([p.t]),pick=[];
  for(const x of Object.values(P).sort((a,b)=>(b.ser===p.ser)-(a.ser===p.ser))){if(pick.length>=4)break;if(seen.has(x.id)||types.has(x.t)||!x.im.length)continue;types.add(x.t);pick.push(x)}
