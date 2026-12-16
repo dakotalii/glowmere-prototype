@@ -685,3 +685,12 @@ html{overflow-x:hidden}
 .sortmenu{background:var(--bg)!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
 .sortbtn,.seemore,.sortmenu,.btn{border-radius:0;border-width:1px;border-color:var(--ink)}
 .sortbtn,.seemore{background:var(--bg)!important}
+/* sort: quiet, no box on the trigger, hairline menu, sentence-case options */
+.sortbtn{border:0!important;background:transparent!important;min-width:0;height:auto;padding:4px 0;gap:10px;border-bottom:1px solid transparent!important}
+.sortbtn:hover{border-bottom-color:var(--ink)!important}
+.sortmenu{border:1px solid var(--line)!important;min-width:220px;padding:10px 0;top:calc(100% + 10px);box-shadow:0 12px 30px -24px rgba(43,37,33,.35)}
+.sortmenu li{font:400 14px/1.2 var(--sans)!important;letter-spacing:.01em!important;text-transform:none!important;color:var(--mute);padding:10px 20px}
+.sortmenu li:hover{color:var(--ink)}
+.sortmenu li.on{color:var(--ink)}
+.sortmenu li.on::after{display:none}
+.seemore{border-color:var(--ink)!important}
