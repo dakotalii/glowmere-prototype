@@ -455,3 +455,16 @@ h3{font-size:17px}
 .giftnote .ph-img{height:100vh;min-height:600px;overflow:hidden;margin:0 calc(-1*var(--g))}
 .giftnote .txt{max-width:560px;margin:56px auto 0}
 @media (max-width:760px){.steps li{padding:0 0 32px}.grid{gap:48px 12px}}
+/* equal-height image rows everywhere */
+.map3 .cv{aspect-ratio:3/4}
+.map3 a,.map3 figure{display:flex;flex-direction:column}
+.map3 .more{align-self:flex-start}
+.halo .cv{aspect-ratio:4/5}
+.feature .cv{aspect-ratio:4/3}
+/* big image beside short text */
+.duo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;min-height:100vh}
+.duo .im{height:100vh;min-height:600px;overflow:hidden}
+.duo .tx{padding:0 clamp(32px,7vw,120px);text-align:center}
+.duo.flip .im{order:2}
+.steps li{border:0!important}
+@media (max-width:760px){.duo{grid-template-columns:1fr;min-height:0}.duo .im{height:80vh}.duo.flip .im{order:0}.duo .tx{padding:56px var(--g) 0}}
