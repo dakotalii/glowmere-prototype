@@ -733,3 +733,5 @@ main>section:last-child:has(> .s3)+*{}
 .ft .cols a{line-height:2.2}
 .legal{margin-top:96px!important;padding-top:28px}
 @media (max-width:760px){.ft{padding:88px var(--g) 36px!important}.legal{margin-top:56px!important}}
+.ft{border-top:0!important}
+main{padding-bottom:var(--band)}
