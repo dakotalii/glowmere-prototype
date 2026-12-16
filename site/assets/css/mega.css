@@ -104,3 +104,6 @@ header.hd .nav a:hover::after,header.hd .nav a:focus-visible::after,header.hd .n
 .mega-sum{height:100%}
 .mega-sum .mega-va{margin-top:auto}
 .mbag{align-self:start}
+/* one "View all" per strip: only the one under the photo */
+.mega-p .mega-va{display:none!important}
+.mbag .mmore{display:none!important}

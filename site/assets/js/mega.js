@@ -24,7 +24,7 @@ function special(k){
   const el=document.createElement('div');el.className='mega mega-'+k;el.dataset.k=k;el.hidden=true;
   if(k==='account'){
     el.innerHTML=`<div class="mega-in"><ul class="mega-cols"><li><button type="button" class="on">Account</button></li></ul>
-     <div class="mega-links"><div class="mega-p"><ul style="--r:4"><li><a href="account.html">Log in</a></li><li><a href="account.html#create">Create account</a></li><li><a href="account.html">Continue with Google</a></li><li><a href="account.html">Continue with email</a></li></ul></div></div>
+     <div class="mega-links"><div class="mega-p"><ul style="--r:3"><li><a href="account.html#create">Create account</a></li><li><a href="account.html">Continue with Google</a></li><li><a href="account.html">Continue with email</a></li></ul></div></div>
      <a class="mega-feat" href="account.html"><span class="mega-im"><img src="${IMG}gift-hand.jpg" alt="" loading="lazy"></span><span class="mega-cap">Account</span><span class="mega-va">Log in</span></a></div>`;
   }
   if(k==='search'){
