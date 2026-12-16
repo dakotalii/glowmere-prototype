@@ -32,7 +32,8 @@ window.GMCAT={
 "t": "Thermal Pants",
 "d": "100% cashmere thermal pants for men, with natural warmth and a soft feel against the skin. Available in Black, Charcoal and Oatmeal, in sizes M–4XL. See the size guide for measurements and fit recommendations.",
 "im": [
-"stack-o.jpg"
+"stack-o.jpg",
+"legs.jpg"
 ]
 },
 "harbor-brushed-cashmere-mock-neck-sweater": {
@@ -66,7 +67,10 @@ window.GMCAT={
 "t": "Sweater",
 "d": "A men’s brushed cashmere mock neck sweater with a soft finish and an easy, relaxed shape.",
 "im": [
-"harbor.jpg"
+"harbor.jpg",
+"ivory-a.jpg",
+"lc-still.jpg",
+"fibre.jpg"
 ]
 },
 "whisper-classic-cashmere-snood": {
@@ -98,7 +102,10 @@ window.GMCAT={
 "t": "Neck Warmer",
 "d": "A soft solid-colour neck warmer designed for easy cold-weather layering.",
 "im": [
-"lc-halo-oat.jpg"
+"lc-halo-oat.jpg",
+"chimney-on.jpg",
+"lc-hug.jpg",
+"lc-lilac.jpg"
 ]
 },
 "sunday-classic-cashmere-crewneck-sweater": {
@@ -137,7 +144,10 @@ window.GMCAT={
 "t": "Sweater",
 "d": "A soft cashmere crewneck sweater with a relaxed, versatile shape.",
 "im": [
-"sunday.jpg"
+"sunday.jpg",
+"ivory-a.jpg",
+"lc-still.jpg",
+"fibre.jpg"
 ]
 },
 "edinburgh-checked-brushed-cashmere-scarf": {
@@ -167,7 +177,9 @@ window.GMCAT={
 "d": "A winter classic in substantial, soft and plush brushed cashmere. timeless checks bring character and comfort to cold-weather dressing.",
 "im": [
 "scarf-argyle.jpg",
-"scarf-detail.jpg"
+"scarf-detail.jpg",
+"sophie-on.jpg",
+"lc-rust.jpg"
 ]
 },
 "paper-plane-brushed-cashmere-scarf": {
@@ -195,7 +207,10 @@ window.GMCAT={
 "t": "Scarf",
 "d": "A sharp, lightweight silhouette like a folded paper plane opening into shape.Material: 100% Cashmere.Slim, elongated and finished with pointed ends, this brushed cashmere scarf brings an edgy, lively touch to any look.",
 "im": [
-"lc-scarf-cut.jpg"
+"lc-scarf-cut.jpg",
+"scarf-detail.jpg",
+"sophie-on.jpg",
+"lc-rust.jpg"
 ]
 },
 "step-classic-cashmere-ankle-socks": {
@@ -224,7 +239,8 @@ window.GMCAT={
 "t": "Socks",
 "d": "Essential softness and warmth for everyday walking.Material: 100% Cashmere.breathable, moisture-managing and warm without feeling bulky. these cashmere ankle socks prove that exceptional comfort needs very little space.",
 "im": [
-"legs.jpg"
+"legs.jpg",
+"stack-box.jpg"
 ]
 },
 "score-ribbed-cashmere-leg-warmers": {
@@ -254,7 +270,8 @@ window.GMCAT={
 "t": "Leg Warmers",
 "d": "Textured stripes give these cashmere leg warmers extra depth and character. warm, versatile and open to more styling possibilities.",
 "im": [
-"legs.jpg"
+"legs.jpg",
+"stack-o.jpg"
 ]
 },
 "hearth-classic-cashmere-vest": {
@@ -294,7 +311,8 @@ window.GMCAT={
 "d": "A warm V-neck cashmere vest designed for comfortable layering in colder weather.",
 "im": [
 "hearth.jpg",
-"hearth-on.jpg"
+"hearth-on.jpg",
+"fibre.jpg"
 ]
 },
 "journey-over-the-knee-cashmere-socks": {
@@ -323,7 +341,9 @@ window.GMCAT={
 "t": "Socks",
 "d": "Over-the-knee length opens up more ways to dress for warmth. wear them as a statement layer or as a light, seamless layer underneath.",
 "im": [
-"tree-d.jpg"
+"tree-d.jpg",
+"legs.jpg",
+"stack-box.jpg"
 ]
 },
 "ballet-classic-cashmere-leg-warmers": {
@@ -353,7 +373,8 @@ window.GMCAT={
 "t": "Leg Warmers",
 "d": "Light and flexible, these soft cashmere leg warmers add warmth without limiting movement. easy to layer, wear and carry.",
 "im": [
-"legs.jpg"
+"legs.jpg",
+"stack-o.jpg"
 ]
 },
 "piano-classic-cashmere-gloves": {
@@ -384,7 +405,9 @@ window.GMCAT={
 "t": "Gloves",
 "d": "A soft five-finger knit gloves – classic cashmere designed for comfortable warmth and everyday layering.",
 "im": [
-"mitts-red.jpg"
+"mitts-red.jpg",
+"lc-tie.jpg",
+"knot-a.jpg"
 ]
 },
 "snowball-classic-cashmere-mittens": {
@@ -413,7 +436,9 @@ window.GMCAT={
 "t": "Gloves",
 "d": "A soft two-finger knit gloves – classic cashmere designed for comfortable warmth and everyday layering.",
 "im": [
-"knot-a.jpg"
+"knot-a.jpg",
+"lc-tie.jpg",
+"mitts-red.jpg"
 ]
 },
 "opera-long-classic-cashmere-gloves": {
@@ -445,7 +470,10 @@ window.GMCAT={
 "t": "Gloves",
 "d": "Long cashmere arm warmers designed for flexible warmth from wrist to forearm.",
 "im": [
-"knot-red.jpg"
+"knot-red.jpg",
+"lc-tie.jpg",
+"mitts-red.jpg",
+"knot-a.jpg"
 ]
 },
 "tapestry-classic-cashmere-headband": {
@@ -474,7 +502,8 @@ window.GMCAT={
 "t": "Headband",
 "d": "The headband is a soft cashmere knit, finished with a classic snowflake pattern for warmth around the ears. cozy, cheerful and unmistakably winter.",
 "im": [
-"tree-red.jpg"
+"tree-red.jpg",
+"beanies-macro.jpg"
 ]
 },
 "chimney-classic-cashmere-neck-warmer": {
@@ -507,7 +536,9 @@ window.GMCAT={
 "d": "Lightweight and breathable, this cable-knit neck warmer is made from classic cashmere for gentle warmth on cool spring and autumn days.",
 "im": [
 "chimney.jpg",
-"chimney-on.jpg"
+"chimney-on.jpg",
+"lc-hug.jpg",
+"lc-lilac.jpg"
 ]
 },
 "lattice-classic-cashmere-snood": {
@@ -535,7 +566,9 @@ window.GMCAT={
 "t": "Neck Warmer",
 "d": "A lightweight open-knit neck warmer designed for soft warmth without bulk.",
 "im": [
-"lc-lilac.jpg"
+"lc-lilac.jpg",
+"chimney-on.jpg",
+"lc-hug.jpg"
 ]
 },
 "stirrup-merino-wool-crew-socks": {
@@ -562,7 +595,8 @@ window.GMCAT={
 "t": "Socks",
 "d": "A soft classic merino wool socks designed for comfortable warmth and everyday layering.",
 "im": [
-"stack-box.jpg"
+"stack-box.jpg",
+"legs.jpg"
 ]
 },
 "pinecone-cable-knit-cashmere-beanie": {
@@ -591,7 +625,10 @@ window.GMCAT={
 "t": "Beanie",
 "d": "The hat is a classic cable-knit cashmere beanie, finished with a wide ribbed cuff for a warm and comfortable fit. soft, timeless and easy to wear.",
 "im": [
-"lc-grey-beanie.jpg"
+"lc-grey-beanie.jpg",
+"beanies-macro.jpg",
+"acorn.jpg",
+"cloud-on.jpg"
 ]
 },
 "dawn-brushed-cashmere-sweater": {
@@ -630,7 +667,9 @@ window.GMCAT={
 "d": "The soft brushed surface catches the light like the first glow of a winter morning.",
 "im": [
 "dawn-ivory.jpg",
-"ivory-a.jpg"
+"ivory-a.jpg",
+"lc-still.jpg",
+"fibre.jpg"
 ]
 },
 "wisp-brushed-cashmere-sleeveless-top": {
@@ -666,7 +705,8 @@ window.GMCAT={
 "t": "Top",
 "d": "The open armholes and airy brushed texture make this sleeveless layer feel as light as a wisp.",
 "im": [
-"lc-still.jpg"
+"lc-still.jpg",
+"ivory-a.jpg"
 ]
 },
 "veil-knitted-cashmere-shawl": {
@@ -698,7 +738,9 @@ window.GMCAT={
 "t": "Shawl",
 "d": "A lightweight knitted cashmere wrap designed to sit softly over the shoulders.",
 "im": [
-"shawl.jpg"
+"shawl.jpg",
+"cello-on.jpg",
+"studio-scarf.jpg"
 ]
 },
 "walk-classic-cashmere-crew-socks": {
@@ -727,7 +769,9 @@ window.GMCAT={
 "t": "Socks",
 "d": "Extra length extends the warmth beyond the ankle, keeping more of the leg comfortably covered. soft, practical and easy to layer.",
 "im": [
-"grey-ribbon.jpg"
+"grey-ribbon.jpg",
+"legs.jpg",
+"stack-box.jpg"
 ]
 },
 "letter-fingerless-brushed-cashmere-gloves": {
@@ -757,7 +801,9 @@ window.GMCAT={
 "t": "Gloves",
 "d": "A soft one-piece fingerless gloves – brushed cashmere designed for comfortable warmth and everyday layering.",
 "im": [
-"lc-tie.jpg"
+"lc-tie.jpg",
+"mitts-red.jpg",
+"knot-a.jpg"
 ]
 },
 "handshake-kids-brushed-cashmere-scarf": {
@@ -791,7 +837,10 @@ window.GMCAT={
 "t": "Scarf",
 "d": "Small in size but full of warmth, this brushed cashmere mini scarf adds a playful accent to any look. easy to style and also suited to toddler.",
 "im": [
-"lc-rust.jpg"
+"lc-rust.jpg",
+"scarf-detail.jpg",
+"sophie-on.jpg",
+"kept.jpg"
 ]
 },
 "june-womens-cashmere-thermal-leggings": {
@@ -827,7 +876,9 @@ window.GMCAT={
 "t": "Thermal Pants",
 "d": "100% cashmere thermal pants for women, with natural warmth and a soft feel against the skin. Available in Black, Charcoal and Oatmeal, in sizes M–4XL. See the size guide for measurements and fit recommendations.",
 "im": [
-"gift-stack.jpg"
+"gift-stack.jpg",
+"legs.jpg",
+"stack-o.jpg"
 ]
 },
 "braid-cable-knit-cashmere-socks": {
@@ -857,7 +908,9 @@ window.GMCAT={
 "t": "Socks",
 "d": "A substantial cable knit meets the natural softness of cashmere. plush, comforting and made for the coldest winter days.",
 "im": [
-"lc-tie2.jpg"
+"lc-tie2.jpg",
+"legs.jpg",
+"stack-box.jpg"
 ]
 },
 "portrait-classic-cashmere-off-shoulder-top": {
@@ -895,7 +948,8 @@ window.GMCAT={
 "t": "Top",
 "d": "A fitted off-shoulder cashmere knit top with a clean neckline and soft feel.",
 "im": [
-"ivory-a.jpg"
+"ivory-a.jpg",
+"lc-still.jpg"
 ]
 },
 "cocoon-brushed-cashmere-balaclava": {
@@ -924,7 +978,8 @@ window.GMCAT={
 "t": "Balaclava",
 "d": "The hood is crafted from soft brushed cashmere with an adjustable drawstring, designed to keep the head, ears and neck comfortably covered. warm and made for",
 "im": [
-"cocoon.jpg"
+"cocoon.jpg",
+"beanies-macro.jpg"
 ]
 },
 "ribbon-long-brushed-cashmere-scarf": {
@@ -957,7 +1012,10 @@ window.GMCAT={
 "t": "Scarf",
 "d": "Exceptionally soft and surprisingly lightweight, this solid-colour scarf offers the airy, fluffy warmth of brushed cashmere.",
 "im": [
-"lc-olive.jpg"
+"lc-olive.jpg",
+"scarf-detail.jpg",
+"sophie-on.jpg",
+"lc-rust.jpg"
 ]
 },
 "hug-brushed-cashmere-neck-warmer": {
@@ -989,7 +1047,9 @@ window.GMCAT={
 "t": "Neck Warmer",
 "d": "Soft brushed cashmere wraps closely around the neck, creating lightweight warmth without bulk. cozy, minimal and easy to layer.",
 "im": [
-"lc-hug.jpg"
+"lc-hug.jpg",
+"chimney-on.jpg",
+"lc-lilac.jpg"
 ]
 },
 "acorn-brushed-cashmere-cuff-beanie": {
@@ -1022,7 +1082,10 @@ window.GMCAT={
 "t": "Beanie",
 "d": "Brushed cashmere cuff beanie.",
 "im": [
-"acorn.jpg"
+"acorn.jpg",
+"beanies-macro.jpg",
+"lc-grey-beanie.jpg",
+"cloud-on.jpg"
 ]
 },
 "sophies-world-brushed-cashmere-triangle-scarf": {
@@ -1054,7 +1117,9 @@ window.GMCAT={
 "d": "Irresistibly soft brushed cashmere triangle scarf.",
 "im": [
 "sophie.jpg",
-"sophie-on.jpg"
+"sophie-on.jpg",
+"scarf-detail.jpg",
+"lc-rust.jpg"
 ]
 },
 "cello-brushed-cashmere-triangle-wrap": {
@@ -1086,7 +1151,9 @@ window.GMCAT={
 "d": "Generous triangle wrap, creating enveloping softness and warmth.",
 "im": [
 "cello.jpg",
-"cello-on.jpg"
+"cello-on.jpg",
+"shawl.jpg",
+"studio-scarf.jpg"
 ]
 },
 "wing-brushed-cashmere-capelet": {
@@ -1116,7 +1183,9 @@ window.GMCAT={
 "t": "Shawl",
 "d": "Designed to rest softly over the shoulders, this brushed cashmere capelet brings gentle warmth without restricting movement. light, comforting and easy to lay",
 "im": [
-"studio-scarf.jpg"
+"studio-scarf.jpg",
+"cello-on.jpg",
+"shawl.jpg"
 ]
 },
 "cloud-brushed-cashmere-beanie": {
@@ -1149,7 +1218,9 @@ window.GMCAT={
 "d": "The hat is a lightweight brushed cashmere beanie, crafted with a soft, fluffy finish for a warm and comfortable fit. simple, cozy and effortlessly wearable.",
 "im": [
 "cloud.jpg",
-"cloud-on.jpg"
+"cloud-on.jpg",
+"beanies-macro.jpg",
+"lc-grey-beanie.jpg"
 ]
 }
 };

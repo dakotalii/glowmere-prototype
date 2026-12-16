@@ -643,3 +643,19 @@ main>section.sec:first-child{padding-top:var(--top)!important}
 .ab-img img{aspect-ratio:16/9;height:auto}
 @media (max-width:760px){.ab-img{width:auto;margin-left:var(--g);margin-right:var(--g)}.ab-img img{aspect-ratio:4/5}}
 .ab-text .more{display:inline-block}
+/* ===== multi-angle product tile ===== */
+.pi .trk{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pi .trk::-webkit-scrollbar{display:none}
+.pi .trk>img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;transform:none!important}
+.pi .trk>.ph{position:relative;flex:0 0 100%}
+.arw{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;background:rgba(251,249,245,.92);display:grid;place-items:center;font:400 16px/1 var(--sans);color:var(--ink);opacity:0;transition:opacity .25s;cursor:pointer;z-index:2}
+.arw.l{left:12px}.arw.r{right:12px}
+.p:hover .arw{opacity:1}
+@media (hover:none){.arw{opacity:1}}
+.pmeta{display:flex;gap:10px;align-items:flex-start;padding:14px 12px 0}
+.pmeta .pn,.pmeta .pp{padding:0!important;margin:0!important;text-align:left}
+.pmeta .pp{margin-top:2px!important}
+.qadd{width:16px;height:16px;flex:none;margin-top:2px;cursor:pointer;opacity:.55;transition:opacity .2s}
+.qadd:hover{opacity:1}
+.qadd svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1}
+.trio .pmeta{padding:12px 0 0}
