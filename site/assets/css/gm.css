@@ -835,3 +835,19 @@ body{background:var(--bg)}
   .pt-grid{padding:0;gap:var(--s2) var(--s2)}
   .pt-grid .pmeta{padding-top:10px}
 }
+/* info accordions, Reformation-style: roomier rows, larger titles, +/− marks, indented body, first one open */
+.acc{margin-top:var(--s3);border-top:0!important}
+.acc details{border-bottom:1px solid var(--line)}
+.acc details:last-child{border-bottom:0}
+.acc summary{padding:22px 0!important;font:400 15px/1.4 var(--sans)!important;letter-spacing:.01em!important;color:var(--ink)}
+.acc summary::after{content:""!important;width:12px;height:12px;flex:none;transform:none!important;
+  background:linear-gradient(currentColor,currentColor) center/12px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 12px no-repeat;transition:background-size .3s}
+.acc details[open]:not(.closing) summary::after{background-size:12px 1px,1px 0}
+.acc .ab{padding:0 var(--s2) 28px!important;font:400 14px/1.7 var(--sans);color:var(--ink-2);max-width:none}
+.acc .ab p+p{margin-top:12px}
+.acc .ab #desc{color:var(--ink)}
+.kv{margin:16px 0;padding:0}
+.kv div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.kv div:last-child{border-bottom:1px solid var(--line)}
+.kv dt,.kv dd{margin:0;font-size:13px}
+.kv dt{color:var(--mute)}
