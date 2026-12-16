@@ -774,3 +774,10 @@ img.plx{transition:none!important;will-change:transform;transform:scale(1.3)}
     padding:var(--s3) max(var(--g),calc((50vw - 420px)/2)) var(--band)!important}
   .info::-webkit-scrollbar{display:none}
 }
+/* hover: colour swatches + count under the price */
+.p .pmeta{flex-wrap:wrap}
+.pcol{flex-basis:100%;display:flex;align-items:center;gap:6px;height:14px;margin-top:10px;opacity:0;transform:translateY(-3px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.pcol i{width:11px;height:11px;border:.5px solid var(--frame);box-sizing:border-box;display:block}
+.pcol em{font:400 11px/1 var(--sans);font-style:normal;letter-spacing:.04em;color:var(--mute);margin-left:6px}
+.p:hover .pcol,.p:focus-visible .pcol{opacity:1;transform:none}
+@media (hover:none){.pcol{opacity:1;transform:none}}

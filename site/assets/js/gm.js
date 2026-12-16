@@ -44,11 +44,16 @@ function media(p,cls=''){
   if(p.im&&p.im.length) return `<img src="${I+p.im[0]}" alt="${p.n}, ${p.s}" loading="lazy">`+(p.im[1]?`<img class="alt" src="${I+p.im[1]}" alt="" loading="lazy">`:'');
   return `<span class="ph"><b>${p.n}</b></span>`;
 }
+function swatches(p){
+  const n=p.c.length;if(!n)return'';
+  const dots=p.c.slice(0,8).map(c=>`<i title="${c}" style="background:${C[c]||'#ccc'}"></i>`).join('');
+  return `<span class="pcol" aria-label="${n} ${n>1?'colours':'colour'}: ${p.c.join(', ')}">${dots}<em>${n} ${n>1?'colours':'colour'}</em></span>`;
+}
 function card(p,o={}){
   // Hermès-style tile: several angles in one card, white square arrows on hover, bag icon beside the name
   const imgs=p.im.length?p.im.map((s,i)=>`<img src="${I+s}" alt="${i?'':p.n+', '+p.s}" loading="lazy">`).join(''):media(p);
   const arrows=p.im.length>1?`<span class="arw l" role="button" aria-label="Previous angle">‹</span><span class="arw r" role="button" aria-label="Next angle">›</span>`:'';
-  return `<a class="p rv" href="product.html?p=${p.id}"><span class="pi"><span class="trk">${imgs}</span>${arrows}</span><span class="pmeta"><span><span class="pn">${p.n}</span><span class="pp">${money(p.pr)}</span></span></span></a>`;
+  return `<a class="p rv" href="product.html?p=${p.id}"><span class="pi"><span class="trk">${imgs}</span>${arrows}</span><span class="pmeta"><span><span class="pn">${p.n}</span><span class="pp">${money(p.pr)}</span></span>${swatches(p)}</span></a>`;
 }
 // one listener for every card: arrows switch angle, bag icon adds the first colour and size
 document.addEventListener('click',e=>{
