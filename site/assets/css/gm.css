@@ -723,3 +723,7 @@ main>section:last-child:has(> .s3)+*{}
 .ft .cols{row-gap:var(--s3)}
 .legal{margin-top:var(--s3)}
 @media (max-width:760px){.s3{padding:48px var(--g)}.s3>div{padding:var(--s2) 0!important}}
+.s3{padding:112px var(--g)!important}
+.s3 p{max-width:360px;font-size:18px}
+.s3 .lb{margin-bottom:20px}
+@media (max-width:760px){.s3{padding:72px var(--g)!important}}
