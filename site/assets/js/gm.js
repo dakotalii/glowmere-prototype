@@ -101,7 +101,7 @@ function chrome(){
     if(a.dataset.open==='bag'&&/bag\.html/.test(location.pathname))return;
     e.preventDefault();openPanel(a.dataset.open)}));
   window.GM.openPanel=openPanel;
-  function openPanel(w){veil.classList.add('on');(w==='bag'?dr:se).classList.add('on');if(w==='search')setTimeout(()=>$('input',se).focus(),300)}
+  function openPanel(w){veil.classList.add('on');veil.classList.toggle('light',w==='search');(w==='bag'?dr:se).classList.add('on');if(w==='search')setTimeout(()=>$('input',se).focus(),300)}
   window.GM.toast=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),2400)};
   initSearch(se);
   renderBag();
@@ -117,6 +117,8 @@ function initSearch(root){
     let list=Object.values(P);
     if(q){list=list.filter(p=>[p.n,p.s,p.t,p.ser,...p.tg,...p.c].join(' ').toLowerCase().includes(q))}
     else list=list.filter(p=>p.tg.includes('homepage'));
+    const compact=root.classList.contains('search');
+    if(compact){grid.innerHTML=list.length?list.slice(0,6).map(p=>`<a class="srow" href="product.html?p=${p.id}"><span class="sim">${p.im.length?`<img src="${I+p.im[0]}" alt="">`:''}</span><span class="stx"><span class="sn">${p.n}</span><span class="ss">${p.s}</span>${swatches(p)}</span><span class="sp">${money(p.pr)}</span></a>`).join('')+(list.length>6||q?`<a class="sall lb" href="search.html${q?'?q='+encodeURIComponent(inp.value):''}">See all results</a>`:''):`<p class="empty">No results for “${inp.value}”.</p>`;return}
     grid.innerHTML=list.length?list.slice(0,12).map(p=>card(p,{dots:false,quick:false})).join(''):`<p class="empty" style="grid-column:1/-1">No results for “${inp.value}”.</p>`;
     $$('.rv',grid).forEach(e=>e.classList.add('in'));
   }
