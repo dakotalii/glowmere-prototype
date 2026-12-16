@@ -46,8 +46,8 @@ function media(p,cls=''){
 }
 function swatches(p){
   const n=p.c.length;if(!n)return'';
-  const dots=p.c.slice(0,8).map(c=>`<i title="${c}" style="background:${C[c]||'#ccc'}"></i>`).join('');
-  return `<span class="pcol" aria-label="${n} ${n>1?'colours':'colour'}: ${p.c.join(', ')}">${dots}<em>${n} ${n>1?'colours':'colour'}</em></span>`;
+  const dots=p.c.map(c=>`<i title="${c}" style="background:${C[c]||'#ccc'}"></i>`).join('');
+  return `<span class="pcol" aria-label="${n} ${n>1?'colours':'colour'}: ${p.c.join(', ')}">${dots}</span>`;
 }
 function card(p,o={}){
   // Hermès-style tile: several angles in one card, white square arrows on hover, bag icon beside the name
