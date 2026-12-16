@@ -712,3 +712,14 @@ html{overflow-x:hidden}
 /* menu as a column of cells: a hairline between every option */
 .sortmenu{padding:0!important}
 .sortmenu li{padding:13px 14px!important;border-top:.5px solid var(--frame)}
+/* service strip: a full band, not a squeezed line */
+section.sec:has(> .s3){padding:0!important}
+.s3{background:var(--paper-2);padding:64px var(--g);gap:var(--gut);border:0}
+.s3>div{padding:0 var(--s3)!important;display:flex;flex-direction:column;align-items:center}
+.s3 .lb{margin-bottom:var(--s2)}
+.s3 p{max-width:300px;font-size:17px;line-height:1.6;color:var(--ink-2)}
+main>section:last-child:has(> .s3)+*{}
+.ft{margin-top:0!important;padding:72px var(--g) 32px}
+.ft .cols{row-gap:var(--s3)}
+.legal{margin-top:var(--s3)}
+@media (max-width:760px){.s3{padding:48px var(--g)}.s3>div{padding:var(--s2) 0!important}}
