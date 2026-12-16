@@ -188,10 +188,11 @@ function enhance(sel){
   const lbl=document.createElement('span');b.append(lbl);b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 12 12"><path d="M2 4.5l4 3.5 4-3.5"/></svg>');
   const m=document.createElement('ul');m.className='ddmenu';m.setAttribute('role','listbox');m.hidden=true;
   const paint=()=>{lbl.textContent=sel.options[sel.selectedIndex]?.text||'';
-    m.innerHTML=[...sel.options].map((o,i)=>`<li role="option" data-i="${i}"${i===sel.selectedIndex?' class="on" aria-selected="true"':''}>${o.text}</li>`).join('')};
+    m.innerHTML=[...sel.options].map((o,i)=>o.disabled?'':`<li role="option" data-i="${i}"${i===sel.selectedIndex?' class="on" aria-selected="true"':''}>${o.text}</li>`).join('')};
+  new MutationObserver(paint).observe(sel,{childList:true});
   paint();
   sel.after(w);w.append(sel,b,m);sel.classList.add('ddnative');
-  b.onclick=e=>{e.preventDefault();e.stopPropagation();const open=m.hidden;$$('.ddmenu').forEach(x=>{x.hidden=true;x.parentElement.classList.remove('open')});m.hidden=!open;w.classList.toggle('open',open)};
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();paint();const open=m.hidden;$$('.ddmenu').forEach(x=>{x.hidden=true;x.parentElement.classList.remove('open')});m.hidden=!open;w.classList.toggle('open',open)};
   m.onclick=e=>{const li=e.target.closest('li');if(!li)return;e.stopPropagation();sel.selectedIndex=+li.dataset.i;sel.dispatchEvent(new Event('change',{bubbles:true}));paint();m.hidden=true;w.classList.remove('open')};
 }
 function enhanceAll(root=document){$$('select',root).forEach(enhance)}

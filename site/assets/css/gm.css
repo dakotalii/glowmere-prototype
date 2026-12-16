@@ -871,3 +871,32 @@ body{background:var(--bg)}
 .sz button:hover{border-color:var(--ink)!important}
 .sz button.on,.sz button:active{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
 .sz{gap:6px}
+/* buttons: brown sweeps in on hover; larger, more legible label */
+.btn:not(.light),.setbtn{
+  background:linear-gradient(var(--ink),var(--ink)) left/0% 100% no-repeat,var(--bg)!important;
+  transition:background-size .45s cubic-bezier(.22,.61,.36,1),color .3s,border-color .3s!important;
+  font:400 13px/1 var(--sans)!important;letter-spacing:.14em!important;text-transform:uppercase;height:52px!important}
+.btn:not(.light):hover,.btn:not(.light):focus-visible,.setbtn:hover,.setbtn:focus-visible{
+  background:linear-gradient(var(--ink),var(--ink)) left/100% 100% no-repeat,var(--bg)!important;color:#fff!important;border-color:var(--ink)!important}
+.btn:not(.light):active,.setbtn:active{background:linear-gradient(#000,#000) left/100% 100% no-repeat!important;color:#fff!important}
+.buylink,.fitlink,.more.lb{font-size:12px!important;letter-spacing:.12em}
+/* product info: Reformation-scale type — larger and easier to read */
+.info .crumbs{font-size:12px!important}
+.info h1{font:400 26px/1.25 var(--sans)!important}
+.info .sub{font-size:16px!important}
+.info .price{font-size:18px!important;margin:var(--s2) 0 var(--s3)!important}
+.info .opt .lb,.info .opt .row .lb{font-size:12px;letter-spacing:.14em}
+.info .opt{margin-bottom:var(--s3)}
+.info .wrapopt .serif{font-size:18px!important}
+.info .mute{font-size:13px!important;line-height:1.6}
+.info .ddw{margin-top:12px}
+.info .ddbtn{height:52px;font-size:15px;padding:0 16px}
+.info .ddmenu li{font-size:15px;padding:14px 16px}
+#szw.need .ddbtn{border-color:#9a3b2e}
+.acc summary{font-size:16px!important}
+.acc .ab{font-size:15px!important}
+.kv dt,.kv dd{font-size:14px!important}
+.fitscale .lbls{font-size:13px}
+.fitlink{font-size:12px!important}
+.ddbtn span:empty::before{content:"Select";color:var(--mute)}
+.info .ddw.open{z-index:5}

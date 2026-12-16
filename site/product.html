@@ -17,7 +17,7 @@
       <div class="price" id="pp"></div>
 
       <div class="opt"><div class="row"><span class="lb">Colour</span><span class="lb mute" id="cname"></span></div><div class="sw" id="sw"></div></div>
-      <div class="opt" id="szw"><div class="row"><span class="lb">Size: <span id="szn"></span></span></div><div class="sz" id="sz"></div></div>
+      <div class="opt" id="szw"><div class="row"><span class="lb">Size</span></div><select id="szsel" aria-label="Select a size"></select></div>
 
       <label class="wrapopt"><span class="serif" style="font-size:17px">Gift service</span><span class="lb" id="wraplb" style="margin-left:auto">Add</span></label>
       <button class="btn solid wide" id="add">Add to shopping bag</button>
@@ -65,12 +65,12 @@ $('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img
  addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
  if(n<2)$('.galnav').hidden=true;}
 
-let color=p.c[0], size=p.sz?p.sz[0]:null, wrap=false;
+let color=p.c[0], size=null, wrap=false;
 $('#sw').innerHTML=p.c.map((c,i)=>`<button class="${i?'':'on'} ${(h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255>.86})(C[c]||'#cccccc')?'lt':''}" style="background:${C[c]||'#ccc'}" aria-label="${c}" data-c="${c}"></button>`).join('');
 $('#cname').textContent=color;
 $$('#sw button').forEach(b=>{b.onclick=()=>{$$('#sw button').forEach(x=>x.classList.toggle('on',x===b));color=b.dataset.c;$('#cname').textContent=color}});
-if(p.sz){$('#szn').textContent=size;$('#sz').innerHTML=p.sz.map((s,i)=>`<button class="${i?'':'on'}" data-s="${s}">${s}</button>`).join('');
-  $$('#sz button').forEach(b=>b.onclick=()=>{$$('#sz button').forEach(x=>x.classList.toggle('on',x===b));size=b.dataset.s;$('#szn').textContent=size});}
+if(p.sz){const sel=$('#szsel');sel.innerHTML='<option value="" disabled selected>Select a size</option>'+p.sz.map(s=>`<option>${s}</option>`).join('');
+  sel.onchange=()=>{size=sel.value;$('#szw').classList.remove('need')};}
 else $('#szw').remove();
 // size & fit panel (Reformation-style scale) — only for pieces that come in sizes. Placeholder reading until real fit data exists.
 if(p.sz){const acc=$('.acc'),d=document.createElement('details');d.open=true;
@@ -79,8 +79,9 @@ if(p.sz){const acc=$('.acc'),d=document.createElement('details');d.open=true;
  const row=$('#szw .row'),a=document.createElement('button');a.type='button';a.className='lb fitlink';a.textContent='Size & fit';row.append(a);
  a.onclick=()=>{if(!d.open)d.querySelector('summary').click();const info=$('.info');info.scrollTo({top:d.offsetTop-80,behavior:'smooth'})};}
 $('.wrapopt').onclick=e=>{e.preventDefault();wrap=!wrap;$('#wraplb').textContent=wrap?'Added':'Add'};
-$('#add').onclick=()=>{bag.add(p.id,color,size,1,wrap);GM.openPanel('bag')};
-$('#buy').onclick=()=>{bag.add(p.id,color,size,1,wrap);location.href='bag.html'};
+const needSize=()=>{if(p.sz&&!size){$('#szw').classList.add('need');setTimeout(()=>$('#szw .ddbtn')?.click(),0);GM.toast('Please select a size');return true}return false};
+$('#add').onclick=()=>{if(needSize())return;bag.add(p.id,color,size,1,wrap);GM.openPanel('bag')};
+$('#buy').onclick=()=>{if(needSize())return;bag.add(p.id,color,size,1,wrap);location.href='bag.html'};
 
 
 const w=Object.values(P).filter(x=>x.id!==p.id&&x.ser===p.ser&&x.t!==p.t).sort((a,b)=>(b.im.length>0)-(a.im.length>0)).slice(0,4);
