@@ -158,5 +158,20 @@ function captions(){
     t.remove();
   });
 }
-document.addEventListener('DOMContentLoaded',()=>{captions();chrome();motion();});
+// parallax: large photos drift inside their frames, slower than the page
+function parallax(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const sel='.film>img,.ab-img img,.duo .im img,.acct .frame .cv img,.giftnote .ph-img img,.art figure .cv img';
+  const imgs=$$(sel);if(!imgs.length)return;
+  imgs.forEach(i=>i.classList.add('plx'));
+  let tick=false;
+  const run=()=>{tick=false;const vh=innerHeight;
+    for(const i of imgs){const box=i.parentElement.getBoundingClientRect();
+      if(box.bottom<-200||box.top>vh+200)continue;
+      const p=((box.top+box.height/2)-vh/2)/(vh/2+box.height/2); // -1 … 1 across the viewport
+      i.style.transform=`translate3d(0,${(-p*6).toFixed(2)}%,0) scale(1.14)`;}};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+  addEventListener('resize',run);run();
+}
+document.addEventListener('DOMContentLoaded',()=>{captions();chrome();motion();parallax();});
 })();

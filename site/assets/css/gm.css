@@ -740,3 +740,6 @@ main{padding-bottom:var(--band)}
 .acct .frame .cv{aspect-ratio:auto!important;height:calc(100vh - 72px - 112px);min-height:420px;max-height:860px}
 .acct .frame .cv img{height:100%}
 @media (max-width:760px){.acct{min-height:0}.acct .frame .cv{height:56vh}}
+/* parallax images: no transition so they track the scroll exactly */
+img.plx{transition:none!important;will-change:transform;transform:scale(1.14)}
+.ab-img,.duo .im,.acct .frame .cv,.giftnote .ph-img,.art figure .cv{overflow:hidden}
