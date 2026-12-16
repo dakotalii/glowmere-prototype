@@ -52,3 +52,7 @@ header.hd.mega-open .logo img{filter:none!important}
 .mega-feat .mega-va{margin-top:8px}
 .mega-links ul{grid-template-rows:repeat(var(--r,4),36px)}
 .mega-links a.mega-va{font:400 11px/1 var(--sans,'Jost',sans-serif)!important;letter-spacing:.16em;color:var(--ink,#2B2521)!important;border-bottom:1px solid currentColor}
+/* every header link answers the pointer the same way: a hairline that draws in from the centre */
+header.hd .nav a{position:relative;opacity:1!important;border-bottom:0!important;padding:6px 0}
+header.hd .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:50% 50%;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+header.hd .nav a:hover::after,header.hd .nav a:focus-visible::after,header.hd .nav a.mega-on::after{transform:scaleX(1)}
