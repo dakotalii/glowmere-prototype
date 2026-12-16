@@ -663,3 +663,6 @@ main>section.sec:first-child{padding-top:var(--top)!important}
 main>.coll-bar{padding:0 var(--g)!important;height:56px;background:var(--bg);margin-top:var(--s3)!important}
 main>.coll-bar+.filters+section{margin-top:var(--s2)!important}
 .pmeta{gap:0}
+.morebar{display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin-top:var(--s3);text-align:center}
+.morebar[hidden]{display:none}
+.morebar .more{color:var(--ink)}
