@@ -37,8 +37,6 @@
     </div>
   </section>
 
-  <section class="scene"><div class="film"><img id="sci" src="" alt=""><i class="shade"></i></div></section>
-
   <section class="sec"><div class="head"><h2>You may also like</h2><a class="more lb" href="collection.html?c=all">Discover the collections</a></div><div class="grid" id="with"></div></section>
 </main>
 
@@ -67,8 +65,6 @@ $('.wrapopt').onclick=e=>{e.preventDefault();wrap=!wrap;$('#wraplb').textContent
 $('#add').onclick=()=>{bag.add(p.id,color,size,1,wrap);GM.openPanel('bag')};
 $('#buy').onclick=()=>{bag.add(p.id,color,size,1,wrap);location.href='bag.html'};
 
-const S={men:'field-scarf.jpg',women:'city-mother.jpg'};
-$('#sci').src=I+(p.fr.includes('women')?S.women:p.fr.includes('men')?S.men:'park-bench.jpg');
 
 const w=Object.values(P).filter(x=>x.id!==p.id&&x.ser===p.ser&&x.t!==p.t).sort((a,b)=>(b.im.length>0)-(a.im.length>0)).slice(0,4);
 $('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with'));
