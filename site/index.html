@@ -219,6 +219,8 @@ const fo=sm(cl((p-OUT-.02)/.08));fin.style.opacity=fo;fin.classList.toggle('on',
 function tick(){cur+=(tgt-cur)*.12;draw(cur);if(Math.abs(tgt-cur)>.0005)raf=requestAnimationFrame(tick);else raf=0}
 function upd(){const r=gs.getBoundingClientRect();tgt=cl(-r.top/(gs.offsetHeight-innerHeight));if(!raf)raf=requestAnimationFrame(tick)}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();cur=tgt;draw(cur);
+// Safari can throttle scroll events during momentum scrolling: while the section is on screen, read its position every frame so it replays the same way in both directions, every pass
+let live=false;const loop=()=>{if(!live)return;upd();requestAnimationFrame(loop)};new IntersectionObserver(es=>es.forEach(e=>{const w=live;live=e.isIntersecting;if(live&&!w)requestAnimationFrame(loop)})).observe(gs);
 })();
 (()=>{const P=document.getElementById('ltr'),pk=document.getElementById('peek'),ims=[...pk.querySelectorAll('img')],cap=document.getElementById('pcap');
 // wrap every word so the photo can open right under the line of the word you point at
