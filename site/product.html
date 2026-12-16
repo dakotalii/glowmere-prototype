@@ -37,7 +37,6 @@
     </div>
   </section>
 
-  <section class="pdet" id="pdet" aria-label="Details"></section>
   <section class="sec partner"><div class="head"><h2>Pairs well with</h2></div><div class="pt-wrap"><figure class="pt-look"><img id="ptlook" src="" alt=""></figure><div class="pt-grid" id="partner"></div></div></section>
   <section class="sec"><div class="head"><h2>You may also like</h2><a class="more lb" href="collection.html?c=all">Discover the collections</a></div><div class="grid" id="with"></div></section>
 </main>
@@ -46,10 +45,10 @@
 document.addEventListener('DOMContentLoaded',()=>{
 const {P,C,I,$,$$,money,qs,card,media,bag}=GM;
 const p=P[qs('p')]||P['hearth-classic-cashmere-vest'];
-// detail strip between the product and "You may also like" (stand-in close-ups for now)
+// detail close-ups join the gallery (stand-ins from the Dec 3 shoot)
 {const t=(p.t||'').toLowerCase();
  const set=/beanie|hat|snood|neck/.test(t)?['det-lilac.jpg','det-olive.jpg','det-fibre.jpg']:/scarf|shawl|stole/.test(t)?['det-tie.jpg','det-back.jpg','det-fibre.jpg']:['det-back.jpg','det-lilac.jpg','det-fibre-wind.jpg'];
- document.getElementById('pdet').innerHTML=set.map(f=>`<figure><img src="assets/img/${f}" alt="" loading="lazy"></figure>`).join('');}
+ window.DET=set;}
 document.title=`${p.n} — ${p.s} | Glowmere`;
 const serName={brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'}[p.ser];
 $('#crumb').innerHTML=`<span><a href="index.html">Home</a></span><span><a href="collection.html?c=all">${serName}</a></span>`;
@@ -58,10 +57,12 @@ $('#desc').textContent=p.d;
 $('#craft').textContent=`Brushed cashmere is gently raised after knitting to release a soft halo of fine fibres. This finishing process creates ${p.n} — ${p.s}’s airy, exceptionally soft texture while preserving cashmere’s natural warmth and lightness.`;
 
 const ims=p.im;
-$('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img src="${I+s}" alt="${i?'':p.n+' — '+p.s}">`:media(p)}</div>`).join('');
-{const g=$('#gal'),n=g.children.length,cnt=()=>Math.round(g.scrollLeft/g.clientWidth)+1;
- const upd=()=>{$('#gc').textContent=cnt()+' / '+n};upd();g.addEventListener('scroll',upd,{passive:true});
- const go=d=>g.scrollTo({left:(cnt()-1+d)*g.clientWidth,behavior:'smooth'});
+$('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img src="${I+s}" alt="${i?'':p.n+' — '+p.s}">`:media(p)}</div>`).join('')
+  +(window.DET||[]).map(f=>`<div class="s det"><img src="assets/img/${f}" alt="" loading="lazy"></div>`).join('');
+{const g=$('#gal'),n=g.children.length,step=()=>g.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(g).columnGap||0),
+ max=()=>Math.max(1,Math.round((g.scrollWidth-g.clientWidth)/step())+1),cnt=()=>Math.min(n,Math.round(g.scrollLeft/step())+1);
+ const upd=()=>{$('#gc').textContent=cnt()+' / '+n;$('#gp').disabled=g.scrollLeft<4;$('#gn').disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-4};upd();g.addEventListener('scroll',upd,{passive:true});
+ const go=d=>g.scrollTo({left:(cnt()-1+d)*step(),behavior:'smooth'});
  $('#gp').onclick=()=>go(-1);$('#gn').onclick=()=>go(1);
  addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
  if(n<2)$('.galnav').hidden=true;}
