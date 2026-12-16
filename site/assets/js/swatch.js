@@ -27,3 +27,17 @@ document.addEventListener('mouseout',e=>{
   const a=e.target.closest&&e.target.closest('a.p.swon');if(!a||a.contains(e.relatedTarget))return;
   const img=a.querySelector('.pi img:not(.alt)');if(img&&img.dataset.orig)img.src=img.dataset.orig;a.classList.remove('swon');
 });
+// homepage tiles: white square arrows on hover to step through the product's photos (same as the inner-page cards)
+document.addEventListener('DOMContentLoaded',()=>{
+  const P=window.GMCAT||{};
+  document.querySelectorAll('a.p[href*="product.html?p="]').forEach(a=>{
+    const p=P[new URL(a.href).searchParams.get('p')],pi=a.querySelector('.pi');if(!p||!p.im||p.im.length<2||!pi||pi.querySelector('.harw'))return;
+    pi.style.position='relative';
+    pi.insertAdjacentHTML('beforeend','<span class="harw l" role="button" aria-label="Previous photo">‹</span><span class="harw r" role="button" aria-label="Next photo">›</span>');
+    let i=-1;const img=pi.querySelector('img:not(.alt)');
+    pi.querySelectorAll('.harw').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
+      if(!img.dataset.orig)img.dataset.orig=img.src;
+      i=(i+(b.classList.contains('r')?1:-1)+p.im.length+1)%(p.im.length+1);
+      img.src=i===p.im.length?img.dataset.orig:'assets/img/'+p.im[i];a.classList.add('stepped')}));
+  });
+});
