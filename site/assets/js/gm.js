@@ -240,3 +240,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   sec.addEventListener('mousemove',e=>{const r=sec.getBoundingClientRect();target=-((e.clientX-r.left)/r.width-0.5)*8;kick()});
   sec.addEventListener('mouseleave',()=>{target=0;kick()});
 });
+// hovering a colour swatch on a card shows that colour's photo (stand-in mapping: nth colour -> nth photo until real colour shots exist)
+document.addEventListener('mouseover',e=>{
+  const sw=e.target.closest&&e.target.closest('.pcol i');if(!sw)return;
+  const card=sw.closest('.p,.srow,.mtile');const trk=card&&card.querySelector('.trk');if(!trk)return;
+  const i=[...sw.parentElement.children].indexOf(sw),n=trk.children.length;if(!n)return;
+  trk.scrollTo({left:(i%n)*trk.clientWidth,behavior:'smooth'});
+});

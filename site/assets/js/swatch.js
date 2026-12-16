@@ -15,3 +15,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     a.append(s);
   });
 });
+// homepage tiles: hovering a swatch shows that colour's photo (stand-in: nth colour -> nth catalogue photo)
+document.addEventListener('mouseover',e=>{
+  const sw=e.target.closest&&e.target.closest('a.p .pcol i');if(!sw)return;
+  const a=sw.closest('a.p'),p=(window.GMCAT||{})[new URL(a.href).searchParams.get('p')];if(!p||!p.im||!p.im.length)return;
+  const img=a.querySelector('.pi img:not(.alt)');if(!img)return;
+  if(!img.dataset.orig)img.dataset.orig=img.src;
+  const i=[...sw.parentElement.children].indexOf(sw);img.src='assets/img/'+p.im[i%p.im.length];a.classList.add('swon');
+});
+document.addEventListener('mouseout',e=>{
+  const a=e.target.closest&&e.target.closest('a.p.swon');if(!a||a.contains(e.relatedTarget))return;
+  const img=a.querySelector('.pi img:not(.alt)');if(img&&img.dataset.orig)img.src=img.dataset.orig;a.classList.remove('swon');
+});
