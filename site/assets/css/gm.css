@@ -953,3 +953,11 @@ body{background:var(--bg)}
 .srow .pcol{margin-top:8px;height:10px;gap:4px}
 .srow .pcol i{width:10px;height:10px}
 .srow:hover .pcol,.srow:focus-visible .pcol{opacity:1}
+/* bag opens as the same small card as search, under the Bag link */
+.drawer{top:84px!important;right:var(--g)!important;bottom:auto!important;width:min(420px,calc(100vw - 2*var(--g)))!important;max-height:min(640px,calc(100vh - 110px));
+  border:.5px solid var(--frame);box-shadow:0 18px 40px rgba(21,17,14,.08);transform:translateY(-8px)!important;opacity:0;pointer-events:none;
+  transition:opacity .35s cubic-bezier(.4,0,.2,1),transform .35s cubic-bezier(.4,0,.2,1)!important}
+.drawer.on{transform:none!important;opacity:1;pointer-events:auto}
+.drawer .dh{height:52px!important;border-bottom:.5px solid var(--line)!important}
+.drawer .db{flex:1 1 auto;min-height:0}
+.drawer .df{border-top:.5px solid var(--line)!important}

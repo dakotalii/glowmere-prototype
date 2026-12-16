@@ -101,7 +101,7 @@ function chrome(){
     if(a.dataset.open==='bag'&&/bag\.html/.test(location.pathname))return;
     e.preventDefault();openPanel(a.dataset.open)}));
   window.GM.openPanel=openPanel;
-  function openPanel(w){veil.classList.add('on');veil.classList.toggle('light',w==='search');(w==='bag'?dr:se).classList.add('on');if(w==='search')setTimeout(()=>$('input',se).focus(),300)}
+  function openPanel(w){veil.classList.add('on');veil.classList.add('light');(w==='bag'?dr:se).classList.add('on');if(w==='search')setTimeout(()=>$('input',se).focus(),300)}
   window.GM.toast=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),2400)};
   initSearch(se);
   renderBag();
