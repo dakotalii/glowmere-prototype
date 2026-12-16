@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help &amp; contact — Glowmere</title>
+<link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/gm.js"></script>
+</head>
+<body>
+<main>
+  <section class="two">
+    <div>
+      <span class="lb mute">Help &amp; contact</span>
+      <h1 style="margin:14px 0 12px">Write to us.</h1>
+      <p class="lede">Our customer care team replies within 48 hours. If it’s about an order, include the order number — it helps us help you faster.</p>
+      <form class="form" id="cf" style="margin-top:28px">
+        <div class="pair"><label class="field"><span>First and last name *</span><input required></label><label class="field"><span>E-mail address *</span><input type="email" required></label></div>
+        <label class="field"><span>Subject</span><select><option>An order</option><option>A return</option><option>A product</option><option>Gifting</option><option>Something else</option></select></label>
+        <label class="field"><span>Your message *</span><textarea rows="4" required></textarea></label>
+        <label class="check" style="margin-top:18px"><input type="checkbox" required><span>I accept the <a class="more" href="policy.html?p=privacy-policy">privacy policy</a> for the processing of my personal data.</span></label>
+        <button class="btn solid" style="margin-top:24px;justify-self:start">Send request</button>
+      </form>
+      <div class="ok" id="ok">Thank you. Your note is with us — expect a reply within 48 hours.</div>
+      <div style="margin-top:56px;display:flex;gap:40px"><div><span class="lb mute">Instagram</span><p class="serif" style="font-size:18px"><a href="https://www.instagram.com/glowmere_official/" target="_blank" rel="noopener">@glowmere_official</a></p></div><div><span class="lb mute">TikTok</span><p class="serif" style="font-size:18px"><a href="https://www.tiktok.com/@glowmere90" target="_blank" rel="noopener">@glowmere90</a></p></div></div>
+    </div>
+    <div>
+      <div class="frame" style="margin-bottom:48px"><div class="cv" style="aspect-ratio:16/10"><img src="assets/img/gift-hand.jpg" alt="" style="object-position:50% 40%"></div></div>
+      <span class="lb mute">Often asked</span>
+      <div class="acc" style="margin-top:14px">
+        <details><summary>Where is my order?</summary><div class="ab"><p>We email your tracking link as soon as the order ships. You can also follow it under “My orders” in your account.</p></div></details>
+        <details><summary>How do I pay?</summary><div class="ab"><p>Online payment is not yet open — checkout does not currently place orders or take payment. We’ll write when it does.</p></div></details>
+        <details><summary>Are the pieces new?</summary><div class="ab"><p>Yes. Glowmere sells new cashmere clothing and accessories only.</p></div></details>
+        <details><summary>Where do I find sizes and materials?</summary><div class="ab"><p>On each product page: material, images, care instructions and measurements.</p></div></details>
+        <details><summary>How do returns work?</summary><div class="ab"><p>Request a return within 30 days of delivery. Pieces must be unused, in original condition, with the tag attached. Return postage is yours for a change of mind, and ours if a piece is defective or incorrect.</p></div></details>
+        <details><summary>Do you ship to me?</summary><div class="ab"><p>We ship worldwide, including the EU and the US. Delivery times and costs are shown at checkout, and Glowmere pays import duties.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+<script>document.addEventListener('DOMContentLoaded',()=>{GM.$('#cf').onsubmit=e=>{e.preventDefault();e.target.hidden=true;GM.$('#ok').classList.add('on')}})</script>
+</body></html>

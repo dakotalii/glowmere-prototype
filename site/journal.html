@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal — Glowmere</title>
+<link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/gm.js"></script>
+</head>
+<body>
+<main>
+  <section class="sec" style="padding-top:150px"><div class="head" style="border-bottom:1px solid var(--line);padding-bottom:24px"><div><span class="lb mute">Letters from Glowmere</span><h1 style="margin-top:12px">Journal</h1></div><span class="lb mute">Notes, openings and events</span></div>
+    <article class="feature rv">
+      <a class="frame" href="article.html"><div class="cv"><img src="assets/img/gift-stack.jpg" alt="Brushed cashmere pieces stacked with a red ribbon"></div></a>
+      <div><span class="lb mute">11 November 2026 · Events</span><h2 style="font-size:clamp(28px,3vw,40px);margin:14px 0 16px;line-height:1.15"><a href="article.html">Three days in Hamburg: a brushed cashmere pop-up</a></h2>
+        <p class="lede">From 29 to 31 October we opened a small room in Hamburg — brushed sweaters, scarves, beanies and gloves, all in 100% Inner Mongolian cashmere.</p>
+        <a class="more lb" style="margin-top:24px" href="article.html">Read the letter</a></div>
+    </article></section>
+
+  <section class="sec"><div class="head"><h2>Coming letters</h2></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <a class="p rv" href="care.html"><span class="pi" style="aspect-ratio:3/2"><img src="assets/img/care-kit.jpg" alt="" loading="lazy"></span><span class="lb mute" style="display:block;margin-top:16px">Guide</span><span class="pn">How to care for cashmere, in four steps</span></a>
+      <a class="p rv" href="story.html"><span class="pi" style="aspect-ratio:3/2"><img src="assets/img/mongolia.jpg" alt="" loading="lazy"></span><span class="lb mute" style="display:block;margin-top:16px">Origin</span><span class="pn">The rhythm of nature: where our fibre grows</span></a>
+      <a class="p rv" href="gifts.html?g=festive"><span class="pi" style="aspect-ratio:3/2"><img src="assets/img/gift-hand.jpg" alt="" loading="lazy"></span><span class="lb mute" style="display:block;margin-top:16px">Season</span><span class="pn">Three pieces, wrapped together: the gift edit</span></a>
+    </div></section>
+
+  <section class="sec"><div class="frame narrow rv" style="text-align:center;padding:56px 32px"><span class="lb mute">Letters from Glowmere</span><h2 style="font-size:30px;margin:14px 0 24px">Stay close, stay warm.</h2>
+    <form id="nl" style="display:flex;gap:16px;max-width:440px;margin:0 auto;align-items:flex-end"><label class="field" style="flex:1;text-align:left"><span>Your email address</span><input type="email" required></label><button class="lb more">Subscribe</button></form>
+    <p class="mute" style="font-size:11px;margin-top:14px">New arrivals, store openings and events — a few times a season.</p></div></section>
+</main>
+<script>document.addEventListener('DOMContentLoaded',()=>{GM.$('#nl').onsubmit=e=>{e.preventDefault();GM.toast('Thank you — the next letter is yours.');e.target.reset()}})</script>
+</body></html>

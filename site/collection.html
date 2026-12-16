@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collection — Glowmere</title>
+<link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/gm.js"></script>
+</head>
+<body data-over="1">
+<main>
+  <section class="film short" id="cf"><img id="cfi" src="" alt=""><i class="shade"></i>
+    <span class="tc" id="ctc">SC. 01 — WINTER</span>
+    <div class="ttl"><div><span class="lb crumbs"><span><a href="index.html">Home</a></span><span id="ccr">Collection</span></span><h1 id="ct" style="margin-top:14px">Collection</h1><p id="cd"></p></div></div>
+  </section>
+
+  <div class="coll-bar">
+    <div class="l"><button class="chip" id="ftog" aria-expanded="false">Filter <span id="fcount"></span></button>
+      <div class="seg" role="group" aria-label="Finish"><button class="on" data-s="">All</button><button data-s="brushed">Brushed</button><button data-s="classic">Classic</button></div></div>
+    <div class="r"><span class="lb count" id="cnt"></span>
+      <label class="lb">Sort&nbsp;<select id="sort"><option value="series">Cashmere series</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="az">A–Z</option></select></label></div>
+  </div>
+  <div class="filters" id="filters" hidden>
+    <div><span class="lb">For</span><div class="opts" data-k="f"></div></div>
+    <div><span class="lb">Head to toe</span><div class="opts" data-k="z"></div></div>
+    <div><span class="lb">Piece</span><div class="opts" data-k="t"></div></div>
+    <div><span class="lb">Colour</span><div class="opts" data-k="c"></div></div>
+  </div>
+
+  <section class="sec" style="padding-top:56px"><div class="grid" id="grid"></div></section>
+
+  <section class="sec"><div class="head"><h2>Other rooms of the house</h2></div>
+    <div class="grid" id="rooms" style="grid-template-columns:repeat(3,1fr)"></div></section>
+
+  <section class="sec"><div class="s3">
+    <div><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span class="lb">Delivery</span><p>Complimentary on orders over $198</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5v4h4"/></svg><span class="lb">Returns</span><p>Within 30 days of delivery</p></div>
+    <div><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="lb">Gift wrapping</span><p>Complimentary, with a card</p></div>
+  </div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const {P,C,COLL,I,$,$$,money,qs,card}=GM;
+const key=COLL[qs('c')]?qs('c'):'all', M=COLL[key];
+document.title=M.t+' — Glowmere';
+$('#cfi').src=I+M.im; $('#cfi').style.objectPosition=M.pos; $('#cfi').alt=M.t;
+$('#ct').textContent=M.t; $('#ccr').textContent=M.t; $('#cd').textContent=M.d;
+const base=Object.values(P).filter(M.f||(()=>true));
+const st={s:'',f:new Set(),z:new Set(),t:new Set(),c:new Set(),sort:'series'};
+const labels={f:{women:'Women',men:'Men',unisex:'Unisex'}};
+// build filter options from what's in this collection
+$$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(p=>k==='c'?p.c:[p[k]]))];
+  o.innerHTML=vals.map(v=>`<button class="chip" data-v="${v}">${k==='c'?`<i style="width:10px;height:10px;border-radius:50%;background:${C[v]};box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></i>`:''}${(labels[k]||{})[v]||v}</button>`).join('');
+  $$('button',o).forEach(b=>b.onclick=()=>{st[k].has(b.dataset.v)?st[k].delete(b.dataset.v):st[k].add(b.dataset.v);b.classList.toggle('on');draw()})});
+$('#ftog').onclick=()=>{const f=$('#filters');f.hidden=!f.hidden;$('#ftog').setAttribute('aria-expanded',!f.hidden)};
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));st.s=b.dataset.s;draw()});
+$('#sort').onchange=e=>{st.sort=e.target.value;draw()};
+const QUOTE=`<div class="interlude rv"><div class="frame"><div class="cv"><img src="${I+M.qi}" alt="" loading="lazy"></div></div><q>${M.q}</q></div>`;
+function draw(){
+  let L=base.filter(p=>(!st.s||p.ser===st.s)&&(!st.f.size||st.f.has(p.f))&&(!st.z.size||st.z.has(p.z))&&(!st.t.size||st.t.has(p.t))&&(!st.c.size||p.c.some(c=>st.c.has(c))));
+  const srt={series:(a,b)=>a.ser.localeCompare(b.ser)||(b.im.length>0)-(a.im.length>0),lo:(a,b)=>a.pr-b.pr,hi:(a,b)=>b.pr-a.pr,az:(a,b)=>a.n.localeCompare(b.n)}[st.sort];
+  L.sort(srt);
+  const n=st.f.size+st.z.size+st.t.size+st.c.size; $('#fcount').textContent=n?'('+n+')':'';
+  $('#cnt').textContent=L.length+(L.length===1?' piece':' pieces');
+  const cards=L.map(p=>card(p));
+  if(cards.length>=6) cards.splice(4,0,QUOTE);  // a still from the film after the first row
+  $('#grid').innerHTML=cards.length?cards.join(''):`<p class="empty" style="grid-column:1/-1">No pieces match — <a class="more lb" href="#" id="clr">clear filters</a></p>`;
+  const clr=$('#clr'); if(clr) clr.onclick=e=>{e.preventDefault();['f','z','t','c'].forEach(k=>st[k].clear());st.s='';$$('.opts .chip,.seg button').forEach(b=>b.classList.remove('on'));$('.seg button').classList.add('on');draw()};
+  GM.observe($('#grid'));
+}
+draw();
+const rooms=[['women','Women','women.jpg'],['men','Men','men.jpg'],['scarves','Scarves','scarves-tree.jpg'],['gifts','Gifts','gift-hand.jpg'],['cashmere-beanies','Beanies','acorn.jpg']].filter(r=>r[0]!==key).slice(0,3);
+$('#rooms').innerHTML=rooms.map(r=>`<a class="p rv" href="collection.html?c=${r[0]}"><span class="pi" style="aspect-ratio:3/4"><img src="${I+r[2]}" alt="${r[1]}" loading="lazy"></span><span class="lb" style="display:block;text-align:center;margin-top:16px">${r[1]}</span></a>`).join('');
+GM.observe($('#rooms'));
+});
+</script>
+</body></html>

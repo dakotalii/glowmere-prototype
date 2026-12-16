@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital gift card — Glowmere</title>
+<link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/gm.js"></script>
+</head>
+<body>
+<main>
+  <section class="gc">
+    <div class="gc-stage"><img src="assets/img/park-dusk.jpg" alt=""><div class="gcard"><div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/img/logo.png" alt="Glowmere"><span class="lb" style="font-size:9px">Gift card</span></div><div><div class="v" id="gv">$150</div><div class="to" id="gto">For someone you love</div></div></div></div>
+    <div>
+      <span class="lb mute">Digital gift card</span>
+      <h1 style="margin:14px 0 12px">Let them choose their winter.</h1>
+      <p class="lede">Delivered by email, with your message, on the day you choose. Valid on any Glowmere piece online for 24 months.</p>
+
+      <div class="opt" style="margin-top:34px"><div class="row" style="margin-bottom:12px"><span class="lb">Value</span></div>
+        <div class="vals" id="vals"></div>
+        <label class="field"><span>Or a value of your own ($25 – $1,000)</span><input type="number" min="25" max="1000" step="5" id="cv" placeholder="—"></label></div>
+
+      <div class="form">
+        <div class="pair"><label class="field"><span>Their first name</span><input id="fn"></label><label class="field"><span>Their last name</span><input id="ln"></label></div>
+        <label class="field"><span>Your message (200 characters)</span><textarea id="m" maxlength="200" rows="2"></textarea></label>
+        <div class="pair" style="margin-top:14px"><div><span class="lb mute">Send to</span><div class="seg" style="margin-top:10px" id="to"><button class="on">Them</button><button>Me</button></div></div>
+          <div><span class="lb mute">Arrives</span><div class="seg" style="margin-top:10px" id="when"><button class="on">Now</button><button>On a date</button></div><input type="date" id="dt" hidden class="field" style="margin-top:8px"></div></div>
+      </div>
+      <button class="btn solid wide" style="margin-top:32px" id="add">Add gift card — <span id="bv">$150</span></button>
+
+      <ol class="how"><li>Choose the value.</li><li>Write a message, with their first and last name.</li><li>Send it to them, or to yourself — now, or on a chosen date.</li><li>Add your details, accept the gift card terms, and pay.</li></ol>
+      <p class="mute" style="font-size:12px;margin-top:18px">Non-refundable and not exchangeable for cash.</p>
+    </div>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const {$,$$}=GM; let v=150;
+$('#vals').innerHTML=[50,100,150,200,300].map(x=>`<button class="chip${x===150?' on':''}" data-v="${x}">$${x}</button>`).join('');
+const set=x=>{v=x;$('#gv').textContent='$'+x;$('#bv').textContent='$'+x};
+$$('#vals .chip').forEach(b=>b.onclick=()=>{$$('#vals .chip').forEach(c=>c.classList.toggle('on',c===b));$('#cv').value='';set(+b.dataset.v)});
+$('#cv').oninput=e=>{const x=+e.target.value;$$('#vals .chip').forEach(c=>c.classList.remove('on'));if(x>=25&&x<=1000)set(x)};
+const nm=()=>{const n=($('#fn').value+' '+$('#ln').value).trim();$('#gto').textContent=$('#m').value.trim()?`“${$('#m').value.trim().slice(0,60)}${$('#m').value.length>60?'…':''}”`:(n?'For '+n:'For someone you love')};
+['#fn','#ln','#m'].forEach(s=>$(s).oninput=nm);
+$$('.seg').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>{$$('button',g).forEach(x=>x.classList.toggle('on',x===b));if(g.id==='when')$('#dt').hidden=b.textContent==='Now'}));
+$('#add').onclick=()=>GM.toast('Gift card of $'+v+' added — checkout opens with the live store.');
+});
+</script>
+</body></html>

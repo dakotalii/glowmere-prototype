@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policies — Glowmere</title>
+<link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/gm.js"></script>
+</head>
+<body>
+<main>
+  <section class="policy">
+    <nav><span class="lb mute" style="margin-bottom:6px">Policies</span>
+      <a href="policy.html?p=shipping-policy" data-p="shipping-policy">Shipping</a>
+      <a href="policy.html?p=refund-policy" data-p="refund-policy">Returns &amp; refunds</a>
+      <a href="policy.html?p=privacy-policy" data-p="privacy-policy">Privacy</a>
+      <a href="policy.html?p=terms-of-service" data-p="terms-of-service">Terms of service</a></nav>
+    <div class="doc" id="doc"></div>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const {$,$$,qs}=GM;
+const D={
+ 'shipping-policy':['Shipping',`<p class="lede">We ship worldwide, including the EU and the United States, with tracked couriers such as DHL and UPS.</p>
+  <h2>Costs and times</h2><p>Delivery is complimentary on orders over $198. Standard costs and delivery times for your address are shown at checkout; express delivery is offered where available.</p>
+  <h2>Duties</h2><p>Glowmere pays import duties — nothing more is due on arrival.</p>
+  <h2>Tracking</h2><p>Your tracking link arrives by email when your order ships, and is always under “My orders” in your account.</p>`],
+ 'refund-policy':['Returns & refunds',`<p class="lede">If a piece isn’t right, you have 30 days from delivery to request a return.</p>
+  <h2>Condition</h2><ul><li>Unused and in original condition</li><li>With the tag attached</li></ul>
+  <h2>Postage</h2><p>For a change of mind, return postage is yours. If a piece arrives defective or incorrect, we cover it.</p>
+  <h2>How</h2><p>Write to customer care with your order number. <a class="more" href="contact.html">Contact us</a></p>`],
+ 'privacy-policy':['Privacy',`<p class="note">Design template — the legal text is carried over unchanged from the live policy when this page is built into the theme.</p>
+  <h2>What we collect</h2><p>—</p><h2>How we use it</h2><p>—</p><h2>Your rights</h2><p>—</p><h2>Contact</h2><p>—</p>`],
+ 'terms-of-service':['Terms of service',`<p class="note">Design template — the legal text is carried over unchanged from the live terms when this page is built into the theme.</p>
+  <h2>Overview</h2><p>—</p><h2>Orders and payment</h2><p>—</p><h2>Gift cards</h2><p>Digital gift cards are valid for 24 months from delivery, are non-refundable and cannot be exchanged for cash.</p><h2>Governing law</h2><p>—</p>`]
+};
+const k=D[qs('p')]?qs('p'):'shipping-policy';
+document.title=D[k][0]+' — Glowmere';
+$('#doc').innerHTML=`<span class="lb mute">Policy</span><h1 style="margin:14px 0 24px">${D[k][0]}</h1>`+D[k][1]+`<p class="mute" style="margin-top:48px;font-size:12px">Last updated December 2026</p>`;
+$$('.policy nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===k));
+});
+</script>
+</body></html>
