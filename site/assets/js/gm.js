@@ -167,7 +167,7 @@ function captions(){
 // parallax: large photos drift inside their frames, slower than the page
 function parallax(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const sel='.film>img,.ab-img img,.duo .im img,.acct .frame .cv img,.giftnote .ph-img img,.art figure .cv img,.pdet figure img,.pt-look img';
+  const sel='.film>img,.ab-img img,.duo .im img,.acct .frame .cv img,.giftnote .ph-img img,.art figure .cv img,.pdet figure img';
   const imgs=$$(sel);if(!imgs.length)return;
   imgs.forEach(i=>i.classList.add('plx'));
   let tick=false;
@@ -218,4 +218,16 @@ document.addEventListener('click',e=>{
     d._anim=ab.animate([{height:h+"px",paddingBottom:"22px",opacity:1},{height:"0px",paddingBottom:"0px",opacity:0}],{duration:360,easing:ease,fill:'forwards'});
     d._anim.onfinish=()=>{d.open=false;d._anim.cancel();d._anim=null;d.classList.remove('closing')};
   }
+});
+// "Pairs well with" look: drifts left/right with the cursor, matching the site's side-to-side gestures
+document.addEventListener('DOMContentLoaded',()=>{
+  const sec=document.querySelector('.partner'),img=document.querySelector('.pt-look img');
+  if(!sec||!img||matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  img.style.transform='scale(1.12)';img.style.willChange='transform';
+  let target=0,x=0,raf=0;
+  const tick=()=>{x+=(target-x)*0.08;img.style.transform=`translateX(${x.toFixed(2)}%) scale(1.12)`;
+    raf=Math.abs(target-x)>0.01?requestAnimationFrame(tick):0};
+  const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+  sec.addEventListener('mousemove',e=>{const r=sec.getBoundingClientRect();target=-((e.clientX-r.left)/r.width-0.5)*8;kick()});
+  sec.addEventListener('mouseleave',()=>{target=0;kick()});
 });
