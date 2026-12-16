@@ -168,8 +168,9 @@ function parallax(){
   const run=()=>{tick=false;const vh=innerHeight;
     for(const i of imgs){const box=i.parentElement.getBoundingClientRect();
       if(box.bottom<-200||box.top>vh+200)continue;
-      const p=((box.top+box.height/2)-vh/2)/(vh/2+box.height/2); // -1 … 1 across the viewport
-      i.style.transform=`translate3d(0,${(-p*14).toFixed(2)}%,0) scale(1.3)`;}};
+      // driven by scroll distance: 0.25px of drift per px scrolled, clamped to the spare room the 1.3x scale leaves
+      const room=box.height*0.14, y=Math.max(-room,Math.min(room,-(box.top-vh*0.15)*0.25));
+      i.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(1.3)`;}};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
   addEventListener('resize',run);run();
 }
