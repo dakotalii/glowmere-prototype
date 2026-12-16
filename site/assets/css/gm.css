@@ -970,3 +970,47 @@ body{background:var(--bg)}
 .rarw.l{left:12px}.rarw.r{right:12px}
 .rarw:disabled{color:#c9c3bd;cursor:default}
 @media (max-width:760px){.grid.rail{grid-auto-columns:calc((100% - var(--hair))/2)}}
+/* "Added" drawer, after Reformation: full-height panel on the right, plain and quiet */
+.drawer{top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(560px,100vw)!important;max-height:none!important;border:0!important;box-shadow:none!important;
+  transform:translateX(102%)!important;opacity:1!important;transition:transform .6s cubic-bezier(.22,.61,.36,1)!important;pointer-events:auto}
+.drawer.on{transform:none!important}
+.drawer .dh{height:auto!important;padding:40px 40px 8px!important;border:0!important;align-items:flex-start}
+.drawer .dt{font:400 30px/1.1 var(--sans);letter-spacing:0;color:var(--ink)}
+.drawer .dx{background:none;border:0;font-size:20px;line-height:1;color:var(--ink);cursor:pointer;padding:4px}
+.drawer .db{padding:0 0 24px!important}
+.dview{display:inline-block;margin:20px 40px 28px;font:400 16px/1 var(--sans);color:var(--ink);border-bottom:1px solid currentColor;padding-bottom:3px;text-decoration:none}
+.dli{display:grid;grid-template-columns:42% 1fr;gap:24px;padding:0 40px 32px}
+.dim{display:block;aspect-ratio:3/4;overflow:hidden;background:#EFEBE5}
+.dim img{width:100%;height:100%;object-fit:cover;display:block}
+.dtx{display:flex;flex-direction:column;gap:10px;font:400 15px/1.4 var(--sans);color:var(--ink)}
+.dn{color:var(--ink);text-decoration:none}
+.dm{color:var(--ink-2)}
+.drow{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.drow .qty{display:flex;align-items:center;gap:22px;border:0!important}
+.drow .qty button{background:none;border:0;font-size:18px;color:var(--ink);cursor:pointer;width:auto;height:auto}
+.drow .rm{background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;font:400 14px/1 var(--sans);color:var(--ink);cursor:pointer}
+.dmore{margin-top:24px}
+.dmh{padding:0 40px 12px;font:400 15px/1 var(--sans);color:var(--ink)}
+.drail{display:grid;grid-auto-flow:column;grid-auto-columns:44%;gap:var(--hair);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.drail::-webkit-scrollbar{display:none}
+.drail a{scroll-snap-align:start;text-decoration:none;color:var(--ink)}
+.drail a>span{display:block;aspect-ratio:3/4;overflow:hidden;background:#EFEBE5}
+.drail img{width:100%;height:100%;object-fit:cover;display:block}
+.drail em{display:block;font:400 13px/1.3 var(--sans);font-style:normal;margin:10px 12px 0}
+.drail b{display:block;font:400 12px/1.4 var(--sans);color:var(--mute);margin:2px 12px 0}
+.drawer .df{padding:24px 40px 32px!important;border-top:1px solid var(--ink)!important;background:var(--bg)}
+.dship{font:400 17px/1.3 var(--sans);color:var(--ink);margin-bottom:22px}
+.dsub{display:flex;justify-content:space-between;font:400 18px/1 var(--sans);margin-bottom:22px}
+.drawer .dco{height:56px!important;background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.drawer .dco:hover{background:#1a1613!important}
+.drawer .empty{padding:40px}
+/* bag lines and totals: the product page's sans throughout (no serif mixed in) */
+.li h4,.li h4 .mute{font:400 15px/1.4 var(--sans)!important;letter-spacing:.01em}
+.li .meta{font:400 13px/1.5 var(--sans)!important;color:var(--ink-2)!important}
+.li>div:last-child,.sumbox,.sumbox .row,.sumbox .tot{font-family:var(--sans)!important}
+.sumbox .tot{font-size:18px!important}
+.bag h1,.bag .head h1{font-family:var(--sans)}
+/* drawer checkout follows the site's button rule */
+.drawer .dco{background:var(--bg)!important;color:var(--ink)!important;border:.5px solid var(--frame)!important}
+.drawer .dco:hover{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.empty,.empty p{font:400 15px/1.6 var(--sans)!important;color:var(--ink-2)}

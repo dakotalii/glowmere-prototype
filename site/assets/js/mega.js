@@ -77,7 +77,7 @@ function init(){
   hd.querySelectorAll('.nav a:not(.mega-on)').forEach(a=>{if(!keyOf(a))a.addEventListener('mouseenter',()=>{tOut=setTimeout(hide,120)})});
   addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('header.hd .nav a');if(!a)return;const k=keyOf(a);if(k==='search'||k==='bag'||k==='account'){e.stopPropagation();if(open!==k||k==='search'){e.preventDefault();show(k)}}},true);
-  window.GM=window.GM||{};window.GM.openPanel=w=>show(w==='search'?'search':'bag');
+  window.GM=window.GM||{};const orig=window.GM.openPanel;window.GM.openPanel=w=>{if(w==='bag'&&orig){hide();orig('bag')}else show(w==='search'?'search':'bag')};
   if(/search\.html/.test(location.pathname)){show('search');const q=new URLSearchParams(location.search).get('q');if(q){const i=panels.search.querySelector('input');i.value=q;i.dispatchEvent(new Event('input'))}}
   document.addEventListener('click',e=>{if(open&&!hd.contains(e.target)&&!wrap.contains(e.target))hide()});
   addEventListener('scroll',()=>{if(open&&!(open==='search'&&document.activeElement&&document.activeElement.tagName==='INPUT'))hide()},{passive:true});
