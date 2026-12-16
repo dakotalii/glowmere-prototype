@@ -666,3 +666,5 @@ main>.coll-bar+.filters+section{margin-top:var(--s2)!important}
 .morebar{display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin-top:var(--s3);text-align:center}
 .morebar[hidden]{display:none}
 .morebar .more{color:var(--ink)}
+.seemore{font-size:14px!important;letter-spacing:.1em;color:var(--ink);padding:14px 24px;border:0;background:none;cursor:pointer}
+.seemore:hover{opacity:.6}
