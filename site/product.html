@@ -61,7 +61,7 @@ $('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img
  if(n<2)$('.galnav').hidden=true;}
 
 let color=p.c[0], size=p.sz?p.sz[0]:null, wrap=false;
-$('#sw').innerHTML=p.c.map((c,i)=>`<button class="${i?'':'on'}" style="background:${C[c]||'#ccc'}" aria-label="${c}" data-c="${c}"></button>`).join('');
+$('#sw').innerHTML=p.c.map((c,i)=>`<button class="${i?'':'on'} ${(h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255>.86})(C[c]||'#cccccc')?'lt':''}" style="background:${C[c]||'#ccc'}" aria-label="${c}" data-c="${c}"></button>`).join('');
 $('#cname').textContent=color;
 $$('#sw button').forEach(b=>{b.onclick=()=>{$$('#sw button').forEach(x=>x.classList.toggle('on',x===b));color=b.dataset.c;$('#cname').textContent=color}});
 if(p.sz){$('#szn').textContent=size;$('#sz').innerHTML=p.sz.map((s,i)=>`<button class="${i?'':'on'}" data-s="${s}">${s}</button>`).join('');

@@ -781,3 +781,14 @@ img.plx{transition:none!important;will-change:transform;transform:scale(1.3)}
 .pcol em{font:400 11px/1 var(--sans);font-style:normal;letter-spacing:.04em;color:var(--mute);margin-left:6px}
 .p:hover .pcol,.p:focus-visible .pcol{opacity:1;transform:none}
 @media (hover:none){.pcol{opacity:1;transform:none}}
+/* swatches speak the same language as the arrow tiles: flat squares, no outline, same fade */
+.pcol{gap:4px;margin-top:12px;height:12px;transform:none;transition:opacity .25s}
+.pcol i{width:12px;height:12px;border:0;box-shadow:none}
+.pcol i.lt{box-shadow:inset 0 0 0 .5px rgba(28,26,25,.18)}
+/* product page colour picker: same flat square tiles as the card swatches */
+.sw{gap:12px}
+.sw button{width:24px!important;height:24px!important;border-radius:0!important;box-shadow:none!important;border:0}
+.sw button.lt{box-shadow:inset 0 0 0 .5px rgba(28,26,25,.18)!important}
+.sw button.on::after{inset:-4px!important;border-radius:0!important;border:.5px solid var(--ink)!important}
+.sw button:not(.on):hover::after{content:"";position:absolute;inset:-4px;border:.5px solid var(--frame)}
+.dots i{border-radius:0}

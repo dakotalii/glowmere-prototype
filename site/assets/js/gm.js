@@ -46,7 +46,8 @@ function media(p,cls=''){
 }
 function swatches(p){
   const n=p.c.length;if(!n)return'';
-  const dots=p.c.map(c=>`<i title="${c}" style="background:${C[c]||'#ccc'}"></i>`).join('');
+  const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+  const dots=p.c.map(c=>{const h=C[c]||'#cccccc';return `<i title="${c}" class="${lum(h)>.86?'lt':''}" style="background:${h}"></i>`}).join('');
   return `<span class="pcol" aria-label="${n} ${n>1?'colours':'colour'}: ${p.c.join(', ')}">${dots}</span>`;
 }
 function card(p,o={}){
