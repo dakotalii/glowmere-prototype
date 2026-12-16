@@ -44,7 +44,7 @@ function special(k){
     el.innerHTML=`<div class="mega-in"><ul class="mega-cols"><li><button type="button" class="on">Your bag</button></li></ul><div class="mrow mbag"></div><div class="mega-sum"></div></div>`;
     el._open=()=>{const P=cat(),B=readBag(),row=el.querySelector('.mbag'),sum=el.querySelector('.mega-sum');
       const tot=B.reduce((a,x)=>a+(P[x.id]?P[x.id].pr*x.q:0),0),left=Math.max(0,198-tot);
-      row.innerHTML=B.length?B.map(x=>{const p=Object.assign({id:x.id},P[x.id]||{n:x.id,pr:0,im:[]});return tile(p,[x.color,x.size].filter(Boolean).join(' · ')+(x.q>1?' × '+x.q:''),p.pr*x.q)}).join('')+(B.length>0?`<a class="mega-va mmore" href="bag.html">${B.length} ${B.length>1?'pieces':'piece'} in your bag</a>`:''):`<p class="mempty">Your shopping bag, is still empty</p>`;
+      row.innerHTML=B.length?B.map(x=>{const p=Object.assign({id:x.id},P[x.id]||{n:x.id,pr:0,im:[]});if(p.ci&&x.color in p.ci&&p.im[p.ci[x.color]])p.im=[p.im[p.ci[x.color]]];return tile(p,[x.color,x.size].filter(Boolean).join(' · ')+(x.q>1?' × '+x.q:''),p.pr*x.q)}).join('')+(B.length>0?`<a class="mega-va mmore" href="bag.html">${B.length} ${B.length>1?'pieces':'piece'} in your bag</a>`:''):`<p class="mempty">Your shopping bag, is still empty</p>`;
       sum.innerHTML=`<span class="lb">${left>0?money(left)+' away from complimentary shipping':'Complimentary shipping'}</span><div class="ms-t"><span>Subtotal</span><span>${money(tot)}</span></div><a class="btn wide" href="bag.html">${B.length?'Checkout':'Discover the collections'}</a><a class="mega-va" href="bag.html">View bag</a>`;};
   }
   return el;

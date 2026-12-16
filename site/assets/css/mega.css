@@ -99,3 +99,8 @@ header.hd .nav a:hover::after,header.hd .nav a:focus-visible::after,header.hd .n
 .mega-feat .mega-va{margin-top:14px}
 .msall .mega-va{margin-top:0}
 .mega-search .mt-p{display:none}
+/* bag strip: "View bag" sits on the same line as the tiles' prices */
+.mega-in:has(.mega-sum){align-items:stretch}
+.mega-sum{height:100%}
+.mega-sum .mega-va{margin-top:auto}
+.mbag{align-self:start}
