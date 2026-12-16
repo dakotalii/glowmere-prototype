@@ -15,8 +15,8 @@ const has=(p,t)=>p.tg.includes(t);
 // Collection titles and descriptions as on glowmere.com
 const COLL = {
  all:{t:'All',d:'The finest cashmere, for a vibrant life in softness.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%'},
- women:{t:"Women's Cashmere",d:"Women's cashmere scarves, beanies, and layers—brushed and classic knits for everyday warmth.",im:'women.jpg',pos:'50% 30%',f:p=>has(p,'women')||has(p,'unisex')},
- men:{t:"Men's Cashmere",d:"Men's cashmere beanies, scarves, and layers—clean rib and brushed finishes for winter.",im:'live/gm-home-look-men-park.jpg',pos:'50% 30%',f:p=>has(p,'men')||has(p,'unisex')},
+ women:{t:"Women's Cashmere",d:"Women's cashmere scarves, beanies, and layers—brushed and classic knits for everyday warmth.",im:'live/gm-home-updated-women-park.jpg',pos:'50% 12%',f:p=>has(p,'women')||has(p,'unisex')},
+ men:{t:"Men's Cashmere",d:"Men's cashmere beanies, scarves, and layers—clean rib and brushed finishes for winter.",im:'live/gm-home-look-men-park.jpg',pos:'50% 6%',f:p=>has(p,'men')||has(p,'unisex')},
  'all-gifts':{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
  gifts:{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
  scarves:{t:'Scarves',d:'',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'scarf')||has(p,'shawl')},
@@ -183,8 +183,8 @@ function parallax(){
     for(const i of imgs){const box=i.parentElement.getBoundingClientRect();
       if(box.bottom<-200||box.top>vh+200)continue;
       // driven by scroll distance: 0.25px of drift per px scrolled, clamped to the spare room the 1.3x scale leaves
-      const room=box.height*0.14, y=Math.max(-room,Math.min(room,-(box.top-vh*0.15)*0.25));
-      i.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(1.3)`;}};
+      const room=box.height*0.045, y=Math.max(-room,Math.min(room,-(box.top-vh*0.15)*0.25));
+      i.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(1.1)`;}};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
   addEventListener('resize',run);run();
 }

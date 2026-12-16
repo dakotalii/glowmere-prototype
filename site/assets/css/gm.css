@@ -1049,3 +1049,7 @@ body{background:var(--bg)}
 /* text links keep their hairline to the length of the words */
 .ab-text .more,.ab-text a.lb{display:inline-block!important;width:auto!important;margin-top:40px}
 .film img[src*="sc-tri-4df6afbe"]{object-position:50% 22%}
+.film img[src*="updated-women-park"]{object-position:50% 22%}
+.film img[src*="updated-women-park"]{object-position:50% 12%}
+.film img[src*="men-park"]{object-position:50% 8%}
+.film img[src*="park-look-07"]{object-position:50% 62%}
