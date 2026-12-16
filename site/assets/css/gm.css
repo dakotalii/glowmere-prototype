@@ -762,3 +762,7 @@ img.plx{transition:none!important;will-change:transform;transform:scale(1.3)}
 .ddmenu li{font:400 14px/1.2 var(--sans);letter-spacing:.01em;color:var(--mute);padding:11px 12px;border-top:.5px solid var(--frame);cursor:pointer}
 .ddmenu li:hover,.ddmenu li.on{color:var(--ink)}
 .trio select{display:none}
+/* accordion: animated height, page does not jump */
+.acc .ab{overflow:hidden;box-sizing:border-box}
+.acc summary::after{transition:transform .4s cubic-bezier(.22,.61,.36,1)}
+.acc details.closing summary::after{transform:none}

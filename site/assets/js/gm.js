@@ -194,3 +194,22 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$$('.ddmenu').forEach(x=>{x.h
 document.addEventListener('DOMContentLoaded',()=>{captions();chrome();motion();parallax();enhanceAll();
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.tagName==='SELECT')enhance(n);else enhanceAll(n)}}))).observe(document.body,{childList:true,subtree:true});});
 })();
+// accordions open and close with a soft height animation instead of snapping
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.acc summary');if(!s)return;
+  const d=s.parentElement,ab=d.querySelector('.ab');if(!ab)return;
+  e.preventDefault();
+  if(d._anim){d._anim.cancel();}
+  const ease='cubic-bezier(.22,.61,.36,1)';
+  if(!d.open){
+    d.open=true;d.classList.add('opening');
+    const h=ab.scrollHeight;
+    d._anim=ab.animate([{height:"0px",paddingBottom:"0px",opacity:0},{height:h+"px",paddingBottom:"22px",opacity:1}],{duration:420,easing:ease});
+    d._anim.onfinish=()=>{d._anim=null;d.classList.remove('opening')};
+  }else{
+    d.classList.add('closing');
+    const h=ab.offsetHeight;
+    d._anim=ab.animate([{height:h+"px",paddingBottom:"22px",opacity:1},{height:"0px",paddingBottom:"0px",opacity:0}],{duration:360,easing:ease,fill:'forwards'});
+    d._anim.onfinish=()=>{d.open=false;d._anim.cancel();d._anim=null;d.classList.remove('closing')};
+  }
+});
