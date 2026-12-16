@@ -56,10 +56,10 @@ const E={
 function draw(w){
   $('#edits').innerHTML=E[w].map((e,i)=>{const ps=e[2].map(id=>P[id]),tot=ps.reduce((a,p)=>a+p.pr,0);
     return `<div class="edit rv"><div><h3>${e[0]}</h3><p class="lede">${e[1]}</p>
-      <div class="sum"><span class="lb">Total for three pieces:</span><span class="serif" style="font-size:20px">$${tot.toFixed(2)}</span></div>
-      <button class="btn solid wide" data-set="${i}">Add all three to bag</button>
-      <button class="btn wide" style="margin-top:var(--s1)" data-buy="${i}">Buy all three now</button></div>
-      <div class="trio">${ps.map(p=>`<div><a class="p" href="product.html?p=${p.id}"><span class="pi">${media(p)}</span><span class="pn">${p.n}</span><span class="ps">${p.s}</span><span class="pp">$${p.pr.toFixed(2)}</span></a>
+      <div class="sum"><span>Total for three pieces</span><span>${money(tot)}</span></div>
+      <button class="btn wide setbtn" data-set="${i}">Add all three to bag</button>
+      <button class="more lb buylink" data-buy="${i}">Buy all three now</button></div>
+      <div class="trio">${ps.map(p=>`<div><a class="p" href="product.html?p=${p.id}"><span class="pi">${media(p)}</span><span class="pn">${p.n}</span><span class="ps">${p.s}</span><span class="pp">${money(p.pr)}</span></a>
         <select aria-label="${p.n} colour" data-id="${p.id}">${p.c.map(c=>`<option>${c}</option>`).join('')}</select>${p.sz?`<select aria-label="${p.n} size" data-sz="${p.id}">${p.sz.map(s=>`<option>${s}</option>`).join('')}</select>`:''}</div>`).join('')}</div></div>`}).join('');
   const addSet=box=>$$('select[data-id]',box).forEach(s=>{const id=s.dataset.id,sz=$(`select[data-sz="${id}"]`,box);bag.add(id,s.value,sz?sz.value:null,1,false)});
   $$('[data-set]').forEach(b=>b.onclick=()=>{addSet(b.closest('.edit'));GM.openPanel('bag')});

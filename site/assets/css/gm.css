@@ -743,3 +743,22 @@ main{padding-bottom:var(--band)}
 /* parallax images: no transition so they track the scroll exactly */
 img.plx{transition:none!important;will-change:transform;transform:scale(1.3)}
 .ab-img,.duo .im,.acct .frame .cv,.giftnote .ph-img,.art figure .cv{overflow:hidden}
+/* gift set: one typeface on the total line, quiet buttons */
+.edit .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:.5px solid var(--frame);padding-top:var(--s2);margin:var(--s3) 0 var(--s2);font:400 15px/1.4 var(--sans);letter-spacing:.02em;color:var(--ink)}
+.setbtn{border:.5px solid var(--frame)!important;background:var(--bg)!important;color:var(--ink)!important;height:48px}
+.setbtn:hover{border-color:var(--ink)!important}
+.buylink{display:inline-block;margin-top:var(--s2);background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 3px;cursor:pointer;color:var(--ink)}
+.edit .lede{font-size:17px}
+/* house dropdown (replaces every native select) — same language as the sort menu */
+.ddw{position:relative;margin-top:var(--s1)}
+.ddnative{position:absolute!important;opacity:0;pointer-events:none;width:1px;height:1px}
+.ddbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:38px;padding:0 12px;border:.5px solid var(--frame);background:var(--bg);color:var(--ink);font:400 14px/1 var(--sans);letter-spacing:.01em;cursor:pointer;text-align:left}
+.ddbtn:hover{border-color:var(--ink)}
+.ddbtn svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1;transition:transform .2s}
+.ddw.open .ddbtn{border-bottom-color:transparent}
+.ddw.open .ddbtn svg{transform:rotate(180deg)}
+.ddmenu{position:absolute;left:0;right:0;top:100%;z-index:45;list-style:none;margin:0;padding:0;border:.5px solid var(--frame);border-top:0;background:var(--bg);max-height:260px;overflow:auto}
+.ddmenu[hidden]{display:none}
+.ddmenu li{font:400 14px/1.2 var(--sans);letter-spacing:.01em;color:var(--mute);padding:11px 12px;border-top:.5px solid var(--frame);cursor:pointer}
+.ddmenu li:hover,.ddmenu li.on{color:var(--ink)}
+.trio select{display:none}
