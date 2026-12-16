@@ -520,3 +520,51 @@ main>.film+.film,main>.film+.duo,main>.duo+.film{margin-top:var(--s4)}
 .steps h3{margin:var(--s2) 0 var(--s1)}
 .narrow{text-align:center}
 .narrow .lede{margin-left:auto;margin-right:auto}
+
+/* ===== Hermès rhythm =====
+   full-bleed images stack edge to edge with no gap;
+   a short centred text block (--band) sits between them;
+   grids use hairline gutters */
+:root{--bg:#FBF8F3;--band:96px;--hair:2px}
+body{background:var(--bg)}
+main>section,main>div{margin-top:0}
+main>section{padding-top:var(--band);padding-bottom:0}
+main>section:last-child{padding-bottom:0}
+main>.film,main>.duo,main>.scene{padding:0}
+main>.film+*:not(.film):not(.duo):not(.cap),main>.duo+*:not(.film):not(.duo){padding-top:var(--band)}
+main>.film+.film,main>.film+.duo,main>.duo+.film,main>.duo+.duo{margin-top:0;padding-top:0}
+main>.coll-bar{padding:0 var(--g)}
+.coll-bar+.filters+section{padding-top:var(--s3)}
+.pdp,.two,.bag,.policy,.gc{padding-top:var(--top)}
+.ft{margin-top:var(--band)}
+/* image label: one small white box */
+.film .tag{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:3;background:#fff;color:var(--ink);padding:14px 24px;white-space:nowrap}
+.film .tag h1,.film .tag h2{font:400 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0!important}
+.film .shade{display:none}
+/* caption under the image */
+.cap{max-width:640px;margin:0 auto;padding:40px var(--g) 0!important;text-align:center}
+.cap>*+*{margin-top:var(--s2)}
+.cap p{font-family:var(--serif);font-size:16px;line-height:1.7;color:var(--ink-2)}
+.cap .lb{color:var(--mute);display:block}
+.cap a{color:var(--ink)}
+.cap nav{justify-content:center}
+main>.cap+section{padding-top:var(--band)}
+/* split block: full bleed, edge to edge like the image blocks */
+.duo{padding:0;gap:0;grid-template-columns:1fr 1fr}
+.duo .im{aspect-ratio:auto;height:100vh;min-height:600px}
+.duo .tx{padding:0 clamp(32px,6vw,110px)}
+/* grids: hairline gutters, centred captions */
+.grid{gap:56px var(--hair)}
+.map3,.halo{gap:var(--hair)}
+.map3>*>:not(.frame),.halo>*>:not(.frame){padding:0 var(--s2)}
+.pi{background:#EFEBE5}
+@media (max-width:760px){:root{--band:64px}.duo{grid-template-columns:1fr}.duo .im{height:80vh}.duo .tx{padding:48px var(--g) 0}.grid{gap:40px var(--hair)}}
+/* a text or grid block followed by a full-bleed block: same band above the image */
+main>section:not(.film):not(.duo)+.duo,
+main>section:not(.film):not(.duo)+.film,
+main>section:not(.film):not(.duo)+.scene{margin-top:var(--band)}
+.giftnote .ph-img{margin:0}
+.giftnote{padding-left:0!important;padding-right:0!important}
+.giftnote .txt{padding:0 var(--g)}
+main>section.sec{padding-top:var(--band)}
+main>section.sec:first-child{padding-top:var(--top)}

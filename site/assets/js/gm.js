@@ -140,5 +140,15 @@ function motion(){
 }
 
 window.GM={P,C,COLL,I,$,$$,money,qs,card,media,bag,lineItem,shipLine,bindQty,FREE,ls};
-document.addEventListener('DOMContentLoaded',()=>{chrome();motion();});
+// Hermès-like image blocks: the image carries only a small label; the rest of the text sits under it
+function captions(){
+  $$('.film .ttl').forEach(t=>{
+    const film=t.closest('.film'), h=t.querySelector('h1,h2');
+    const rest=[...t.querySelectorAll(':scope > div > *, :scope > nav')].filter(e=>e!==h);
+    if(h){const tag=document.createElement('div');tag.className='tag';tag.append(h);film.append(tag)}
+    if(rest.length){const cap=document.createElement('section');cap.className='cap';rest.forEach(e=>cap.append(e));film.after(cap)}
+    t.remove();
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{captions();chrome();motion();});
 })();
