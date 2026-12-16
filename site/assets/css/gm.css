@@ -1015,3 +1015,6 @@ body{background:var(--bg)}
 .drawer .dco:hover{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
 .empty,.empty p{font:400 15px/1.6 var(--sans)!important;color:var(--ink-2)}
 #lines .lede{font:400 15px/1.6 var(--sans)!important;color:var(--ink-2)}
+/* only one pair of arrows at a time: hovering a card's photo hides the rail's end arrows */
+.rarw{transition:opacity .3s,color .3s}
+.railsec:has(.pi:hover) .rarw{opacity:0;pointer-events:none}
