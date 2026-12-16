@@ -863,3 +863,11 @@ body{background:var(--bg)}
 .fitlink{margin-left:auto;background:none;border:0;padding:0 0 2px;border-bottom:1px solid currentColor;color:var(--mute);cursor:pointer}
 .fitlink:hover{color:var(--ink)}
 #szw .row{display:flex;align-items:baseline}
+/* one interaction language for every button: light at rest, ink outline on hover, brown fill only while pressed or selected */
+.btn:not(.light),.btn.solid:not(.light),.setbtn{background:var(--bg)!important;color:var(--ink)!important;border:.5px solid var(--frame)!important;transition:background .2s,color .2s,border-color .2s}
+.btn:not(.light):hover,.setbtn:hover{border-color:var(--ink)!important;background:var(--bg)!important;color:var(--ink)!important}
+.btn:not(.light):active,.setbtn:active{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.sz button{background:var(--bg)!important;border:.5px solid var(--frame)!important;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.sz button:hover{border-color:var(--ink)!important}
+.sz button.on,.sz button:active{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.sz{gap:6px}
