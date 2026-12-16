@@ -922,3 +922,11 @@ body{background:var(--bg)}
 .edit .setbtn{width:100%}
 /* gallery arrows: disabled keeps the same white tile, only the arrow greys */
 .galnav button:disabled{opacity:1!important;background:#fff!important;color:#c9c3bd!important;cursor:default}
+/* every framed box shares one height (the hero label's): width follows the words */
+:root{--box:46px}
+.film .tag{height:var(--box);padding:0 28px!important;display:flex;align-items:center;box-sizing:border-box}
+.btn:not(.light),.setbtn,.seemore,#sortbtn,.sortbtn,.ddbtn,.info .ddbtn,.morebar .seemore{height:var(--box)!important;min-height:0!important;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;padding-top:0!important;padding-bottom:0!important}
+#sortbtn,.sortbtn,.ddbtn{justify-content:space-between}
+.seemore{border:.5px solid var(--frame)!important;padding-left:32px!important;padding-right:32px!important}
+.ddmenu li,.sortmenu li{min-height:var(--box);box-sizing:border-box;display:flex;align-items:center;padding-top:0!important;padding-bottom:0!important}
+.btn.wide,.setbtn{display:flex!important;width:100%}

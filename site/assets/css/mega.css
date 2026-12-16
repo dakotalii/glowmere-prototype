@@ -28,3 +28,27 @@ header.hd.mega-open .logo img{filter:none!important}
 .mega-feat .cap{font-size:16px}
 .mega-links ul{columns:auto;display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:minmax(220px,max-content);column-gap:64px;align-content:start}
 .mega-links ul[hidden]{display:none}
+/* polish: align with the header's own margins, even row rhythm, caption tucked under the photo */
+.mega-in{max-width:none;margin:0;grid-template-columns:200px 1fr 220px;align-items:start;padding:36px var(--g,56px) 44px}
+.mega-links ul{grid-template-rows:repeat(5,40px);row-gap:0;align-items:center}
+.mega-links li{display:flex;align-items:center;height:40px}
+.mega-links a{padding:0;line-height:1.4}
+.mega-links a.va{margin-top:0}
+.mega-feat{align-self:start;text-align:left}
+.mega-feat .cap{white-space:nowrap;text-align:left;margin-top:14px}
+.mega-cols button{display:block;text-align:left;height:40px;padding:0}
+/* lighter, quieter type; View all sits under the list */
+.mega-p[hidden]{display:none}
+.mega-links ul{display:grid;grid-template-rows:repeat(4,36px);grid-auto-flow:column;grid-auto-columns:minmax(200px,max-content);column-gap:64px;list-style:none;margin:0;padding:0}
+.mega-links li{height:36px}
+.mega-links a{font:400 14px/1.4 var(--sans,'Jost',sans-serif)!important;letter-spacing:.02em;color:var(--ink-2,#4E443B)!important}
+.mega-links a:hover{color:var(--ink,#2B2521)!important}
+.mega-va{display:inline-block;margin-top:18px;font:400 11px/1 var(--sans,'Jost',sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ink,#2B2521);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.mega-cols button{font-size:11px;letter-spacing:.16em;height:36px}
+.mega-feat .mega-im{display:block;aspect-ratio:4/5;overflow:hidden;background:#EFEBE5}
+.mega-feat .mega-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.mega-feat:hover .mega-im img{transform:scale(1.04)}
+.mega-cap{display:block;margin-top:12px;font:400 16px/1.3 var(--serif,'Cormorant Garamond',serif);color:var(--ink,#2B2521);text-align:left}
+.mega-feat .mega-va{margin-top:8px}
+.mega-links ul{grid-template-rows:repeat(var(--r,4),36px)}
+.mega-links a.mega-va{font:400 11px/1 var(--sans,'Jost',sans-serif)!important;letter-spacing:.16em;color:var(--ink,#2B2521)!important;border-bottom:1px solid currentColor}

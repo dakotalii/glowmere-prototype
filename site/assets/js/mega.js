@@ -20,9 +20,9 @@ const keyOf=a=>{const t=a.textContent.trim().toLowerCase();return t==='women'?'w
 function build(k){
   const m=MENU[k],el=document.createElement('div');el.className='mega';el.dataset.k=k;el.hidden=true;
   el.innerHTML=`<div class="mega-in"><ul class="mega-cols">${m.sec.map((s,i)=>`<li><button type="button" data-i="${i}"${i?'':' class="on"'}>${s[0]}</button></li>`).join('')}</ul>
-   <div class="mega-links">${m.sec.map((s,i)=>`<ul data-p="${i}"${i?' hidden':''}>${s[1].map(([t,h])=>`<li><a href="${h}"${t==='View all'?' class="va"':''}>${t}</a></li>`).join('')}</ul>`).join('')}</div>
-   <a class="mega-feat" href="${m.view}"><span class="im"><img src="assets/img/${m.img}" alt="" loading="lazy"></span><span class="cap">${m.cap}</span><span class="va">View all</span></a></div>`;
-  el.querySelectorAll('.mega-cols button').forEach(b=>{const sw=()=>{el.querySelectorAll('.mega-cols button').forEach(x=>x.classList.toggle('on',x===b));el.querySelectorAll('.mega-links ul').forEach(u=>u.hidden=u.dataset.p!==b.dataset.i)};b.onmouseenter=sw;b.onclick=sw});
+   <div class="mega-links">${m.sec.map((s,i)=>{const items=s[1].filter(x=>x[0]!=='View all'),va=s[1].find(x=>x[0]==='View all');return `<div class="mega-p" data-p="${i}"${i?' hidden':''}><ul style="--r:${Math.min(4,items.length)}">${items.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul>${va?`<a class="mega-va" href="${va[1]}">View all</a>`:''}</div>`}).join('')}</div>
+   <a class="mega-feat" href="${m.view}"><span class="mega-im"><img src="assets/img/${m.img}" alt="" loading="lazy"></span><span class="mega-cap">${m.cap}</span><span class="mega-va">View all</span></a></div>`;
+  el.querySelectorAll('.mega-cols button').forEach(b=>{const sw=()=>{el.querySelectorAll('.mega-cols button').forEach(x=>x.classList.toggle('on',x===b));el.querySelectorAll('.mega-p').forEach(u=>u.hidden=u.dataset.p!==b.dataset.i)};b.onmouseenter=sw;b.onclick=sw});
   return el;
 }
 function init(){
