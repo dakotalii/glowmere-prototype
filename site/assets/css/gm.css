@@ -662,3 +662,4 @@ main>section.sec:first-child{padding-top:var(--top)!important}
 /* filter bar: fixed height, no inherited padding, solid background so it never overlaps the grid */
 main>.coll-bar{padding:0 var(--g)!important;height:56px;background:var(--bg);margin-top:var(--s3)!important}
 main>.coll-bar+.filters+section{margin-top:var(--s2)!important}
+.pmeta{gap:0}

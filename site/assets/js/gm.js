@@ -48,7 +48,7 @@ function card(p,o={}){
   // Hermès-style tile: several angles in one card, white square arrows on hover, bag icon beside the name
   const imgs=p.im.length?p.im.map((s,i)=>`<img src="${I+s}" alt="${i?'':p.n+', '+p.s}" loading="lazy">`).join(''):media(p);
   const arrows=p.im.length>1?`<span class="arw l" role="button" aria-label="Previous angle">‹</span><span class="arw r" role="button" aria-label="Next angle">›</span>`:'';
-  return `<a class="p rv" href="product.html?p=${p.id}"><span class="pi"><span class="trk">${imgs}</span>${arrows}</span><span class="pmeta"><span class="qadd" role="button" data-add="${p.id}" aria-label="Add ${p.n} to bag"><svg viewBox="0 0 16 16"><path d="M3.5 5.5h9l-.8 8h-7.4z"/><path d="M5.8 5.5V4a2.2 2.2 0 0 1 4.4 0v1.5"/></svg></span><span><span class="pn">${p.n}</span><span class="pp">${money(p.pr)}</span></span></span></a>`;
+  return `<a class="p rv" href="product.html?p=${p.id}"><span class="pi"><span class="trk">${imgs}</span>${arrows}</span><span class="pmeta"><span><span class="pn">${p.n}</span><span class="pp">${money(p.pr)}</span></span></span></a>`;
 }
 // one listener for every card: arrows switch angle, bag icon adds the first colour and size
 document.addEventListener('click',e=>{
