@@ -38,6 +38,7 @@
   </section>
 
   <section class="pdet" id="pdet" aria-label="Details"></section>
+  <section class="sec partner"><div class="head"><h2>Pairs well with</h2></div><div class="pt-wrap"><figure class="pt-look"><img id="ptlook" src="" alt=""></figure><div class="pt-grid" id="partner"></div></div></section>
   <section class="sec"><div class="head"><h2>You may also like</h2><a class="more lb" href="collection.html?c=all">Discover the collections</a></div><div class="grid" id="with"></div></section>
 </main>
 
@@ -79,6 +80,11 @@ $('#buy').onclick=()=>{bag.add(p.id,color,size,1,wrap);location.href='bag.html'}
 
 const w=Object.values(P).filter(x=>x.id!==p.id&&x.ser===p.ser&&x.t!==p.t).sort((a,b)=>(b.im.length>0)-(a.im.length>0)).slice(0,4);
 $('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with'));
+// pairs well with: four pieces of other types, one of each, not already shown above
+{const seen=new Set(w.map(x=>x.id).concat(p.id)),types=new Set([p.t]),pick=[];
+ for(const x of Object.values(P).sort((a,b)=>(b.ser===p.ser)-(a.ser===p.ser))){if(pick.length>=4)break;if(seen.has(x.id)||types.has(x.t)||!x.im.length)continue;types.add(x.t);pick.push(x)}
+ $('#partner').innerHTML=pick.map(x=>card(x)).join('');GM.observe($('#partner'));
+ const t=(p.t||'').toLowerCase();$('#ptlook').src='assets/img/'+(/scarf|shawl|stole/.test(t)?'look-tie':/beanie|hat|snood|neck/.test(t)?'look-lilac':'look-layers')+'.jpg';}
 });
 </script>
 </body></html>

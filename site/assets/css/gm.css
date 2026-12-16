@@ -809,3 +809,13 @@ body{background:var(--bg)}
 .spec+.acc{border-top:0}
 .spec div{min-height:58px;box-sizing:border-box;align-items:center;padding:0}
 .spec dt,.spec dd{line-height:1.6}
+/* pairs well with: one tall look on the left, four pieces in a 2x2 on the right */
+.partner .head h2{font-style:italic}
+.pt-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3);align-items:center;padding:0 var(--gut,var(--g))}
+.pt-look{margin:0;aspect-ratio:3/4;overflow:hidden;background:#EFEBE5}
+.pt-look img{width:100%;height:100%;object-fit:cover;display:block}
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s2);padding:0 var(--s3)}
+@media (max-width:760px){.pt-wrap{grid-template-columns:1fr}.pt-grid{padding:0}}
+.pt-wrap{align-items:stretch}
+.pt-look{aspect-ratio:auto;height:100%;min-height:0}
+@media (max-width:760px){.pt-look{aspect-ratio:3/4;height:auto}}
