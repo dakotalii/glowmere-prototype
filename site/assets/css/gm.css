@@ -1023,3 +1023,5 @@ body{background:var(--bg)}
   transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s cubic-bezier(.4,0,.2,1)!important}
 .seemore:hover,.seemore:focus-visible{opacity:1!important;background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
 .seemore:active{background:#1a1613!important;transition-duration:.1s!important}
+/* inside the sliding rail (and the bag drawer), a card's own photo strip no longer grabs the swipe; its arrows still switch angles */
+.rail .trk,.drail .trk{overflow-x:hidden!important;scroll-snap-type:none!important;touch-action:pan-x pan-y}
