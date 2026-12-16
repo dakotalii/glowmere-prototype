@@ -1027,3 +1027,22 @@ body{background:var(--bg)}
 .rail .trk,.drail .trk{overflow-x:hidden!important;scroll-snap-type:none!important;touch-action:pan-x pan-y}
 /* rail: no end arrows — the card's own arrows are the only pair */
 .rarw{display:none!important}
+
+/* ===== One editorial language for Our story + Gifts (Dec 15) =====
+   kicker (small caps, mute) → upright serif heading → upright lede; images sit in the same
+   centred column as the text, 3:2, so they stay sharp and read as one system */
+.ab-text{max-width:760px}
+.ab-text h2{font:400 clamp(28px,2.4vw,34px)/1.25 var(--serif)!important;font-style:normal!important;letter-spacing:0}
+.ab-text p{font:400 19px/1.75 var(--serif)!important;font-style:normal!important;color:var(--ink)}
+.ab-text p .lb,.ab-text>.lb{display:block;font:400 12px/1 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.ab-text p+p{margin-top:40px}
+.ab-img,.gift-img .ab-img{width:min(860px,calc(100% - 2*var(--g)))!important;margin-left:auto!important;margin-right:auto!important}
+.ab-img img,.gift-img .ab-img img{width:100%;aspect-ratio:3/2!important;height:auto;object-fit:cover;display:block}
+.giftnote-t h2,.sec.narrow h2{font:400 clamp(28px,2.4vw,34px)/1.25 var(--serif)}
+.giftnote-t .lede,.sec.narrow .lede{font:400 19px/1.75 var(--serif)}
+/* hero crops for the sharper replacements */
+.film img[src*="women.jpg"]{object-position:50% 18%}
+.film img[src*="kids-park-01"]{object-position:50% 12%}
+.film img[src*="her-him-cover"]{object-position:50% 25%}
+.film img[src*="mongolia.jpg"]{object-position:50% 55%}
+.film img[src*="men-park"]{object-position:50% 20%}
