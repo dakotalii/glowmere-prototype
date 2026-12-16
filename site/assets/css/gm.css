@@ -630,3 +630,16 @@ main>.filters+section{margin-top:var(--s3)!important}
 main>section.sec:first-child{padding-top:var(--top)!important}
 .duo{padding:0 var(--g)!important;gap:var(--gut)}
 .duo .im{height:auto;aspect-ratio:4/5;min-height:0}
+/* ===== Our story, after Hermès "About": italic serif column, inset images ===== */
+.ab-text{max-width:860px;margin-left:auto;margin-right:auto;padding:0 var(--g)!important;text-align:center}
+.ab-text h2{font:italic 400 clamp(32px,3.4vw,48px)/1.2 var(--serif);letter-spacing:0}
+.ab-text p{font:italic 400 clamp(20px,1.8vw,26px)/1.65 var(--serif);color:var(--ink)}
+.ab-text h2+p,.ab-text p+p{margin-top:var(--s2)}
+.ab-text p .lb{display:block;font-style:normal;color:var(--mute);margin-bottom:4px}
+.ab-text p+p{margin-top:var(--s3)}
+.ab-text>.lb{display:block;color:var(--mute);margin-top:var(--s2)}
+.ab-text .more{margin-top:var(--s3);color:var(--ink)}
+.ab-img{width:72%;margin-left:auto;margin-right:auto;padding:0!important}
+.ab-img img{aspect-ratio:16/9;height:auto}
+@media (max-width:760px){.ab-img{width:auto;margin-left:var(--g);margin-right:var(--g)}.ab-img img{aspect-ratio:4/5}}
+.ab-text .more{display:inline-block}
