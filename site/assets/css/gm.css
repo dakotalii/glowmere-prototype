@@ -659,3 +659,27 @@ h3{font-weight:400;font-size:16px}
 .film .tag h1,.film .tag h2{font-size:11px}
 .serif{font-family:var(--sans)!important}
 .mute{color:#6f655e}
+
+/* ===== one typeface, Hermès texture: EB Garamond (a sturdy book serif, readable at every size) =====
+   roman for reading, italic for editorial lines, tracked capitals for labels — one family, three voices */
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/eb-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/eb-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/eb-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(../fonts/eb-garamond-latin-500-italic.woff2) format("woff2")}
+:root{--sans:"EB Garamond",Garamond,"Times New Roman",serif;--serif:var(--sans);--ink:#1a1612;--ink-2:#2b2521}
+body{font-size:17px;line-height:1.6;color:var(--ink)}
+.lb,.nav a,.btn,.more,.ft h5,.legal,.chip,.tab,.tag h1,.tag h2{font-size:12px!important;letter-spacing:.12em;font-weight:500}
+h1{font-size:30px}h2{font-size:24px}h3{font-size:20px}
+.lede,.cap p,.duo .tx p,.art p,.info .lede{font-size:18px;line-height:1.7;color:var(--ink)}
+/* editorial lines: italic, black, narrow measure — the Hermès texture */
+.ab-text{max-width:820px}
+.ab-text h2{font:italic 400 clamp(36px,3.6vw,52px)/1.15 var(--sans)!important;color:var(--ink)}
+.ab-text p{font:italic 400 clamp(22px,1.9vw,28px)/1.55 var(--sans)!important;color:var(--ink)}
+.ab-text p .lb{font-style:normal!important}
+.cap p{font-style:italic!important;font-size:20px}
+.pn,.pp{font-size:16px}
+.info h1{font-size:26px}
+.info .sub{font-size:17px}
+.info .price{font-size:17px}
+.acc summary{font-size:17px}
+.mute{color:#5f564f}
