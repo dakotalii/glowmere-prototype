@@ -902,3 +902,8 @@ body{background:var(--bg)}
 .info .ddw.open{z-index:5}
 .gift-img figure{margin-top:0;margin-bottom:0}
 .gift-img .ab-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+/* buttons: a soft cross-fade to brown on hover (no sweep, no snap) */
+.btn:not(.light),.setbtn{background:var(--bg)!important;background-image:none!important;
+  transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s cubic-bezier(.4,0,.2,1)!important}
+.btn:not(.light):hover,.btn:not(.light):focus-visible,.setbtn:hover,.setbtn:focus-visible{background:var(--ink)!important;background-image:none!important;color:#fff!important;border-color:var(--ink)!important}
+.btn:not(.light):active,.setbtn:active{background:#1a1613!important;background-image:none!important;transition-duration:.1s!important}
