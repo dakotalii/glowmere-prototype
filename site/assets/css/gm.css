@@ -735,3 +735,8 @@ main>section:last-child:has(> .s3)+*{}
 @media (max-width:760px){.ft{padding:88px var(--g) 36px!important}.legal{margin-top:56px!important}}
 main{padding-bottom:var(--band)}
 .ft{border-top:1px solid var(--line)!important}
+/* account: the whole block fits one screen */
+.acct{padding-top:calc(72px + 56px)!important;min-height:100vh;box-sizing:border-box}
+.acct .frame .cv{aspect-ratio:auto!important;height:calc(100vh - 72px - 112px);min-height:420px;max-height:860px}
+.acct .frame .cv img{height:100%}
+@media (max-width:760px){.acct{min-height:0}.acct .frame .cv{height:56vh}}
