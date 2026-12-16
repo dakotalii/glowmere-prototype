@@ -94,3 +94,7 @@ header.hd .nav a:hover::after,header.hd .nav a:focus-visible::after,header.hd .n
 .mbag .mmore{grid-row:auto}
 .mega-sum .btn,.mega-sum .btn:visited{display:flex;align-items:center;justify-content:center;height:46px;background:var(--bg,#FEFDFB)!important;color:var(--ink,#2B2521)!important;text-decoration:none;font:400 13px/1 var(--sans,'Jost',sans-serif);letter-spacing:.14em;text-transform:uppercase;transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s}
 .mega-sum .btn:hover{background:var(--ink,#2B2521)!important;color:#fff!important;border-color:var(--ink,#2B2521)!important}
+/* feature blocks keep only "View all" */
+.mega-cap{display:none!important}
+.mega-feat .mega-va{margin-top:14px}
+.msall .mega-va{margin-top:0}

@@ -47,7 +47,7 @@ const p=P[qs('p')]||P['hearth-classic-cashmere-vest'];
 // detail close-ups join the gallery (stand-ins from the Dec 3 shoot)
 {const t=(p.t||'').toLowerCase();
  const set=/beanie|hat|snood|neck/.test(t)?['det-lilac.jpg','det-olive.jpg','det-fibre.jpg']:/scarf|shawl|stole/.test(t)?['det-tie.jpg','det-back.jpg','det-fibre.jpg']:['det-back.jpg','det-lilac.jpg','det-fibre-wind.jpg'];
- window.DET=set;}
+ window.DET=[];}
 document.title=`${p.n} — ${p.s} | Glowmere`;
 const serName={brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'}[p.ser];
 $('#crumb').innerHTML=`<span><a href="index.html">Home</a></span><span><a href="collection.html?c=all">${serName}</a></span>`;
@@ -69,11 +69,11 @@ $('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img
 let color=p.c[0], size=null, wrap=false;
 $('#sw').innerHTML=p.c.map((c,i)=>`<button class="${i?'':'on'} ${(h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255>.86})(C[c]||'#cccccc')?'lt':''}" style="background:${C[c]||'#ccc'}" aria-label="${c}" data-c="${c}"></button>`).join('');
 $('#cname').textContent=color;
-{const g=$('#gal'),btns=$$('#sw button'),nP=Math.max(1,p.im.length),toImg=i=>{const sl=g.children[i%nP];if(sl)g.scrollTo({left:sl.offsetLeft-g.offsetLeft,behavior:'smooth'})};
- btns.forEach((b,i)=>{
-  b.onclick=()=>{btns.forEach(x=>x.classList.toggle('on',x===b));color=b.dataset.c;$('#cname').textContent=color;toImg(i)};
-  b.onmouseenter=()=>{$('#cname').textContent=b.dataset.c;toImg(i)};
-  b.onmouseleave=()=>{$('#cname').textContent=color;toImg(btns.findIndex(x=>x.classList.contains('on')))};});}
+{const g=$('#gal'),btns=$$('#sw button'),nP=Math.max(1,p.im.length),toImg=i=>{const sl=g.children[Math.min(i,nP-1)];if(sl)g.scrollTo({left:sl.offsetLeft-g.offsetLeft,behavior:'smooth'})};
+ btns.forEach((b,i)=>{const ix=p.ci&&b.dataset.c in p.ci?p.ci[b.dataset.c]:i;
+  b.onclick=()=>{btns.forEach(x=>x.classList.toggle('on',x===b));color=b.dataset.c;$('#cname').textContent=color;toImg(ix)};
+  b.onmouseenter=()=>{$('#cname').textContent=b.dataset.c;toImg(ix)};
+  b.onmouseleave=()=>{$('#cname').textContent=color;{const o=btns.find(x=>x.classList.contains('on'));toImg(o&&p.ci&&o.dataset.c in p.ci?p.ci[o.dataset.c]:btns.indexOf(o))}};});}
 if(p.sz){const sel=$('#szsel');sel.innerHTML='<option value="" disabled selected>Select a size</option>'+p.sz.map(s=>`<option>${s}</option>`).join('');
   sel.onchange=()=>{size=sel.value;$('#szw').classList.remove('need')};}
 else $('#szw').remove();
@@ -103,7 +103,7 @@ $('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with'));
 {const seen=new Set(w.map(x=>x.id).concat(p.id)),types=new Set([p.t]),pick=[];
  for(const x of Object.values(P).sort((a,b)=>(b.ser===p.ser)-(a.ser===p.ser))){if(pick.length>=4)break;if(seen.has(x.id)||types.has(x.t)||!x.im.length)continue;types.add(x.t);pick.push(x)}
  $('#partner').innerHTML=pick.map(x=>card(x)).join('');GM.observe($('#partner'));
- const t=(p.t||'').toLowerCase();$('#ptlook').src='assets/img/'+(/scarf|shawl|stole/.test(t)?'look-tie':/beanie|hat|snood|neck/.test(t)?'look-lilac':'look-layers')+'.jpg';}
+ const t=(p.t||'').toLowerCase();$('#ptlook').src='assets/img/live/'+(/scarf|shawl|stole|wrap|capelet/.test(t)?'gm-restore-cmb-sc-tri-4df6afbe70f897be5673':/beanie|hat|balaclava|headband/.test(t)?'cmb-bn-cld-coffee-brown-v06':(p.tg.includes('men')&&!p.tg.includes('women'))?'gm-home-updated-men-interior-20261020':'gm-hero-woman-selected-20261026')+'.jpg';}
 });
 </script>
 <script src="assets/js/mega.js"></script>

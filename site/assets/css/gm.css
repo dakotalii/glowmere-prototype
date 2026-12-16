@@ -1025,3 +1025,5 @@ body{background:var(--bg)}
 .seemore:active{background:#1a1613!important;transition-duration:.1s!important}
 /* inside the sliding rail (and the bag drawer), a card's own photo strip no longer grabs the swipe; its arrows still switch angles */
 .rail .trk,.drail .trk{overflow-x:hidden!important;scroll-snap-type:none!important;touch-action:pan-x pan-y}
+/* rail: no end arrows — the card's own arrows are the only pair */
+.rarw{display:none!important}

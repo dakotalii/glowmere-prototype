@@ -14,15 +14,15 @@ const P = window.GMCAT; for (const k in P) P[k].id = k;
 const has=(p,t)=>p.tg.includes(t);
 // Collection titles and descriptions as on glowmere.com
 const COLL = {
- all:{t:'All',d:'The finest cashmere, for a vibrant life in softness.',im:'gift-stack.jpg',pos:'50% 60%'},
+ all:{t:'All',d:'The finest cashmere, for a vibrant life in softness.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%'},
  women:{t:"Women's Cashmere",d:"Women's cashmere scarves, beanies, and layers—brushed and classic knits for everyday warmth.",im:'women.jpg',pos:'50% 30%',f:p=>has(p,'women')||has(p,'unisex')},
  men:{t:"Men's Cashmere",d:"Men's cashmere beanies, scarves, and layers—clean rib and brushed finishes for winter.",im:'men.jpg',pos:'50% 30%',f:p=>has(p,'men')||has(p,'unisex')},
- 'all-gifts':{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'gift-hand.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
- gifts:{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'gift-hand.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
- scarves:{t:'Scarves',d:'',im:'scarves-tree.jpg',pos:'50% 20%',f:p=>has(p,'scarf')||has(p,'shawl')},
- 'new-arrivals':{t:'New In',d:'The finest cashmere, for a vibrant life in softness.',im:'tree.jpg',pos:'50% 15%',f:p=>has(p,'homepage')},
- 'cashmere-sweaters':{t:'Cashmere Sweaters',d:'The finest cashmere, for a vibrant life in softness.',im:'dawn-ivory.jpg',pos:'50% 50%',f:p=>has(p,'upper-body')},
- 'cashmere-beanies':{t:'Cashmere Beanies',d:'The finest cashmere, for a vibrant life in softness.',im:'acorn.jpg',pos:'50% 50%',f:p=>has(p,'head')}
+ 'all-gifts':{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
+ gifts:{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
+ scarves:{t:'Scarves',d:'',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'scarf')||has(p,'shawl')},
+ 'new-arrivals':{t:'New In',d:'The finest cashmere, for a vibrant life in softness.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'homepage')},
+ 'cashmere-sweaters':{t:'Cashmere Sweaters',d:'The finest cashmere, for a vibrant life in softness.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'upper-body')},
+ 'cashmere-beanies':{t:'Cashmere Beanies',d:'The finest cashmere, for a vibrant life in softness.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'head')}
 };
 
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -245,5 +245,6 @@ document.addEventListener('mouseover',e=>{
   const sw=e.target.closest&&e.target.closest('.pcol i');if(!sw)return;
   const card=sw.closest('.p,.srow,.mtile');const trk=card&&card.querySelector('.trk');if(!trk)return;
   const i=[...sw.parentElement.children].indexOf(sw),n=trk.children.length;if(!n)return;
-  trk.scrollTo({left:(i%n)*trk.clientWidth,behavior:'smooth'});
+  const a=card.closest('a')||card,id=(a.getAttribute('href')||'').split('p=')[1],P=window.GMCAT[id],c=sw.title;
+  const j=P&&P.ci&&c in P.ci?P.ci[c]:i%n;trk.scrollTo({left:Math.min(j,n-1)*trk.clientWidth,behavior:'smooth'});
 });

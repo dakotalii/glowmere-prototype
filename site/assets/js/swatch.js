@@ -21,7 +21,7 @@ document.addEventListener('mouseover',e=>{
   const a=sw.closest('a.p'),p=(window.GMCAT||{})[new URL(a.href).searchParams.get('p')];if(!p||!p.im||!p.im.length)return;
   const img=a.querySelector('.pi img:not(.alt)');if(!img)return;
   if(!img.dataset.orig)img.dataset.orig=img.src;
-  const i=[...sw.parentElement.children].indexOf(sw);img.src='assets/img/'+p.im[i%p.im.length];a.classList.add('swon');
+  const i=[...sw.parentElement.children].indexOf(sw),j=p.ci&&sw.title in p.ci?p.ci[sw.title]:i%p.im.length;img.src='assets/img/'+p.im[j];a.classList.add('swon');
 });
 document.addEventListener('mouseout',e=>{
   const a=e.target.closest&&e.target.closest('a.p.swon');if(!a||a.contains(e.relatedTarget))return;
