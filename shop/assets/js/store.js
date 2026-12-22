@@ -45,7 +45,8 @@
     const wrapped = items.filter((x) => x.wrap)
       .map((x) => `${x.q} × ${window.GMCAT[x.id].n} (${[x.color, x.size].filter(Boolean).join(', ')})`);
     const q = wrapped.length ? '?attributes[Gift%20wrapping]=' + encodeURIComponent(wrapped.join('; ')) : '';
-    go(url('/cart/' + lines.map((l) => `${l.id}:${l.x.q}`).join(',') + q));
+    // the site shows US dollar prices, so checkout opens in the same market; buyers can still change country there
+    go(url('/cart/' + lines.map((l) => `${l.id}:${l.x.q}`).join(',') + q + (q ? '&' : '?') + 'country=US'));
     return true;
   }
 
