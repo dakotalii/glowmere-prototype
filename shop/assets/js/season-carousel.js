@@ -1,8 +1,8 @@
 /**
  * Season carousel — homepage section 2 ("The Christmas world of Glowmere").
  *
- * A linear (non-looping) strip of photos. Seven are on screen at once: one
- * wide "open" tile and six narrow ones. Photos keep their order — the first
+ * A linear (non-looping) strip of photos. Five are on screen at once (three on
+ * phones): one wide, landscape "open" tile and narrow, darker ones beside it. Photos keep their order — the first
  * photo is always the left end, the last photo always the right end — and
  * nothing ever wraps from one end to the other.
  *
@@ -14,11 +14,10 @@
  *
  * Interaction:
  *   - mouse: hovering a photo brings it to the centre and opens it (no click
- *     needed); clicking the open photo follows its link. Only a cursor that
+ *     needed). Clicking any photo goes to its product. Only a cursor that
  *     moves onto a different slot triggers a change, so photos sliding under
  *     a still cursor never start a chain reaction.
- *   - touch: tap a photo to open it, tap the open photo to follow its link;
- *     horizontal swipe moves by one photo.
+ *   - touch: tap a photo to go to its product; horizontal swipe moves by one photo.
  *   - trackpad: two-finger horizontal swipe moves by one photo.
  *   - autoplay: while on screen and not hovered, moves one photo every
  *     AUTOPLAY_MS and turns around at each end (no jump back).
@@ -38,9 +37,17 @@
   const count = tiles.length;
   if (!count) return;
 
-  const WINDOW = Math.min(7, count); // tiles visible at once
-  const HALF = Math.floor((WINDOW - 1) / 2);
-  const MIN_RATIO = 0.94;            // open width = height × max(data-r, MIN_RATIO)
+  const phone = matchMedia('(max-width: 760px)');
+  let WINDOW = 5;                    // tiles visible at once (3 on phones)
+  let HALF = 2;
+  const OPEN_RATIO = 1.4;           // open tile, width : height
+  const OPEN_SHARE = 0.56;           // …but never more than this share of the strip
+  const PHONE_SHARE = 0.76;          // open tile's share of the strip on phones
+  function setWindow() {
+    WINDOW = Math.min(phone.matches ? 3 : 5, count);
+    HALF = Math.floor((WINDOW - 1) / 2);
+  }
+  setWindow();
   const REST_SCALE = 1.05;           // image zoom on narrow tiles; the open tile settles to 1
   const SEAM_OVERLAP = 1;            // px each tile extends under its right neighbour (hides seams)
   const AUTOPLAY_MS = 5200;
@@ -53,7 +60,7 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-  let active = Math.min(1, count - 1); // index of the open photo
+  let active = Math.min(2, count - 1); // index of the open photo
   let direction = 1;                   // autoplay direction, flips at each end
   let hovering = false;
   let visible = false;
@@ -77,8 +84,7 @@
   function geometry() {
     const H = root.clientHeight;
     const W = root.clientWidth;
-    const ratio = Math.max(Number(tiles[active].dataset.r) || 0, MIN_RATIO);
-    const openW = Math.min(W, Math.floor(H * ratio));
+    const openW = Math.floor(phone.matches ? W * PHONE_SHARE : Math.min(H * OPEN_RATIO, W * OPEN_SHARE));
     const narrowW = WINDOW > 1 ? (W - openW) / (WINDOW - 1) : 0;
     const start = windowStart();
     const openSlot = active - start;
@@ -263,20 +269,10 @@
     scheduleAutoplay();
   });
 
-  /* ---- click: the open photo follows its link; any other photo opens first ---- */
+  /* ---- click: every photo goes to its product (a swipe never counts as a click) ---- */
   let dragged = false;
-  tiles.forEach((tile, i) => {
-    tile.addEventListener('click', (e) => {
-      if (dragged) {
-        e.preventDefault();
-        return;
-      }
-      if (i !== active) {
-        e.preventDefault();
-        clearTimeout(hoverTimer);
-        open(i);
-      }
-    });
+  tiles.forEach((tile) => {
+    tile.addEventListener('click', (e) => { if (dragged) e.preventDefault(); });
   });
 
   /* ---- touch / pen swipe ---- */
@@ -333,6 +329,7 @@
   window.addEventListener('resize', () => {
     cancelAnimationFrame(resizeFrame);
     resizeFrame = requestAnimationFrame(() => {
+      setWindow();
       setTargets();
       snap();
     });

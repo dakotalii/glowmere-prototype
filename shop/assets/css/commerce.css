@@ -53,3 +53,80 @@ main > .colltabs + .coll-bar { margin-top: 0 !important; }
 .collgrid { min-height: calc(100vh - 200px); }
 /* arriving on the products: no entrance motion, no header fade */
 .arrive header.hd, .arrive header.hd *, .arrive .rv { transition: none !important; }
+
+/* ==========================================================================
+   One finish for every inner page (matches the homepage)
+   ========================================================================== */
+
+/* calls to action are always ink, never grey */
+main .more, main a.more.lb, .ab-text .more { color: var(--ink); }
+
+/* service strip: the homepage's ruled line with icons, not a tinted band */
+main > .svc3 .s3 { background: none !important; padding: 0 !important; margin: 0 var(--g); gap: 0;
+  border-top: 1px solid var(--line) !important; border-bottom: 1px solid var(--line) !important; }
+main > .svc3 .s3 > div { padding: 44px 24px !important; gap: 12px; }
+main > .svc3 .s3 > div + div { border-left: 1px solid var(--line); }
+main > .svc3 .s3 svg { width: 22px; height: 22px; margin: 0; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+main > .svc3 .s3 .lb { margin: 0; }
+main > .svc3 .s3 p { color: var(--mute); }
+@media (max-width: 760px) {
+  main > .svc3 .s3 > div { padding: 36px 16px !important; }
+  main > .svc3 .s3 > div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* segmented choice: the same 46px hairline box as every other control */
+.seg { border: 0; gap: 8px; }
+.seg button { height: var(--box); padding: 0 20px; border: .5px solid var(--frame); color: var(--ink); transition: background-color .3s, color .3s, border-color .3s; }
+.seg button:hover, .seg button.on { border-color: var(--ink); }
+
+/* a label that introduces the section after it */
+main > .follows { margin-top: var(--s3) !important; }
+
+/* our story */
+.ab-text h2 + p:has(.lb) { margin-top: var(--s3); }
+
+/* care */
+.stepnote { margin-top: var(--s3); text-align: center; }
+.head h2 + .mute { margin-top: var(--s1); }
+.dd caption { text-align: left; padding-bottom: 28px; }
+.linkrow { display: flex; flex-wrap: wrap; gap: 20px 32px; margin-top: var(--s3); }
+
+/* contact */
+.two.stack h3 + .mute { margin-top: var(--s1); }
+
+/* journal and article: the shop window is shown whole, name board included */
+.feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: 1120px; margin: 0 auto; }
+.feature .frame .cv { aspect-ratio: 4/5; }
+.feature .frame .cv img { object-position: 50% 12%; }
+.art-lead img { width: min(560px, 100%); aspect-ratio: 4/5; height: auto; margin: 0 auto; object-position: 50% 12%; }
+.art > h2:first-child { margin-top: 0; }
+.art .pull { margin: var(--s3) 0; text-align: center; }
+.art .pull p + p { margin-top: var(--s1); }
+.art .pull .lb { color: var(--mute); }
+.art .pull .serif { color: var(--ink); line-height: 1.4; }
+
+/* policies */
+.policy .doc h1 { margin-bottom: var(--s3); }
+.policy .doc h1 + h2 { margin-top: 0; }
+
+/* gift card */
+.gcard .lb { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .feature { grid-template-columns: 1fr; }
+  .halo { row-gap: 56px; }
+  .steps li { padding: 0 0 8px !important; }
+  .policy nav { grid-template-columns: 1fr 1fr; gap: 14px 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .gcard { width: 84%; }
+  .seg { width: 100%; }
+  .seg button { flex: 1; padding: 0 8px; }
+  html body .legal { flex-direction: column; gap: 8px; }
+}
+
+/* white header over a photo: a soft shade behind it, only while the header is white */
+body:has(> .hd.over:not(.onlight):not(.onlight-l):not(.onlight-r)) .film .shade { display: block; bottom: auto; height: 180px;
+  background: linear-gradient(180deg, rgba(13, 10, 8, .42), rgba(13, 10, 8, 0)); }
+.film .shade { pointer-events: none; }
+
+/* the header always passes over page content, hero buttons included */
+html body header.hd { z-index: 60; }

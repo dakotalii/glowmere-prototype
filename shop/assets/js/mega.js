@@ -108,7 +108,9 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=
  const pick=(x,y)=>{let best=null,ba=0;for(const im of document.querySelectorAll('img')){if(hd.contains(im))continue;const r=im.getBoundingClientRect();if(r.width<300||x<r.left||x>r.right||y<r.top||y>r.bottom)continue;const cs=getComputedStyle(im);if(cs.visibility==='hidden'||+cs.opacity<.3)continue;const a=r.width*r.height;if(a>ba){ba=a;best=im}}return best};
  const zones={l:[.04,.08,.12,.16,.2,.24],c:[.44,.47,.5,.53,.56],r:[.76,.8,.84,.88,.92,.96]};const st={l:false,c:false,r:false};
  const check=()=>{raf=0;const tr=transparent();const hr=hd.getBoundingClientRect(),y=hr.top+hr.height/2;
-   for(const k in zones){let sum=0,n=0;if(tr)for(const f of zones[k]){const x=f*innerWidth,img=pick(x,y);if(!img)continue;const L=lum(img,x,y);if(L!=null){sum+=L;n++}}
+   /* narrow screens: one tone for the whole bar */
+   const all=innerWidth<=900?[...zones.l,...zones.c,...zones.r]:null;
+   for(const k in zones){let sum=0,n=0;if(tr)for(const f of all||zones[k]){const x=f*innerWidth,img=pick(x,y);if(!img)continue;const L=lum(img,x,y);if(L!=null){sum+=L;n++}}
      const avg=n?sum/n:0,next=tr&&n?(st[k]?avg>.55:avg>.62):false;if(next!==st[k]){st[k]=next;hd.classList.toggle('onlight-'+k,next)}}
    hd.classList.toggle('onlight',st.l&&st.c&&st.r)};
  const req=()=>{if(!raf)raf=requestAnimationFrame(check)};

@@ -6,12 +6,13 @@
    Every tile keeps one fixed size. The script moves each tile (transform) and
    trims its visible window (clip-path) every frame with a spring, so the
    photos are never re-laid out or re-cropped and motion stays on the GPU.
-   No CSS transitions here on purpose: the spring owns all motion.
+   No CSS transitions on movement: the spring owns all motion. Only the shade
+   over the side photos fades.
    ========================================================================== */
 
 .xs {
   position: relative;
-  height: min(70vh, 680px);
+  height: min(60vh, 620px);
   margin: 0 calc(-1 * var(--g));
   overflow: hidden;
   touch-action: pan-y;                 /* vertical page scroll stays native */
@@ -35,6 +36,18 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+
+/* the photos beside the open one sit in shade */
+.xi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 20, 18, .4);
+  transition: opacity .7s cubic-bezier(.4, 0, .2, 1);
+  pointer-events: none;
+}
+
+.xi.on::after { opacity: 0; }
 
 @media (max-width: 900px) {
   .xs { height: 52vh; }

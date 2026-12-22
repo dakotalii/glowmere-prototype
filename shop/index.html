@@ -246,4 +246,10 @@ if(red)return;const cv=document.createElement('canvas');cv.className='snow';cl.i
 const rs=()=>{const d=Math.min(2,devicePixelRatio||1);cv.width=cv.offsetWidth*d;cv.height=cv.offsetHeight*d;g.setTransform(d,0,0,d,0,0);fl=Array.from({length:90},()=>({x:Math.random()*cv.offsetWidth,y:Math.random()*cv.offsetHeight,r:Math.random()*1.6+.4,s:Math.random()*.5+.2,d:Math.random()*6}))};rs();addEventListener('resize',rs);
 const sn=()=>{if(!run)return;const W=cv.offsetWidth,H=cv.offsetHeight;g.clearRect(0,0,W,H);g.fillStyle='rgba(244,240,233,.85)';fl.forEach(o=>{o.y+=o.s;o.d+=.01;o.x+=Math.sin(o.d)*.3;if(o.y>H){o.y=-4;o.x=Math.random()*W}g.beginPath();g.arc(o.x,o.y,o.r,0,7);g.fill()});requestAnimationFrame(sn)};
 new IntersectionObserver(es=>es.forEach(e=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(sn)})).observe(cl);})();</script>
+<script>
+// hero buttons step aside as they reach the header, so the logo stays readable
+(()=>{const c=document.querySelector('.hero .cta');if(!c)return;c.style.transition='opacity .25s,visibility .25s';
+const f=()=>{const h=c.getBoundingClientRect().top<100;c.style.opacity=h?0:1;c.style.visibility=h?'hidden':'visible'};
+addEventListener('scroll',f,{passive:true});f()})();
+</script>
 </body></html>

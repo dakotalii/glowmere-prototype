@@ -88,9 +88,9 @@ html body .gift .cap p {
 }
 
 /* display: the one hero statement on a page */
-html body .narrow > h2,
-html body .giftnote-t h2,
-html body .ab-text > h2,
+html body .film + .narrow > h2,
+html body .film + .cap + .narrow > h2,
+html body .film + .ab-text > h2,
 html body .gc .v,
 html body .search input,
 html body .closing h2 {
@@ -150,6 +150,11 @@ html body .drawer .drail a em {
 
 html body .doc p,
 html body .doc li,
+html body .steps p,
+html body .ddbtn,
+html body .ddmenu li,
+html body .edit .sum,
+html body .policy nav a,
 html body .acc .ab,
 html body .acc .ab p,
 html body .acc .ab li,
@@ -207,6 +212,7 @@ html body .setnote {
 
 html body .lb,
 html body .lb.mute,
+html body .steps .n,
 html body p.lb,
 html body .info .lb,
 html body .crumbs,
@@ -274,3 +280,26 @@ html body .drawer .dsub span {
   font-family: var(--sans) !important;
   font-size: var(--fs-product-price) !important;
 }
+
+/* ==== links inside a sentence ============================================
+   A .more on its own is a call to action (uppercase, tracked). The same link
+   in the middle of running text reads as text: same size, simple underline. */
+
+html body p > .more:not(.lb),
+html body .check .more:not(.lb),
+html body .ok .more:not(.lb),
+html body .acc .ab .more:not(.lb),
+html body .closing small a {
+  display: inline !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: none !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 3px !important;
+}
+
+/* section titles are upright everywhere */
+html body h2 { font-style: normal !important; }
