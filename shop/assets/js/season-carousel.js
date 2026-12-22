@@ -1,30 +1,21 @@
 /**
  * Season carousel — homepage section 2 ("The Christmas world of Glowmere").
  *
- * A linear (non-looping) strip of photos. Five are on screen at once (three on
- * phones): one wide, landscape "open" tile and narrow, darker ones beside it. Photos keep their order — the first
- * photo is always the left end, the last photo always the right end — and
- * nothing ever wraps from one end to the other.
- *
- * Layout:
- *   - In the middle of the strip the open tile sits in the centre slot and
- *     the strip slides underneath it.
- *   - Near either end the strip stops at its edge and the open tile moves
- *     towards that edge instead, so no empty space ever shows.
+ * Five photos are on screen at once (three on phones): one wide, bright "open"
+ * photo that is always in the centre, and narrow, darker ones beside it. The
+ * photos form a ring, so any of them, first and last included, can be centred.
  *
  * Interaction:
- *   - mouse: hovering a photo brings it to the centre and opens it (no click
- *     needed). Clicking any photo goes to its product. Only a cursor that
- *     moves onto a different slot triggers a change, so photos sliding under
- *     a still cursor never start a chain reaction.
- *   - touch: tap a photo to go to its product; horizontal swipe moves by one photo.
- *   - trackpad: two-finger horizontal swipe moves by one photo.
- *   - autoplay: while on screen and not hovered, moves one photo every
- *     AUTOPLAY_MS and turns around at each end (no jump back).
+ *   - click or tap a side photo: it moves to the centre and opens.
+ *   - click or tap the centre photo: go to its product.
+ *   - swipe or two-finger horizontal scroll: one photo at a time.
+ *   - autoplay: one photo every AUTOPLAY_MS while on screen, paused under the
+ *     mouse.
  *
  * Motion: each tile's left edge, visible width and image scale follow their
  * targets with a critically damped spring, integrated per animation frame,
- * so re-targeting mid-move keeps the current velocity.
+ * so re-targeting mid-move keeps the current velocity. A photo that leaves on
+ * one side comes back on the other only while it has no visible width.
  */
 (() => {
   'use strict';
@@ -51,21 +42,17 @@
   const REST_SCALE = 1.05;           // image zoom on narrow tiles; the open tile settles to 1
   const SEAM_OVERLAP = 1;            // px each tile extends under its right neighbour (hides seams)
   const AUTOPLAY_MS = 5200;
-  const HOVER_DELAY_MS = 90;         // ignore slots the cursor only brushes across
   const SWIPE_PX = 40;
   const WHEEL_PX = 60;
   const WHEEL_LOCK_MS = 900;
   const OMEGA = 6.2;                 // spring stiffness (≈ 4.6 / OMEGA s to settle)
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
   let active = Math.min(2, count - 1); // index of the open photo
-  let direction = 1;                   // autoplay direction, flips at each end
   let hovering = false;
   let visible = false;
   let autoplayTimer = 0;
-  let hoverTimer = 0;
 
   // per-tile spring state: x = left edge, w = visible width, s = image scale
   const state = tiles.map(() => ({
@@ -77,17 +64,19 @@
 
   /* ---- geometry ---- */
 
-  /** First tile in the visible window for the current active photo. */
-  const windowStart = () => clamp(active - HALF, 0, count - WINDOW);
+  /** Signed distance of tile i from the open photo, the short way round the ring. */
+  function offset(i) {
+    const d = (((i - active) % count) + count) % count;
+    return d > count / 2 ? d - count : d;
+  }
 
-  /** Slot geometry (px) for the current state: left edge and width of each slot. */
+  /** Slot geometry (px): left edge and width of each slot; the open one is always in the middle. */
   function geometry() {
     const H = root.clientHeight;
     const W = root.clientWidth;
     const openW = Math.floor(phone.matches ? W * PHONE_SHARE : Math.min(H * OPEN_RATIO, W * OPEN_SHARE));
     const narrowW = WINDOW > 1 ? (W - openW) / (WINDOW - 1) : 0;
-    const start = windowStart();
-    const openSlot = active - start;
+    const openSlot = HALF;
     const slots = [];
     for (let p = 0; p < WINDOW; p++) {
       slots.push({
@@ -95,39 +84,38 @@
         w: p === openSlot ? openW : narrowW,
       });
     }
-    return { W, openW, start, slots };
-  }
-
-  /** Slot index under a viewport x-coordinate, or null if outside. */
-  function slotAt(clientX) {
-    const x = clientX - root.getBoundingClientRect().left;
-    const { slots } = geometry();
-    for (let p = 0; p < slots.length; p++) {
-      if (x >= slots[p].x && x < slots[p].x + slots[p].w) return p;
-    }
-    return null;
+    return { W, openW, slots };
   }
 
   /** Recompute every tile's target from `active`. */
   function setTargets() {
-    const { W, openW, start, slots } = geometry();
+    const { W, openW, slots } = geometry();
 
     tiles.forEach((tile, i) => {
       const st = state[i];
-      const p = i - start;
+      const p = offset(i) + HALF;
       const onScreen = p >= 0 && p < WINDOW;
 
       st.openW = openW;
       tile.style.width = `${Math.ceil(openW) + SEAM_OVERLAP}px`;
 
+      // -1 left of the centre, 1 right of it
+      const side = Math.sign(p - HALF);
       if (onScreen) {
+        // coming back in from the other end: start from that edge, with no width
+        if (st.w < 0.5 || (side && st.side && side !== st.side && !st.shown)) {
+          st.x = side < 0 ? 0 : W;
+          st.w = st.vx = st.vw = 0;
+        }
         st.tx = slots[p].x;
         st.tw = slots[p].w;
       } else {
-        // off-screen tiles rest against their own end of the strip, always
-        st.tx = p < 0 ? 0 : W;
+        // leaving: close against the edge the photo is already nearest to
+        st.tx = st.x + st.w / 2 < W / 2 ? 0 : W;
         st.tw = 0;
       }
+      st.shown = onScreen;
+      st.side = onScreen ? side : (st.tx === 0 ? -1 : 1);
       st.ts = i === active ? 1 : REST_SCALE;
 
       tile.classList.toggle('on', i === active);
@@ -216,7 +204,7 @@
   /* ---- navigation ---- */
 
   function open(i) {
-    const next = clamp(i, 0, count - 1);
+    const next = ((i % count) + count) % count;
     if (next === active) return;
     active = next;
     setTargets();
@@ -227,52 +215,33 @@
   function scheduleAutoplay() {
     clearTimeout(autoplayTimer);
     if (!visible || hovering || count < 2) return;
-    autoplayTimer = setTimeout(() => {
-      if (active + direction < 0 || active + direction > count - 1) direction = -direction;
-      step(direction);
-    }, AUTOPLAY_MS);
+    autoplayTimer = setTimeout(() => step(1), AUTOPLAY_MS);
   }
 
-  /* ---- mouse: hover brings the photo under the cursor to the centre ---- */
-  let lastSlot = null;   // slot the cursor was in when last acted on
-  let mouseX = 0;
-
-  function onMouse(e) {
-    if (e.pointerType !== 'mouse') return;
-    mouseX = e.clientX;
-    const p = slotAt(mouseX);
-    if (p === lastSlot) return;            // still in the same slot: no new intent
-    lastSlot = p;
-    clearTimeout(hoverTimer);
-    if (p === null) return;
-    hoverTimer = setTimeout(() => {
-      open(windowStart() + p);
-      lastSlot = slotAt(mouseX);           // re-read with the new layout, so a still cursor stays put
-    }, HOVER_DELAY_MS);
-  }
-
+  /* ---- mouse: autoplay waits while the pointer is over the photos ---- */
   root.addEventListener('pointerenter', (e) => {
     if (e.pointerType !== 'mouse') return;
     hovering = true;
-    lastSlot = null;
     clearTimeout(autoplayTimer);
-    onMouse(e);
   });
-
-  root.addEventListener('pointermove', onMouse);
 
   root.addEventListener('pointerleave', (e) => {
     if (e.pointerType !== 'mouse') return;
-    clearTimeout(hoverTimer);
     hovering = false;
-    lastSlot = null;
     scheduleAutoplay();
   });
 
-  /* ---- click: every photo goes to its product (a swipe never counts as a click) ---- */
+  /* ---- click: a side photo moves to the centre; the centre photo goes to its product ---- */
   let dragged = false;
-  tiles.forEach((tile) => {
-    tile.addEventListener('click', (e) => { if (dragged) e.preventDefault(); });
+  tiles.forEach((tile, i) => {
+    tile.addEventListener('click', (e) => {
+      if (dragged) {
+        e.preventDefault();
+      } else if (i !== active) {
+        e.preventDefault();
+        open(i);
+      }
+    });
   });
 
   /* ---- touch / pen swipe ---- */
