@@ -1,7 +1,8 @@
 /**
  * Store bridge: everything that has to reach the real Glowmere shop (Shopify).
  *
- *   GMSTORE.checkout(items)   bag lines → Shopify checkout (cart permalink)
+ *   GMSTORE.checkout(items)   bag lines → this site's checkout.html
+ *   GMSTORE.pay(items, d)     checkout.html → Shopify payment page (cart permalink, details filled in)
  *   GMSTORE.giftCard(fields)  gift card → Shopify cart, with recipient details
  *   GMSTORE.post(path, data)  contact form and newsletter → Shopify's own form endpoint
  *   GMSTORE.url(path)         account, privacy choices and other shop pages
@@ -32,22 +33,38 @@
     const x = document.createElement('button'); x.type = 'button'; x.className = 'more lb'; x.textContent = 'Close'; x.onclick = () => d.remove(); d.append(x);
     document.body.append(d); (d.querySelector('a') || x).focus();
   }
-  const go = (href) => { if (framed) handoff(href, 'Continue to the secure Glowmere checkout.'); else window.location.href = href; };
+  const go = (href) => { if (framed) handoff(href, 'Continue to the secure Glowmere payment page.'); else window.location.href = href; };
 
   const variantId = (line) => {
     const p = (window.GMCAT || {})[line.id];
     return p && p.v[line.size ? `${line.color}/${line.size}` : line.color];
   };
 
+  // Buy now, gift sets and the bag all open this site's own checkout page first.
+  // Only products travel in its address (id~colour~size~quantity~gift wrap), so it can be reloaded.
   function checkout(items) {
-    const lines = items.map((x) => ({ x, id: variantId(x) })).filter((l) => l.id);
-    if (!lines.length || lines.length !== items.length) return false;
+    if (!items.length || items.some((x) => !variantId(x))) return false;
+    window.location.href = 'checkout.html?items=' + items
+      .map((x) => [x.id, x.color, x.size || '', x.q, x.wrap ? 1 : ''].map(encodeURIComponent).join('~')).join('!');
+    return true;
+  }
+  function checkoutItems() {
+    return (new URLSearchParams(window.location.search).get('items') || '').split('!').filter(Boolean).map((t) => {
+      const [id, color, size, q, wrap] = t.split('~').map((v) => { try { return decodeURIComponent(v); } catch (_) { return v; } });
+      return { id, color, size: size || null, q: Math.min(99, Math.max(1, parseInt(q, 10) || 1)), wrap: wrap === '1' };
+    }).filter(variantId);
+  }
+
+  // The last step: Shopify's payment page, opened with the bag and the delivery details filled in.
+  // Shopify offers cards and Apple Pay once it knows the delivery address, so the address goes with it.
+  function pay(items, d) {
     const wrapped = items.filter((x) => x.wrap)
       .map((x) => `${x.q} × ${window.GMCAT[x.id].n} (${[x.color, x.size].filter(Boolean).join(', ')})`);
-    const q = wrapped.length ? '?attributes[Gift%20wrapping]=' + encodeURIComponent(wrapped.join('; ')) : '';
-    // the site shows US dollar prices, so checkout opens in the same market; buyers can still change country there
-    go(url('/cart/' + lines.map((l) => `${l.id}:${l.x.q}`).join(',') + q + (q ? '&' : '?') + 'country=US'));
-    return true;
+    const q = [['country', d.country], ['checkout[email]', d.email]];
+    ['first_name', 'last_name', 'address1', 'address2', 'city', 'province', 'zip', 'country', 'phone']
+      .forEach((k) => { if (d[k]) q.push([`checkout[shipping_address][${k}]`, d[k]]); });
+    if (wrapped.length) q.push(['attributes[Gift wrapping]', wrapped.join('; ')]);
+    go(url('/cart/' + items.map((x) => `${variantId(x)}:${x.q}`).join(',') + '?' + q.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&')));
   }
 
   // sent as a form body, never in the address bar: these fields hold personal data
@@ -90,7 +107,7 @@
     form_type: 'customer', utf8: '✓', 'contact[tags]': 'newsletter', 'contact[email]': email,
   });
 
-  window.GMSTORE = { url, go, checkout, giftCard, contact, subscribe, giftCardValues: Object.keys(GIFT_CARD).map(Number) };
+  window.GMSTORE = { url, go, checkout, checkoutItems, pay, giftCard, contact, subscribe, giftCardValues: Object.keys(GIFT_CARD).map(Number) };
 
   // <a data-shop="/account"> → the shop's own page
   document.addEventListener('DOMContentLoaded', () => {

@@ -130,3 +130,29 @@ body:has(> .hd.over:not(.onlight):not(.onlight-l):not(.onlight-r)) .film .shade 
 
 /* the header always passes over page content, hero buttons included */
 html body header.hd { z-index: 60; }
+
+/* checkout: contact and delivery, before Shopify's payment page */
+.co h1 { font-family: var(--serif) !important; margin: var(--s2) 0 0; }
+.co form h2 { font-size: var(--fs-subtitle) !important; margin: 40px 0 var(--s1); }
+.co .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.co .pair.three { grid-template-columns: 1fr 1fr 1fr; }
+.co .noprov .pair.three { grid-template-columns: 1fr 1fr; }
+.co .field { border-bottom-color: var(--frame); transition: border-color .3s; }
+.co .field:focus-within { border-bottom-color: var(--ink); }
+.co .field.bad { border-bottom-color: #9a3b2e; }
+.co .field.bad span { color: #9a3b2e !important; }
+.co .field select { -webkit-appearance: none; appearance: none; background: none; cursor: pointer; padding-right: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%232B2521'%3E%3Cpath d='M2 4.5l4 3.5 4-3.5'/%3E%3C/svg%3E") right 60% / 12px no-repeat; }
+.co .err { min-height: 22px; margin: var(--s2) 0 var(--s1); font: 400 14px/1.5 var(--sans); color: #9a3b2e; }
+.co .back { margin-top: 20px; }
+.co .sumbox h2 { font-size: var(--fs-subtitle) !important; margin-bottom: var(--s1); }
+.co .sumbox .li { grid-template-columns: 64px 1fr auto; }
+.co .sumbox #ol { margin-bottom: var(--s2); }
+.co .sumbox > .mute { margin-top: var(--s2); }
+#none .lede { margin: var(--s1) 0 var(--s2); }
+@media (max-width: 760px) {
+  .co .sumbox { order: -1; padding: 24px 20px; }
+  .co .pair, .co .pair.three, .co .noprov .pair.three { grid-template-columns: 1fr 1fr; }
+  .co .pair.three > :first-child { grid-column: span 2; }
+  .co .noprov .pair.three > :first-child { grid-column: auto; }
+}

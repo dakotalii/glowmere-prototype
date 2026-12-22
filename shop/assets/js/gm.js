@@ -201,7 +201,8 @@ function enhance(sel){
   b.onclick=e=>{e.preventDefault();e.stopPropagation();paint();const open=m.hidden;$$('.ddmenu').forEach(x=>{x.hidden=true;x.parentElement.classList.remove('open')});m.hidden=!open;w.classList.toggle('open',open)};
   m.onclick=e=>{const li=e.target.closest('li');if(!li)return;e.stopPropagation();sel.selectedIndex=+li.dataset.i;sel.dispatchEvent(new Event('change',{bubbles:true}));paint();m.hidden=true;w.classList.remove('open')};
 }
-function enhanceAll(root=document){$$('select',root).forEach(enhance)}
+// address fields keep the browser's own list, so autofill and typing a letter work
+function enhanceAll(root=document){$$('select:not([data-plain])',root).forEach(enhance)}
 document.addEventListener('click',()=>$$('.ddmenu').forEach(x=>{x.hidden=true;x.parentElement.classList.remove('open')}));
 addEventListener('keydown',e=>{if(e.key==='Escape')$$('.ddmenu').forEach(x=>{x.hidden=true;x.parentElement.classList.remove('open')})});
 document.addEventListener('DOMContentLoaded',()=>{captions();chrome();motion();parallax();enhanceAll();
