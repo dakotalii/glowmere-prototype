@@ -49,11 +49,6 @@
 
 .xi.on::after { opacity: 0; }
 
-/* a side photo lightens under the mouse: click to bring it to the centre */
-@media (hover: hover) {
-  .xi:not(.on):hover::after { opacity: .5; transition-duration: .3s; }
-}
-
 @media (max-width: 900px) {
   .xs { height: 52vh; }
 }

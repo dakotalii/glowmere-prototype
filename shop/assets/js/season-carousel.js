@@ -6,7 +6,11 @@
  * photos form a ring, so any of them, first and last included, can be centred.
  *
  * Interaction:
- *   - click or tap a side photo: it moves to the centre and opens.
+ *   - mouse: hovering a side photo moves it to the centre and opens it. Only a
+ *     cursor that moves into another slot counts, so photos sliding under a
+ *     still cursor never set off a chain. On the way back to the centre the
+ *     cursor may cross the slot in between without opening it.
+ *   - touch or keyboard: a side photo moves to the centre first.
  *   - click or tap the centre photo: go to its product.
  *   - swipe or two-finger horizontal scroll: one photo at a time.
  *   - autoplay: one photo every AUTOPLAY_MS while on screen, paused under the
@@ -42,6 +46,9 @@
   const REST_SCALE = 1.05;           // image zoom on narrow tiles; the open tile settles to 1
   const SEAM_OVERLAP = 1;            // px each tile extends under its right neighbour (hides seams)
   const AUTOPLAY_MS = 5200;
+  const HOVER_MS = 90;                // rest this long on a slot to open it
+  const HOVER_INWARD_MS = 380;       // …longer while heading for the centre photo
+  const MOVE_MS = 700;               // a click this soon after a hover means the photo just opened
   const SWIPE_PX = 40;
   const WHEEL_PX = 60;
   const WHEEL_LOCK_MS = 900;
@@ -85,6 +92,13 @@
       });
     }
     return { W, openW, slots };
+  }
+
+  /** Slot index under a viewport x-coordinate, or null if outside. */
+  function slotAt(clientX) {
+    const x = clientX - root.getBoundingClientRect().left;
+    const p = geometry().slots.findIndex((s) => x >= s.x && x < s.x + s.w);
+    return p < 0 ? null : p;
   }
 
   /** Recompute every tile's target from `active`. */
@@ -218,16 +232,40 @@
     autoplayTimer = setTimeout(() => step(1), AUTOPLAY_MS);
   }
 
-  /* ---- mouse: autoplay waits while the pointer is over the photos ---- */
+  /* ---- mouse: hover brings the photo under the cursor to the centre ---- */
+  let slot = null;       // slot the cursor is in
+  let hoverTimer = 0;
+  let hoverOpenedAt = -Infinity;
+
+  function onMouse(e) {
+    if (e.pointerType !== 'mouse') return;
+    const p = slotAt(e.clientX);
+    if (p === slot) return;                // same slot: no new intent
+    const inward = slot !== null && p !== null && Math.abs(p - HALF) < Math.abs(slot - HALF);
+    slot = p;
+    clearTimeout(hoverTimer);
+    if (p === null || p === HALF) return;
+    hoverTimer = setTimeout(() => {
+      hoverOpenedAt = performance.now();
+      open(active + p - HALF);
+    }, inward ? HOVER_INWARD_MS : HOVER_MS);
+  }
+
   root.addEventListener('pointerenter', (e) => {
     if (e.pointerType !== 'mouse') return;
     hovering = true;
+    slot = null;
     clearTimeout(autoplayTimer);
+    onMouse(e);
   });
+
+  root.addEventListener('pointermove', onMouse);
 
   root.addEventListener('pointerleave', (e) => {
     if (e.pointerType !== 'mouse') return;
+    clearTimeout(hoverTimer);
     hovering = false;
+    slot = null;
     scheduleAutoplay();
   });
 
@@ -239,7 +277,9 @@
         e.preventDefault();
       } else if (i !== active) {
         e.preventDefault();
-        open(i);
+        clearTimeout(hoverTimer);
+        if (performance.now() - hoverOpenedAt < MOVE_MS) location.href = tiles[active].href;
+        else open(i);
       }
     });
   });
