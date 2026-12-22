@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Glowmere type system — one scale for every page.
+
+   Loaded LAST on every page (right before </head>) and written with
+   !important on purpose: this file is the single source of truth for font
+   family, size, tracking and case, and must win over older page-level rules.
+   Page stylesheets still own layout, colour and spacing. New components should
+   not set type sizes of their own — use the tokens and roles below.
+
+   Two families, two jobs:
+     Serif  (Cormorant Garamond) — the brand voice: titles, ledes, captions.
+     Sans   (Jost)               — information and action: product names,
+                                   prices, labels, buttons, forms, service copy.
+
+   Scale (desktop → phones ≤ 760px)
+     Serif   display   40 → 30   hero statement on a page
+             title     28 → 24   page titles (h1), section titles (h2), pull quotes
+             subtitle  22 → 19   sub-section titles (h3)
+             lede      18 → 17   introductory and editorial paragraphs
+             caption   16 → 15   captions, placards, short descriptions, tables
+     Sans    lead      16 → 15   product names, accordion questions, product subtitles
+             body      15 → 14   running text in sans
+             ui        15 → 14   prices, quantities, inputs, footer links
+             meta      13 → 12   helper text, search suggestions
+             cta       13 → 12   UPPERCASE · 0.16em — buttons, calls to action,
+                                 banner titles over photography
+             label     12 → 12   UPPERCASE · 0.14em — nav, eyebrows, form labels,
+                                 breadcrumbs, legal line
+   Product page only
+             product-title 26 → 22 (sans) · product-price 18 → 16 (sans)
+   ========================================================================== */
+
+:root {
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: Jost, "Helvetica Neue", Arial, sans-serif;
+
+  --fs-display: 40px;
+  --fs-title: 28px;
+  --fs-subtitle: 22px;
+  --fs-lede: 18px;
+  --fs-caption: 16px;
+
+  --fs-lead: 16px;
+  --fs-body: 15px;
+  --fs-ui: 15px;
+  --fs-meta: 13px;
+  --fs-cta: 13px;
+  --fs-label: 12px;
+
+  --fs-product-title: 26px;
+  --fs-product-price: 18px;
+
+  --ls-title: .01em;
+  --ls-cta: .16em;
+  --ls-label: .14em;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --fs-display: 30px;
+    --fs-title: 24px;
+    --fs-subtitle: 19px;
+    --fs-lede: 17px;
+    --fs-caption: 15px;
+    --fs-lead: 15px;
+    --fs-body: 14px;
+    --fs-ui: 14px;
+    --fs-meta: 12px;
+    --fs-cta: 12px;
+    --fs-product-title: 22px;
+    --fs-product-price: 16px;
+  }
+}
+
+/* ==== serif ============================================================== */
+
+/* title: page titles, section titles, pull quotes, drawer title */
+html body h1,
+html body h2,
+html body .drawer .dt,
+html body .art p.serif,
+html body .gift .cap p {
+  font-family: var(--serif) !important;
+  font-weight: 400 !important;
+  font-size: var(--fs-title) !important;
+  letter-spacing: var(--ls-title) !important;
+  text-transform: none !important;
+}
+
+/* display: the one hero statement on a page */
+html body .narrow > h2,
+html body .giftnote-t h2,
+html body .ab-text > h2,
+html body .gc .v,
+html body .search input,
+html body .closing h2 {
+  font-size: var(--fs-display) !important;
+}
+
+/* subtitle */
+html body h3,
+html body .drawer .dmh {
+  font-family: var(--serif) !important;
+  font-weight: 400 !important;
+  font-size: var(--fs-subtitle) !important;
+  letter-spacing: var(--ls-title) !important;
+}
+
+/* lede: introductory and editorial paragraphs */
+html body .lede,
+html body p.serif,
+html body .ab-text p,
+html body .art p {
+  font-family: var(--serif) !important;
+  font-size: var(--fs-lede) !important;
+  letter-spacing: 0 !important;
+}
+
+/* the brand story page sets these upright (its base styles are italic) */
+html body .ab-text > h2,
+html body .ab-text p {
+  font-style: normal !important;
+}
+
+/* caption */
+html body .placard,
+html body figcaption,
+html body .mute.serif,
+html body .s3 p,
+html body td {
+  font-family: var(--serif) !important;
+  font-size: var(--fs-caption) !important;
+  letter-spacing: 0 !important;
+}
+
+/* ==== sans: information ================================================== */
+
+html body summary,
+html body .info .sub,
+html body .wrapopt .serif,
+html body .pn,
+html body .li h4,
+html body .drawer .dn,
+html body .drawer .drail a em {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-lead) !important;
+  letter-spacing: 0 !important;
+  font-style: normal !important;
+}
+
+html body .doc p,
+html body .doc li,
+html body .acc .ab,
+html body .acc .ab p,
+html body .acc .ab li,
+html body .empty,
+html body .empty p,
+html body #lines .lede {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-body) !important;
+}
+
+html body .pp,
+html body .li h4 span.mute,
+html body .li > div > div:not(.meta):not(.qty),
+html body .drawer .dp,
+html body .drawer .drail a b,
+html body .qty span,
+html body .sumbox .row:not(.tot) span,
+html body dd,
+html body dt,
+html body input,
+html body textarea,
+html body select,
+html body .sortmenu li,
+html body .mega-links a,
+html body .ft .cols a {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-ui) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+}
+
+/* icons drawn as text (− + ✕) are not part of the type scale; the steppers share one size */
+html body .qty button {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-lead) !important;
+}
+
+html body p.mute:not(.lb),
+html body span.mute:not(.lb),
+html body .info .mute:not(.lb),
+html body .li .meta,
+html body .drawer .dm,
+html body .rm,
+html body .closing small,
+html body .ss,
+html body .setnote {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-meta) !important;
+  letter-spacing: 0 !important;
+}
+
+/* ==== sans: labels — uppercase, small ==================================== */
+
+html body .lb,
+html body .lb.mute,
+html body p.lb,
+html body .info .lb,
+html body .crumbs,
+html body .crumbs a,
+html body .mega-links a.mega-va,
+html body .nav a,
+html body .hd a,
+html body .ft h5,
+html body .legal,
+html body .legal a,
+html body .chip,
+html body .tab,
+html body .seg button,
+html body .drawer .dship,
+html body .field span,
+html body caption,
+html body th {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-label) !important;
+  letter-spacing: var(--ls-label) !important;
+  text-transform: uppercase !important;
+  font-weight: 400 !important;
+}
+
+/* ==== sans: calls to action — uppercase, medium ========================== */
+/* (declared after labels: an element that is both .lb and .more is an action) */
+
+html body .btn,
+html body .setbtn,
+html body .more,
+html body .seemore,
+html body .sall,
+html body .buylink,
+html body .dview,
+html body .fitlink,
+html body .cap .lb,
+html body .closing .field span,
+html body .closing .field b,
+html body .c .lb,
+html body .gift .gend nav a,
+html body .gift .sub .more,
+html body .film .ttl h1,
+html body .film .tag h1,
+html body .film .tag h2 {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-cta) !important;
+  letter-spacing: var(--ls-cta) !important;
+  text-transform: uppercase !important;
+  font-weight: 400 !important;
+}
+
+/* ==== product page ======================================================= */
+
+html body .info h1 {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-product-title) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html body .info .price,
+html body .sumbox .tot,
+html body .sumbox .tot span,
+html body .drawer .dsub span {
+  font-family: var(--sans) !important;
+  font-size: var(--fs-product-price) !important;
+}

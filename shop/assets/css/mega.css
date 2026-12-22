@@ -1,0 +1,120 @@
+/* header dropdowns: page-coloured panel under the bar, hairline edge, soft fade */
+.mega-wrap{position:absolute;left:0;right:0;top:100%}
+.mega{background:var(--bg,#FEFDFB);border-top:.5px solid var(--frame,#A79E94);border-bottom:.5px solid var(--frame,#A79E94);opacity:0;transform:translateY(-6px);transition:opacity .35s cubic-bezier(.4,0,.2,1),transform .35s cubic-bezier(.4,0,.2,1)}
+.mega.on{opacity:1;transform:none}
+.mega-in{display:grid;grid-template-columns:220px 1fr 260px;gap:48px;padding:40px var(--g,56px) 48px;max-width:1440px;margin:0 auto;box-sizing:border-box;color:var(--ink,#2B2521)}
+.mega-cols{list-style:none;margin:0;padding:0;border-right:.5px solid var(--frame,#A79E94)}
+.mega-cols button{background:none;border:0;padding:8px 0;font:400 12px/1.4 var(--sans,'Jost',sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--mute,#8a8079);cursor:pointer;transition:color .3s}
+.mega-cols button.on,.mega-cols button:hover{color:var(--ink,#2B2521)}
+.mega-links ul{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+.mega-links ul[hidden]{display:none}
+.mega-links li{break-inside:avoid}
+.mega-links a{display:inline-block;padding:7px 0;font:400 15px/1.4 var(--sans,'Jost',sans-serif);color:var(--ink,#2B2521);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.mega-links a:hover{border-bottom-color:currentColor}
+.mega-links a.va{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute,#8a8079);margin-top:8px}
+.mega-feat{display:block;text-decoration:none;color:var(--ink,#2B2521)}
+.mega-feat .im{display:block;aspect-ratio:4/5;overflow:hidden;background:#EFEBE5}
+.mega-feat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.mega-feat:hover img{transform:scale(1.04)}
+.mega-feat .cap{display:block;margin-top:12px;font:400 17px/1.3 var(--serif,'Cormorant Garamond',serif)}
+.mega-feat .va{display:inline-block;margin-top:6px;font:400 11px/1 var(--sans,'Jost',sans-serif);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
+.nav a.mega-on{opacity:1;border-bottom:1px solid currentColor}
+/* over a hero the bar is transparent: give it the page colour while a panel is open */
+header.hd.mega-open{background:var(--bg,#FEFDFB)!important;color:var(--ink,#2B2521)!important}
+header.hd.mega-open a,header.hd.mega-open .nav a{color:var(--ink,#2B2521)!important}
+header.hd.mega-open .logo img{filter:none!important}
+@media (max-width:900px){.mega-wrap{display:none}}
+.mega-in{grid-template-columns:200px 1fr 200px;padding:32px var(--g,56px) 36px;text-align:left}
+.mega-feat .cap{font-size:16px}
+.mega-links ul{columns:auto;display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:minmax(220px,max-content);column-gap:64px;align-content:start}
+.mega-links ul[hidden]{display:none}
+/* polish: align with the header's own margins, even row rhythm, caption tucked under the photo */
+.mega-in{max-width:none;margin:0;grid-template-columns:200px 1fr 220px;align-items:start;padding:36px var(--g,56px) 44px}
+.mega-links ul{grid-template-rows:repeat(5,40px);row-gap:0;align-items:center}
+.mega-links li{display:flex;align-items:center;height:40px}
+.mega-links a{padding:0;line-height:1.4}
+.mega-links a.va{margin-top:0}
+.mega-feat{align-self:start;text-align:left}
+.mega-feat .cap{white-space:nowrap;text-align:left;margin-top:14px}
+.mega-cols button{display:block;text-align:left;height:40px;padding:0}
+/* lighter, quieter type; View all sits under the list */
+.mega-p[hidden]{display:none}
+.mega-links ul{display:grid;grid-template-rows:repeat(4,36px);grid-auto-flow:column;grid-auto-columns:minmax(200px,max-content);column-gap:64px;list-style:none;margin:0;padding:0}
+.mega-links li{height:36px}
+.mega-links a{font-weight:400;line-height:1.4;letter-spacing:.02em;color:var(--ink-2,#4E443B)!important}
+.mega-links a:hover{color:var(--ink,#2B2521)!important}
+.mega-va{display:inline-block;margin-top:18px;font:400 11px/1 var(--sans,'Jost',sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ink,#2B2521);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.mega-cols button{font-size:11px;letter-spacing:.16em;height:36px}
+.mega-feat .mega-im{display:block;aspect-ratio:4/5;overflow:hidden;background:#EFEBE5}
+.mega-feat .mega-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.mega-feat:hover .mega-im img{transform:scale(1.04)}
+.mega-cap{display:block;margin-top:12px;font:400 16px/1.3 var(--serif,'Cormorant Garamond',serif);color:var(--ink,#2B2521);text-align:left}
+.mega-feat .mega-va{margin-top:8px}
+.mega-links ul{grid-template-rows:repeat(var(--r,4),36px)}
+.mega-links a.mega-va{font-weight:400;line-height:1;letter-spacing:.16em;color:var(--ink,#2B2521)!important;border-bottom:1px solid currentColor}
+/* every header link answers the pointer the same way: a hairline that draws in from the centre */
+header.hd .nav a{position:relative;opacity:1!important;border-bottom:0!important;padding:6px 0}
+header.hd .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:50% 50%;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+header.hd .nav a:hover::after,header.hd .nav a:focus-visible::after,header.hd .nav a.mega-on::after{transform:scaleX(1)}
+/* search / account / bag share the strip: tiles instead of a side card */
+.mega-search{display:flex;flex-direction:column;gap:20px;min-width:0}
+.mega-search input{width:100%;border:0;border-bottom:.5px solid var(--ink,#2B2521);background:none;font:400 24px/1.3 var(--serif,'Cormorant Garamond',serif);padding:4px 0 10px;outline:0;color:var(--ink,#2B2521)}
+.mrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-content:start;min-width:0}
+.mbag{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mtile{display:block;text-decoration:none;color:var(--ink,#2B2521);min-width:0}
+.mtile .mega-im{display:block;aspect-ratio:4/5;overflow:hidden;background:#EFEBE5}
+.mtile .mega-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.mtile:hover .mega-im img{transform:scale(1.04)}
+.mt-n{display:block;margin-top:10px;font:400 13px/1.3 var(--sans,'Jost',sans-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-p{display:block;margin-top:2px;font:400 12px/1.4 var(--sans,'Jost',sans-serif);color:var(--mute,#8a8079)}
+.mtile.more{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;border:.5px solid var(--frame,#A79E94)}
+.mempty{margin:8px 0;font:400 14px/1.5 var(--sans,'Jost',sans-serif);color:var(--mute,#8a8079)}
+.mega-sum{display:flex;flex-direction:column;gap:14px}
+.mega-sum .lb{font:400 11px/1.4 var(--sans,'Jost',sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--mute,#8a8079)}
+.ms-t{display:flex;justify-content:space-between;font:400 15px/1 var(--sans,'Jost',sans-serif);border-top:.5px solid var(--line,#ddd);padding-top:14px}
+.mega-sum .btn{width:100%}
+.msall{align-self:end}
+.mega-bag .mega-in,.mega-search .mega-in{grid-template-columns:200px 1fr 240px}
+.mega-in:has(.mega-search){grid-template-columns:200px 1fr 160px}
+.mega-in:has(.mega-sum){grid-template-columns:200px 1fr 260px}
+.mempty{grid-column:1/-1}
+.mega-in:has(.mega-sum){grid-template-columns:200px 1fr 320px}
+.mega-sum .btn{white-space:nowrap}
+.mega-sum .mega-va{align-self:flex-start}
+.mega-wrap{position:fixed!important;left:0;right:0;top:72px;z-index:39}
+.mbag{grid-template-columns:repeat(4,120px)!important;gap:20px;position:relative}
+.mrow .mt-n{white-space:normal;overflow:visible}
+.mt-m{display:block;margin-top:2px;font:400 12px/1.4 var(--sans,'Jost',sans-serif);color:var(--mute,#8a8079)}
+.mbag .mt-p{color:var(--ink,#2B2521)}
+.mmore{grid-column:1/-1;justify-self:start;margin-top:4px}
+.mega-sum .btn{border:.5px solid var(--frame,#A79E94)!important}
+.mbag{grid-template-columns:repeat(auto-fill,minmax(96px,120px))!important;overflow:hidden}
+@media (max-width:1200px){.mega-in,.mega-in:has(.mega-sum),.mega-in:has(.mega-search){grid-template-columns:150px 1fr 240px!important;gap:32px}.mrow{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+.mbag{grid-template-rows:auto;grid-auto-rows:0;row-gap:0!important}
+.mbag .mmore{grid-row:auto}
+.mega-sum .btn,.mega-sum .btn:visited{display:flex;align-items:center;justify-content:center;height:46px;background:var(--bg,#FEFDFB)!important;color:var(--ink,#2B2521)!important;text-decoration:none;font:400 13px/1 var(--sans,'Jost',sans-serif);letter-spacing:.14em;text-transform:uppercase;transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s}
+.mega-sum .btn:hover{background:var(--ink,#2B2521)!important;color:#fff!important;border-color:var(--ink,#2B2521)!important}
+/* feature blocks keep only "View all" */
+.mega-cap{display:none!important}
+.mega-feat .mega-va{margin-top:14px}
+.msall .mega-va{margin-top:0}
+.mega-search .mt-p{display:none}
+/* bag strip: "View bag" sits on the same line as the tiles' prices */
+.mega-in:has(.mega-sum){align-items:stretch}
+.mega-sum{height:100%}
+.mega-sum .mega-va{margin-top:auto}
+.mbag{align-self:start}
+/* one "View all" per strip: only the one under the photo */
+.mega-p .mega-va{display:none!important}
+.mbag .mmore{display:none!important}
+/* photos breathe on hover: a slow, slight zoom */
+.ci img,.gi img,.pi img,.mtile .mega-im img,.mega-feat .mega-im img,.ab-img img,.pt-look img{transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
+.c:hover .ci img,a:hover>.gi img,.p:hover .pi img,.mtile:hover .mega-im img,.mega-feat:hover .mega-im img{transform:scale(1.035)}
+/* light photo behind a transparent header → house ink */
+header.hd.onlight{color:var(--ink)!important}
+header.hd.onlight .logo img{filter:none!important}
+header.hd.onlight .nav a::after{background:var(--ink)!important}
+header.hd.onlight-l .nav:not(.r){color:var(--ink)!important}
+header.hd.onlight-r .nav.r{color:var(--ink)!important}
+header.hd.onlight-c .logo img{filter:none!important}
+header.hd.onlight-l .nav:not(.r) a::after,header.hd.onlight-r .nav.r a::after{background:var(--ink)!important}

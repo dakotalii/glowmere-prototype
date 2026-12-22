@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collection — Glowmere</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Brushed and classic cashmere sweaters, scarves, beanies, gloves and socks.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FEFDFB">
+<link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/gm.js"></script>
+<link rel="stylesheet" href="assets/css/mega.css">
+<link rel="stylesheet" href="assets/css/type.css">
+<link rel="stylesheet" href="assets/css/mobile-nav.css">
+<link rel="stylesheet" href="assets/css/commerce.css">
+</head>
+<body data-over="1">
+<main>
+  <section class="film short"><img id="cfi" src="assets/img/gift-stack.jpg" alt=""><i class="shade"></i>
+    <div class="ttl"><div><h1 id="ct">All</h1></div></div>
+  </section>
+
+  <div class="coll-bar">
+    <div class="l"><button class="lb more" id="ftog" aria-expanded="false">Filters <span id="fcount"></span></button></div>
+    <div class="r"><span class="lb count" id="cnt"></span>
+      <div class="sortw"><span class="lb">Sort by:</span><div style="position:relative"><button class="lb sortbtn" id="sortbtn" aria-haspopup="listbox" aria-expanded="false"><span id="sortlbl">Cashmere series</span><svg viewBox="0 0 12 12"><path d="M2 4.5l4 3.5 4-3.5"/></svg></button>
+        <ul class="sortmenu" id="sortmenu" role="listbox" hidden><li role="option" data-v="series" class="on">Cashmere series</li><li role="option" data-v="new">New In</li><li role="option" data-v="lo">Price: low to high</li><li role="option" data-v="hi">Price: high to low</li></ul></div></div></div>
+  </div>
+  <div class="filters" id="filters" hidden>
+    <div><span class="lb">Head to Toe</span><div class="opts" data-k="z"></div></div>
+    <div><span class="lb">For</span><div class="opts" data-k="fr"></div></div>
+    <div><span class="lb">Series</span><div class="opts" data-k="ser"></div></div>
+    <div><span class="lb">Product Type</span><div class="opts" data-k="t"></div></div>
+  </div>
+
+  <section class="sec"><div class="grid" id="grid"></div><div class="morebar" id="morebar"><button class="lb seemore" id="vm">See more products</button></div></section>
+
+  
+
+  <section class="sec"><div class="s3">
+    <div><span class="lb">Complimentary shipping</span><p>Enjoy complimentary shipping on orders of €198 or more.</p></div>
+    <div><span class="lb">Easy returns</span><p>Returns are accepted within 30 days of delivery.</p></div>
+    <div><span class="lb">100% cashmere from Inner Mongolia</span><p>Fine cashmere fibres selected for their natural softness, warmth and lightness.</p></div>
+  </div></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const {P,COLL,I,$,$$,qs,card}=GM;
+const key=COLL[qs('c')]?qs('c'):'all', M=COLL[key];
+document.title=M.t+' — Glowmere';
+$('#cfi').src=I+M.im; $('#cfi').style.objectPosition=M.pos; $('#cfi').alt=M.t;
+$('#ct').textContent=M.t;
+const base=Object.values(P).filter(M.f||(()=>true));
+const LB={ser:{brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'},fr:{women:'Women',men:'Men',kids:'Kids',unisex:'Unisex'}};
+const st={z:new Set(),fr:new Set(),ser:new Set(),t:new Set(),sort:'series'};
+$$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(p=>Array.isArray(p[k])?p[k]:[p[k]]))];
+  o.innerHTML=vals.map(v=>`<button class="chip" data-v="${v}">${(LB[k]||{})[v]||v}</button>`).join('');
+  $$('button',o).forEach(b=>b.onclick=()=>{st[k].has(b.dataset.v)?st[k].delete(b.dataset.v):st[k].add(b.dataset.v);b.classList.toggle('on');draw()})});
+// filters preset from the menu links, e.g. ?ser=brushed or ?t=Scarf,Shawl
+['ser','t','fr','z'].forEach(k=>{const v=qs(k);if(!v)return;v.split(',').forEach(x=>{st[k].add(x);$$(`.opts[data-k="${k}"] .chip`).forEach(b=>{if(b.dataset.v===x)b.classList.add('on')})})});
+{const f=$('#filters'),t=$('#ftog');let y0=0;
+ const close=()=>{f.hidden=true;t.setAttribute('aria-expanded',false)};
+ t.onclick=e=>{e.stopPropagation();f.hidden=!f.hidden;t.setAttribute('aria-expanded',!f.hidden);y0=scrollY};
+ f.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('click',close);
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ addEventListener('scroll',()=>{if(!f.hidden&&Math.abs(scrollY-y0)>160)close()},{passive:true});}
+{const b=$('#sortbtn'),m=$('#sortmenu');
+ b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)};
+ $$('li',m).forEach(li=>li.onclick=()=>{$$('li',m).forEach(x=>x.classList.toggle('on',x===li));$('#sortlbl').textContent=li.textContent;st.sort=li.dataset.v;m.hidden=true;b.setAttribute('aria-expanded',false);draw()});
+ document.addEventListener('click',()=>{m.hidden=true;b.setAttribute('aria-expanded',false)});}
+const ok=(k,p)=>!st[k].size||(Array.isArray(p[k])?p[k].some(v=>st[k].has(v)):st[k].has(p[k]));
+const order=Object.keys(P);
+let limit=12;
+$('#vm').onclick=()=>{limit=0;draw()};
+function draw(){
+  const L=base.filter(p=>['z','fr','ser','t'].every(k=>ok(k,p)));
+  L.sort({series:(a,b)=>a.ser.localeCompare(b.ser)||(b.im.length>0)-(a.im.length>0),new:(a,b)=>order.indexOf(b.id)-order.indexOf(a.id),lo:(a,b)=>a.pr-b.pr,hi:(a,b)=>b.pr-a.pr}[st.sort]);
+  const n=st.z.size+st.fr.size+st.ser.size+st.t.size; $('#fcount').textContent=n?'('+n+')':'';
+  $('#cnt').textContent=L.length+(L.length===1?' Product':' Products');
+  const show=limit?L.slice(0,limit):L;
+  $('#grid').innerHTML=show.map(p=>card(p)).join('');
+  $('#morebar').hidden=show.length>=L.length;
+  GM.observe($('#grid'));
+}
+draw();
+});
+</script>
+<script src="assets/js/mega.js"></script>
+<script src="assets/js/mobile-nav.js" defer></script>
+</body></html>

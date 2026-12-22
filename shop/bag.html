@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping cart — Glowmere</title>
+<meta name="description" content="Your shopping bag at Glowmere.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FEFDFB">
+<link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/gm.js"></script>
+<link rel="stylesheet" href="assets/css/mega.css">
+<link rel="stylesheet" href="assets/css/type.css">
+<link rel="stylesheet" href="assets/css/mobile-nav.css">
+<link rel="stylesheet" href="assets/css/commerce.css">
+</head>
+<body>
+<main>
+  <section class="bag">
+    <div><h1 style="margin-bottom:var(--s1)">Shopping cart</h1><div id="lines"></div></div>
+    <aside class="sumbox" id="sum">
+      <div class="row"><span>Subtotal</span><span id="st"></span></div>
+      <div class="row"><span>Shipping</span><span class="mute">Calculated at checkout</span></div>
+      <div class="row tot"><span>Estimated total</span><span id="tt"></span></div>
+      <button class="btn solid wide" style="margin-top:var(--s2)" id="co">Checkout</button>
+      <p class="mute" style="font-size:12px;margin-top:var(--s2)">Shipping and returns follow our store policies.</p>
+    </aside>
+  </section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const {$,money,bag,lineItem,bindQty}=GM;
+function draw(){
+  const it=bag.items(),t=bag.total();
+  $('#lines').innerHTML=it.length?it.map(x=>lineItem(x)).join(''):`<p class="lede" style="margin-top:var(--s2)">Your shopping bag,<br>is still empty</p><a class="more lb" style="margin-top:var(--s2)" href="collection.html?c=all">Discover the collections</a>`;
+  bindQty($('#lines'));
+  $('#sum').hidden=!it.length;
+  $('#st').textContent=money(t);$('#tt').textContent=money(t);
+}
+document.addEventListener('gm:bag',draw);draw();
+$('#co').onclick=GM.checkout;
+});
+</script>
+<script src="assets/js/mega.js"></script>
+<script src="assets/js/mobile-nav.js" defer></script>
+</body></html>

@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Season carousel — homepage section 2 ("The Christmas world of Glowmere")
+   Markup:  <div class="xs" id="xs"> <a class="xi" data-r="…"><img></a> … </div>
+   Driven by: assets/js/season-carousel.js
+
+   Every tile keeps one fixed size. The script moves each tile (transform) and
+   trims its visible window (clip-path) every frame with a spring, so the
+   photos are never re-laid out or re-cropped and motion stays on the GPU.
+   No CSS transitions here on purpose: the spring owns all motion.
+   ========================================================================== */
+
+.xs {
+  position: relative;
+  height: min(70vh, 680px);
+  margin: 0 calc(-1 * var(--g));
+  overflow: hidden;
+  touch-action: pan-y;                 /* vertical page scroll stays native */
+}
+
+.xi {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #E9E3DA;                 /* placeholder tone while images load */
+  will-change: transform, clip-path;
+  backface-visibility: hidden;
+  -webkit-user-drag: none;
+}
+
+.xi img {
+  will-change: transform;
+  transform-origin: 50% 50%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 900px) {
+  .xs { height: 52vh; }
+}

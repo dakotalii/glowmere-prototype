@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glowmere</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Brushed and classic cashmere by Glowmere.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FEFDFB">
+<link rel="stylesheet" href="assets/css/gm.css">
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/gm.js"></script>
+<link rel="stylesheet" href="assets/css/mega.css">
+<link rel="stylesheet" href="assets/css/type.css">
+<link rel="stylesheet" href="assets/css/mobile-nav.css">
+<link rel="stylesheet" href="assets/css/commerce.css">
+</head>
+<body>
+<main>
+  <section class="pdp">
+    <div class="galw"><div class="gal" id="gal"></div><div class="galnav"><button class="lb" id="gp" aria-label="Previous image">‹</button><span class="lb" id="gc"></span><button class="lb" id="gn" aria-label="Next image">›</button></div></div>
+    <div class="info">
+      <span class="lb crumbs" id="crumb"></span>
+      <h1 id="pn"></h1>
+      <div class="sub" id="ps"></div>
+      <div class="price" id="pp"></div>
+
+      <div class="opt"><div class="row"><span class="lb">Colour</span><span class="lb mute" id="cname"></span></div><div class="sw" id="sw"></div></div>
+      <div class="opt" id="szw"><div class="row"><span class="lb">Size</span><a class="lb mute" href="contact.html">Help with sizing</a></div><select id="szsel" aria-label="Select a size"></select></div>
+
+      <button type="button" class="wrapopt" aria-pressed="false"><span class="serif" style="font-size:17px">Gift service</span><span class="lb" id="wraplb" style="margin-left:auto">Add</span></button>
+      <button class="btn solid wide" id="add">Add to shopping bag</button>
+      <button class="btn wide" style="margin-top:var(--s1)" id="buy">Buy now</button>
+      <p class="mute" style="font-size:12px;margin-top:var(--s2)">See shipping estimates at checkout<br>30-day returns; change-of-mind return postage is paid by the customer</p>
+
+
+      <div class="acc">
+        <details open><summary>Cashmere Craftsmanship &amp; Origin</summary><div class="ab"><p id="desc"></p><dl class="kv"><div><dt>Material</dt><dd>100% Cashmere</dd></div><div><dt>Origin</dt><dd>Inner Mongolia</dd></div></dl><p>Our cashmere fibres are sourced from Inner Mongolia, a region known for the long, fine undercoat developed by cashmere goats through its severe winters.</p><p id="craft"></p></div></details>
+        <details><summary>Cashmere Care</summary><div class="ab"><p>Hand wash gently in cold water using a small amount of cashmere detergent. Do not soak, rub or wring.</p><p>Press out excess water in a clean towel, reshape and dry flat away from direct heat and sunlight. Do not bleach or tumble dry; use a cool iron only if needed.</p><p>Air between wears and store folded in a cool, dry place. Light pilling is natural and can be removed gently with a cashmere comb.</p><p>Learn more: <a class="more" href="care.html">How to wash cashmere</a></p></div></details>
+        <details><summary>Payment methods</summary><div class="ab"><p>Available payment methods are displayed at checkout.</p><p>Only payment methods available for your order and destination can be selected.</p><p>Every transaction is protected by the highest encryption standards.</p><p>Learn more: <a class="more" href="contact.html">Customer care &amp; FAQ</a></p></div></details>
+        <details><summary>Shipping &amp; returns</summary><div class="ab"><p><b>Shipping and delivery</b><br>We offer flexible delivery options to suit your every need, with fully trackable shipments handled by the most reliable and secure couriers such as DHL and UPS:</p><p><b>Standard shipping</b><br>Available services, shipping costs and estimated delivery times are shown at checkout. Import duties are paid by Glowmere.</p><p><b>Express shipping</b><br>Express shipping is offered only when available at checkout, with its price and estimated delivery time shown before payment.</p><p><b>Returns</b><br>Request a return within 30 days of delivery. Customers pay return postage for change-of-mind returns; Glowmere covers return postage for defective or incorrect items. Contact us for return instructions before sending an item. See our Returns policy for full conditions.</p><p>Learn more: <a class="more" href="policy.html?p=shipping-policy">Shipping &amp; returns</a></p></div></details>
+        <details><summary>More questions?</summary><div class="ab"><p>Our Customer care team is at your disposal. We'll be happy to help. We reply within 48 hours.</p><p><a class="more" href="contact.html">Contact us here</a></p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec partner"><div class="head"><h2>Pairs well with</h2></div><div class="pt-wrap"><figure class="pt-look"><img id="ptlook" src="" alt=""></figure><div class="pt-grid" id="partner"></div></div></section>
+  <section class="sec"><div class="head"><h2>You may also like</h2><a class="more lb" href="collection.html?c=all">Discover the collections</a></div><div class="grid" id="with"></div></section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const {P,C,I,$,$$,money,qs,card,media,bag}=GM;
+const p=P[qs('p')]||P['hearth-classic-cashmere-vest'];
+document.title=`${p.n} — ${p.s} | Glowmere`;
+const serName={brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'}[p.ser];
+$('#crumb').innerHTML=`<span><a href="index.html">Home</a></span><span><a href="collection.html?c=all">${serName}</a></span>`;
+$('#pn').textContent=p.n; $('#ps').textContent=p.s; $('#pp').textContent=money(p.pr);
+$('#desc').textContent=p.d;
+if(p.ser==='brushed')$('#craft').textContent=`Brushed cashmere is gently raised after knitting to release a soft halo of fine fibres. This finishing process creates ${p.n} — ${p.s}’s airy, exceptionally soft texture while preserving cashmere’s natural warmth and lightness.`;
+
+// the merino pieces are not cashmere: show their own material and leave the cashmere origin out
+if(p.ser==='merino'){const ab=$('#desc').parentElement;ab.previousElementSibling.textContent='Material';ab.querySelector('.kv').innerHTML='<div><dt>Material</dt><dd>Merino wool</dd></div>';$$('p:not([id])',ab).forEach(x=>x.remove())}
+// structured data, so search engines can show price and availability
+{const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:`${p.n} — ${p.s}`,description:p.d,brand:{'@type':'Brand',name:'Glowmere'},image:p.im.map(x=>new URL(I+x,location.href).href),offers:{'@type':'Offer',price:p.pr,priceCurrency:'USD',availability:'https://schema.org/InStock',url:location.href}});document.head.append(ld);
+ const md=document.querySelector('meta[name=description]');if(md)md.content=p.d}
+const ims=p.im;
+$('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img src="${I+s}" alt="${i?'':p.n+' — '+p.s}">`:media(p)}</div>`).join('');
+{const g=$('#gal'),n=g.children.length,step=()=>g.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(g).columnGap||0),
+ max=()=>Math.max(1,Math.round((g.scrollWidth-g.clientWidth)/step())+1),cnt=()=>Math.min(n,Math.round(g.scrollLeft/step())+1);
+ const upd=()=>{$('#gc').textContent=cnt()+' / '+n;$('#gp').disabled=g.scrollLeft<4;$('#gn').disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-4};upd();g.addEventListener('scroll',upd,{passive:true});
+ const go=d=>g.scrollTo({left:(cnt()-1+d)*step(),behavior:'smooth'});
+ $('#gp').onclick=()=>go(-1);$('#gn').onclick=()=>go(1);
+ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[role=listbox]'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+ if(n<2)$('.galnav').hidden=true;}
+
+let color=p.c[0], size=null, wrap=false;
+$('#sw').innerHTML=p.c.map((c,i)=>`<button class="${i?'':'on'} ${(h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255>.86})(C[c]||'#cccccc')?'lt':''}" style="background:${C[c]||'#ccc'}" aria-label="${c}" data-c="${c}"></button>`).join('');
+$('#cname').textContent=color;
+{const g=$('#gal'),btns=$$('#sw button'),nP=Math.max(1,p.im.length),toImg=(i,behavior='smooth')=>{const sl=g.children[Math.min(i,nP-1)];if(sl)g.scrollTo({left:sl.offsetLeft-g.offsetLeft,behavior})};
+ // ?colour= from a link, otherwise the first photo's colour, so photo and selection always match
+ {const c0=p.c.find(c=>c.toLowerCase()===(qs('colour')||'').toLowerCase())||p.c.find(c=>p.ci&&p.ci[c]===0)||p.c[0];color=c0;$('#cname').textContent=c0;btns.forEach(b=>b.classList.toggle('on',b.dataset.c===c0));const i0=p.ci&&c0 in p.ci?p.ci[c0]:0;if(i0)addEventListener('load',()=>toImg(i0,'instant'))}
+ btns.forEach((b,i)=>{const ix=p.ci&&b.dataset.c in p.ci?p.ci[b.dataset.c]:i;
+  b.onclick=()=>{btns.forEach(x=>x.classList.toggle('on',x===b));color=b.dataset.c;$('#cname').textContent=color;toImg(ix)};
+  b.onmouseenter=()=>{$('#cname').textContent=b.dataset.c;toImg(ix)};
+  b.onmouseleave=()=>{$('#cname').textContent=color;{const o=btns.find(x=>x.classList.contains('on'));toImg(o&&p.ci&&o.dataset.c in p.ci?p.ci[o.dataset.c]:btns.indexOf(o))}};});}
+if(p.sz){const sel=$('#szsel');sel.innerHTML='<option value="" disabled selected>Select a size</option>'+p.sz.map(s=>`<option>${s}</option>`).join('');
+  sel.onchange=()=>{size=sel.value;$('#szw').classList.remove('need')};}
+else $('#szw').remove();
+$('.wrapopt').onclick=()=>{wrap=!wrap;$('.wrapopt').setAttribute('aria-pressed',wrap);$('#wraplb').textContent=wrap?'Added':'Add'};
+const needSize=()=>{if(p.sz&&!size){$('#szw').classList.add('need');setTimeout(()=>$('#szw .ddbtn')?.click(),0);GM.toast('Please select a size');return true}return false};
+$('#add').onclick=()=>{if(needSize())return;bag.add(p.id,color,size,1,wrap);GM.openPanel('bag')};
+$('#buy').onclick=()=>{if(needSize())return;GMSTORE.checkout([{id:p.id,color,size,q:1,wrap}])};
+
+
+const w=Object.values(P).filter(x=>x.id!==p.id&&x.im.length).sort((a,b)=>((b.ser===p.ser)-(a.ser===p.ser))||((a.t===p.t)-(b.t===p.t))).slice(0,12);
+$('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with'));
+// "You may also like" slides sideways: four in view, more to the right
+{const r=$('#with');r.classList.add('rail');const sec=r.parentElement;sec.classList.add('railsec');
+ sec.insertAdjacentHTML('beforeend','<button class="rarw l" aria-label="Previous">‹</button><button class="rarw r" aria-label="Next">›</button>');
+ const L=sec.querySelector('.rarw.l'),R=sec.querySelector('.rarw.r'),step=()=>r.clientWidth;
+ const upd=()=>{L.disabled=r.scrollLeft<4;R.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-4};
+ L.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});R.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
+ r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ const pos=()=>{const im=r.querySelector('.pi');if(im){const t=im.offsetTop+im.offsetHeight/2;L.style.top=R.style.top=(r.offsetTop+t)+'px'}};pos();addEventListener('resize',pos);setTimeout(pos,400);}
+// pairs well with: four pieces of other types, one of each, not already shown above
+{const seen=new Set(w.map(x=>x.id).concat(p.id)),types=new Set([p.t]),pick=[];
+ for(const x of Object.values(P).sort((a,b)=>(b.ser===p.ser)-(a.ser===p.ser))){if(pick.length>=4)break;if(seen.has(x.id)||types.has(x.t)||!x.im.length)continue;types.add(x.t);pick.push(x)}
+ $('#partner').innerHTML=pick.map(x=>card(x)).join('');GM.observe($('#partner'));
+ const t=(p.t||'').toLowerCase();$('#ptlook').src='assets/img/live/'+(/scarf|shawl|stole|wrap|capelet/.test(t)?'gm-restore-cmb-sc-tri-4df6afbe70f897be5673':/beanie|hat|balaclava|headband/.test(t)?'cmb-bn-cld-coffee-brown-v06':(p.tg.includes('men')&&!p.tg.includes('women'))?'gm-home-updated-men-interior-20261020':'gm-hero-woman-selected-20261026')+'.jpg';}
+});
+</script>
+<script src="assets/js/mega.js"></script>
+<script src="assets/js/mobile-nav.js" defer></script>
+</body></html>
