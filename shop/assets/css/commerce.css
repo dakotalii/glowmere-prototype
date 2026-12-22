@@ -48,3 +48,8 @@ main > .colltabs + .coll-bar { margin-top: 0 !important; }
 @media (max-width: 760px) {
   main > nav.colltabs { justify-content: space-between; gap: 0; scroll-margin-top: 76px; }
 }
+
+/* a category with few pieces keeps the page tall enough, so the category row never jumps */
+.collgrid { min-height: calc(100vh - 200px); }
+/* arriving on the products: no entrance motion, no header fade */
+.arrive header.hd, .arrive header.hd *, .arrive .rv { transition: none !important; }

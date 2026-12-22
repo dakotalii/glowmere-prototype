@@ -6,14 +6,14 @@
 <meta name="description" content="Brushed and classic cashmere sweaters, scarves, beanies, gloves and socks.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FEFDFB">
-<link rel="stylesheet" href="assets/css/gm.css?v=20261221b">
-<script src="assets/js/catalog.js?v=20261221b"></script>
-<script src="assets/js/store.js?v=20261221b"></script>
-<script src="assets/js/gm.js?v=20261221b"></script>
-<link rel="stylesheet" href="assets/css/mega.css?v=20261221b">
-<link rel="stylesheet" href="assets/css/type.css?v=20261221b">
-<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261221b">
-<link rel="stylesheet" href="assets/css/commerce.css?v=20261221b">
+<link rel="stylesheet" href="assets/css/gm.css?v=20261221c">
+<script src="assets/js/catalog.js?v=20261221c"></script>
+<script src="assets/js/store.js?v=20261221c"></script>
+<script src="assets/js/gm.js?v=20261221c"></script>
+<link rel="stylesheet" href="assets/css/mega.css?v=20261221c">
+<link rel="stylesheet" href="assets/css/type.css?v=20261221c">
+<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261221c">
+<link rel="stylesheet" href="assets/css/commerce.css?v=20261221c">
 </head>
 <body data-over="1">
 <main>
@@ -36,7 +36,7 @@
     <div><span class="lb">Product Type</span><div class="opts" data-k="t"></div></div>
   </div>
 
-  <section class="sec"><div class="grid" id="grid"></div><div class="morebar" id="morebar"><button class="lb seemore" id="vm">See more products</button></div></section>
+  <section class="sec collgrid"><div class="grid" id="grid"></div><div class="morebar" id="morebar"><button class="lb seemore" id="vm">See more products</button></div></section>
 
   
 
@@ -49,21 +49,50 @@
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 const {P,COLL,I,$,$$,qs,card}=GM;
-const key=COLL[qs('c')]?qs('c'):'all', M=COLL[key];
-document.title=M.t+' — Glowmere';
-$('#cfi').src=I+M.im; $('#cfi').style.objectPosition=M.pos; $('#cfi').alt=M.t;
-$('#ct').textContent=M.t;
-const base=Object.values(P).filter(M.f||(()=>true));
-// All / Women / Men / Kids / Gifts: one tap between categories, landing on the products rather than the photo
-const TABS=[['all','All'],['women','Women'],['men','Men'],['kids','Kids'],['all-gifts','Gifts']],tab=key==='gifts'?'all-gifts':key;
-$('#products').innerHTML=TABS.map(([k,t])=>`<a class="tab${k===tab?' on':''}" href="collection.html?c=${k}#products"${k===tab?' aria-current="page"':''}>${t}</a>`).join('');
+const order=Object.keys(P);
+const ORDER={series:(a,b)=>a.ser.localeCompare(b.ser)||(b.im.length>0)-(a.im.length>0),new:(a,b)=>order.indexOf(b.id)-order.indexOf(a.id),lo:(a,b)=>a.pr-b.pr,hi:(a,b)=>b.pr-a.pr};
+// one element per product, kept and reused, so photos already on screen never reload or flicker
+let first=true; const tiles={};
+const tile=p=>{let t=tiles[p.id];if(!t){const d=document.createElement('div');d.innerHTML=card(p);t=tiles[p.id]=d.firstElementChild}if(!first)t.classList.add('in');return t};
+const known=c=>COLL[c]?c:'all';
 const LB={ser:{brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'},fr:{women:'Women',men:'Men',kids:'Kids',unisex:'Unisex'}};
+const TABS=[['all','All'],['women','Women'],['men','Men'],['kids','Kids'],['all-gifts','Gifts']];
 const st={z:new Set(),fr:new Set(),ser:new Set(),t:new Set(),sort:'series'};
-$$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(p=>Array.isArray(p[k])?p[k]:[p[k]]))];
-  o.innerHTML=vals.map(v=>`<button class="chip" data-v="${v}">${(LB[k]||{})[v]||v}</button>`).join('');
-  $$('button',o).forEach(b=>b.onclick=()=>{st[k].has(b.dataset.v)?st[k].delete(b.dataset.v):st[k].add(b.dataset.v);b.classList.toggle('on');draw()})});
+let key,base,limit;
+$('#products').innerHTML=TABS.map(([k,t])=>`<a class="tab" data-c="${k}" href="collection.html?c=${k}#products">${t}</a>`).join('');
+
+// everything that depends on the category: title, photo, active tab, filter choices
+function setCategory(c){
+  key=known(c); const M=COLL[key], tab=key==='gifts'?'all-gifts':key;
+  document.title=M.t+' — Glowmere'; $('#ct').textContent=M.t;
+  const im=$('#cfi'); if(!im.src.endsWith(M.im))im.src=I+M.im; im.style.objectPosition=M.pos; im.alt=M.t;
+  $$('#products .tab').forEach(a=>{const on=a.dataset.c===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  base=Object.values(P).filter(M.f||(()=>true));
+  limit=key==='all'?0:12; // "All" shows the whole range at once
+  ['z','fr','ser','t'].forEach(k=>st[k].clear());
+  $$('.opts').forEach(o=>{const k=o.dataset.k,vals=[...new Set(base.flatMap(p=>p[k]))];
+    o.innerHTML=vals.map(v=>`<button class="chip" data-v="${v}">${(LB[k]||{})[v]||v}</button>`).join('');
+    $$('button',o).forEach(b=>b.onclick=()=>{st[k].has(b.dataset.v)?st[k].delete(b.dataset.v):st[k].add(b.dataset.v);b.classList.toggle('on');draw()})});
+}
 // filters preset from the menu links, e.g. ?ser=brushed or ?t=Scarf,Shawl
-['ser','t','fr','z'].forEach(k=>{const v=qs(k);if(!v)return;v.split(',').forEach(x=>{st[k].add(x);$$(`.opts[data-k="${k}"] .chip`).forEach(b=>{if(b.dataset.v===x)b.classList.add('on')})})});
+function presetFilters(){
+  ['ser','t','fr','z'].forEach(k=>{const v=qs(k);if(!v)return;v.split(',').forEach(x=>{st[k].add(x);$$(`.opts[data-k="${k}"] .chip`).forEach(b=>{if(b.dataset.v===x)b.classList.add('on')})})});
+}
+setCategory(qs('c'));presetFilters();
+
+// Switching category changes the products in place: no page load, no scrolling, nothing else moves.
+$$('#products .tab').forEach(a=>{
+  a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;   // open in a new tab still works
+    e.preventDefault(); if(a.classList.contains('on'))return;
+    try{history.pushState(null,'',a.getAttribute('href'))}catch(_){}
+    setCategory(a.dataset.c);draw();
+  });
+  // fetch the first photos while the pointer is on its way
+  a.addEventListener('pointerenter',()=>Object.values(P).filter(COLL[a.dataset.c].f||(()=>true)).sort(ORDER.series).slice(0,8).forEach(p=>{if(p.im[0])new Image().src=I+p.im[0]}),{once:true});
+});
+addEventListener('popstate',()=>{setCategory(qs('c'));presetFilters();draw()});
+
 {const f=$('#filters'),t=$('#ftog');let y0=0;
  const close=()=>{f.hidden=true;t.setAttribute('aria-expanded',false)};
  t.onclick=e=>{e.stopPropagation();f.hidden=!f.hidden;t.setAttribute('aria-expanded',!f.hidden);y0=scrollY};
@@ -76,23 +105,24 @@ $$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(
  $$('li',m).forEach(li=>li.onclick=()=>{$$('li',m).forEach(x=>x.classList.toggle('on',x===li));$('#sortlbl').textContent=li.textContent;st.sort=li.dataset.v;m.hidden=true;b.setAttribute('aria-expanded',false);draw()});
  document.addEventListener('click',()=>{m.hidden=true;b.setAttribute('aria-expanded',false)});}
 const ok=(k,p)=>!st[k].size||(Array.isArray(p[k])?p[k].some(v=>st[k].has(v)):st[k].has(p[k]));
-const order=Object.keys(P);
-let limit=key==='all'?0:12; // "All" shows the whole range at once
 $('#vm').onclick=()=>{limit=0;draw()};
 function draw(){
   const L=base.filter(p=>['z','fr','ser','t'].every(k=>ok(k,p)));
-  L.sort({series:(a,b)=>a.ser.localeCompare(b.ser)||(b.im.length>0)-(a.im.length>0),new:(a,b)=>order.indexOf(b.id)-order.indexOf(a.id),lo:(a,b)=>a.pr-b.pr,hi:(a,b)=>b.pr-a.pr}[st.sort]);
+  L.sort(ORDER[st.sort]);
   const n=st.z.size+st.fr.size+st.ser.size+st.t.size; $('#fcount').textContent=n?'('+n+')':'';
   $('#cnt').textContent=L.length+(L.length===1?' Product':' Products');
   const show=limit?L.slice(0,limit):L;
-  $('#grid').innerHTML=show.map(p=>card(p)).join('');
+  $('#grid').replaceChildren(...show.map(tile));
   $('#morebar').hidden=show.length>=L.length;
-  GM.observe($('#grid'));
+  if(first)GM.observe($('#grid')); first=false;
 }
-draw();
-if(location.hash==='#products')requestAnimationFrame(()=>$('#products').scrollIntoView());
+// arriving from "View all": start on the products, already in place, instead of passing over the photo
+if(location.hash==='#products'){
+  const root=document.documentElement; root.classList.add('arrive'); first=false;
+  draw(); $('#products').scrollIntoView(); setTimeout(()=>root.classList.remove('arrive'),600);
+}else draw();
 });
 </script>
-<script src="assets/js/mega.js?v=20261221b"></script>
-<script src="assets/js/mobile-nav.js?v=20261221b" defer></script>
+<script src="assets/js/mega.js?v=20261221c"></script>
+<script src="assets/js/mobile-nav.js?v=20261221c" defer></script>
 </body></html>
