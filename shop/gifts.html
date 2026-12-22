@@ -6,14 +6,14 @@
 <meta name="description" content="Cashmere gifts for her, for him and for family, with complimentary gift wrapping and a personal message.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FEFDFB">
-<link rel="stylesheet" href="assets/css/gm.css?v=20261221d">
-<script src="assets/js/catalog.js?v=20261221d"></script>
-<script src="assets/js/store.js?v=20261221d"></script>
-<script src="assets/js/gm.js?v=20261221d"></script>
-<link rel="stylesheet" href="assets/css/mega.css?v=20261221d">
-<link rel="stylesheet" href="assets/css/type.css?v=20261221d">
-<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261221d">
-<link rel="stylesheet" href="assets/css/commerce.css?v=20261221d">
+<link rel="stylesheet" href="assets/css/gm.css?v=20261222b">
+<script src="assets/js/catalog.js?v=20261222b"></script>
+<script src="assets/js/store.js?v=20261222b"></script>
+<script src="assets/js/gm.js?v=20261222b"></script>
+<link rel="stylesheet" href="assets/css/mega.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/type.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/commerce.css?v=20261222b">
 </head>
 <body data-over="1">
 <main>
@@ -28,7 +28,7 @@
 
   <section class="sec" style="text-align:center"><span class="lb mute">Let us help you choose</span></section>
 
-  <section class="sec narrow" style="text-align:center;padding-top:40px">
+  <section class="sec narrow follows">
     <span class="lb mute">Thoughtfully paired</span>
     <h2 style="margin:var(--s2) 0 var(--s2)">A little collection, just for them.</h2>
     <p class="lede">Explore pieces that work beautifully together. Choose a colour and size for each piece, then add the three-piece edit to your bag together.</p>
@@ -48,13 +48,13 @@ document.addEventListener('DOMContentLoaded',()=>{
 const {P,I,$,$$,money,qs,media,bag}=GM;
 // Hero and closing copy as on glowmere.com/pages/gifts-*
 const V={
- 'her-him':{k:'For someone special',t:'Gifts for her & him',d:'Thoughtful cashmere pairings, chosen to bring a quiet sense of warmth to every day.',im:'live/gm-home-gift-her-him-cover.jpg',cl:'A personal gesture, made to be worn and remembered.'},
- family:{k:'Warmth, shared',t:'Gifts for family',d:'Soft pieces for the people who make winter feel like home—across generations and everyday rituals.',im:'live/gm-home-kids-park-01.jpg',cl:''},
- festive:{k:'A season of giving',t:'Gifts for festive gatherings',d:'A considered edit for candlelit rooms, thoughtful wrapping and the small traditions that return each winter.',im:'live/gm-home-park-look-07.jpg',cl:'Celebrate with colour, softness and gifts chosen with care.'}
+ 'her-him':{k:'For someone special',t:'Gifts for her & him',pos:'50% 4%',d:'Thoughtful cashmere pairings, chosen to bring a quiet sense of warmth to every day.',im:'live/gm-home-gift-her-him-cover.jpg',cl:'A personal gesture, made to be worn and remembered.'},
+ family:{k:'Warmth, shared',t:'Gifts for family',pos:'22% 4%',d:'Soft pieces for the people who make winter feel like home—across generations and everyday rituals.',im:'live/gm-home-kids-park-01.jpg',cl:''},
+ festive:{k:'A season of giving',t:'Gifts for festive gatherings',pos:'50% 46%',d:'A considered edit for candlelit rooms, thoughtful wrapping and the small traditions that return each winter.',im:'live/gm-home-park-look-07.jpg',cl:'Celebrate with colour, softness and gifts chosen with care.'}
 };
 const g=V[qs('g')]?qs('g'):'festive', v=V[g];
 document.title=v.t+' — Glowmere';
-$('#gk').textContent=v.k;$('#gt').textContent=v.t;$('#gd').textContent=v.d;$('#gfi').src=I+v.im;
+$('#gk').textContent=v.k;$('#gt').textContent=v.t;$('#gd').textContent=v.d;$('#gfi').style.objectPosition=v.pos;$('#gfi').src=I+v.im;
 if(v.cl)$('#cl').textContent=v.cl; else $('#close').remove();
 
 const E={
@@ -84,6 +84,6 @@ $$('.gift-tabs .tab').forEach(t=>t.onclick=()=>{$$('.gift-tabs .tab').forEach(x=
 draw('her');
 });
 </script>
-<script src="assets/js/mega.js?v=20261221d"></script>
-<script src="assets/js/mobile-nav.js?v=20261221d" defer></script>
+<script src="assets/js/mega.js?v=20261222b"></script>
+<script src="assets/js/mobile-nav.js?v=20261222b" defer></script>
 </body></html>
