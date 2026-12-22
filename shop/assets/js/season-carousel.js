@@ -7,9 +7,10 @@
  *
  * Interaction:
  *   - mouse: hovering a side photo moves it to the centre and opens it. Only a
- *     cursor that moves into another slot counts, so photos sliding under a
- *     still cursor never set off a chain. On the way back to the centre the
- *     cursor may cross the slot in between without opening it.
+ *     cursor that moves counts, so photos sliding under a still cursor never
+ *     set off a chain. Staying on the same side, a small move of the mouse
+ *     brings in the next photo. On the way back to the centre the cursor may
+ *     cross a side photo without opening it.
  *   - touch or keyboard: a side photo moves to the centre first.
  *   - click or tap the centre photo: go to its product.
  *   - swipe or two-finger horizontal scroll: one photo at a time.
@@ -48,6 +49,8 @@
   const AUTOPLAY_MS = 5200;
   const HOVER_MS = 90;                // rest this long on a slot to open it
   const HOVER_INWARD_MS = 380;       // …longer while heading for the centre photo
+  const HOVER_AGAIN_MS = 220;        // …or pause this long after moving within the same slot
+  const HOVER_AGAIN_PX = 8;
   const MOVE_MS = 700;               // a click this soon after a hover means the photo just opened
   const SWIPE_PX = 40;
   const WHEEL_PX = 60;
@@ -233,22 +236,37 @@
   }
 
   /* ---- mouse: hover brings the photo under the cursor to the centre ---- */
+  let lastX = 0;
   let slot = null;       // slot the cursor is in
   let hoverTimer = 0;
   let hoverOpenedAt = -Infinity;
+  let restX = 0;         // where the cursor was when its slot last opened a photo
+
+  function hoverOpen(p) {
+    hoverOpenedAt = performance.now();
+    restX = lastX;
+    open(active + p - HALF);
+  }
 
   function onMouse(e) {
     if (e.pointerType !== 'mouse') return;
+    lastX = e.clientX;
     const p = slotAt(e.clientX);
-    if (p === slot) return;                // same slot: no new intent
+    if (p === slot) {
+      // same side photo again: a move, then a short pause, brings in the next one
+      if (p === null || p === HALF || Math.abs(lastX - restX) < HOVER_AGAIN_PX) return;
+      if (performance.now() - hoverOpenedAt < MOVE_MS) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => hoverOpen(p), HOVER_AGAIN_MS);
+      return;
+    }
     const inward = slot !== null && p !== null && Math.abs(p - HALF) < Math.abs(slot - HALF);
     slot = p;
     clearTimeout(hoverTimer);
     if (p === null || p === HALF) return;
-    hoverTimer = setTimeout(() => {
-      hoverOpenedAt = performance.now();
-      open(active + p - HALF);
-    }, inward ? HOVER_INWARD_MS : HOVER_MS);
+    hoverOpenedAt = -Infinity;
+    restX = lastX;
+    hoverTimer = setTimeout(() => hoverOpen(p), inward ? HOVER_INWARD_MS : HOVER_MS);
   }
 
   root.addEventListener('pointerenter', (e) => {
