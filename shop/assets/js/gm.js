@@ -15,6 +15,7 @@ const COLL = {
  all:{t:'All',d:'The finest cashmere, for a vibrant life in softness.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%'},
  women:{t:"Women's Cashmere",d:"Women's cashmere scarves, beanies, and layers—brushed and classic knits for everyday warmth.",im:'live/gm-home-updated-women-park.jpg',pos:'50% 12%',f:p=>has(p,'women')||has(p,'unisex')},
  men:{t:"Men's Cashmere",d:"Men's cashmere beanies, scarves, and layers—clean rib and brushed finishes for winter.",im:'live/gm-home-look-men-park.jpg',pos:'50% 6%',f:p=>has(p,'men')||has(p,'unisex')},
+ kids:{t:"Kids' Cashmere",d:'',im:'live/gm-home-kids-park-01.jpg',pos:'50% 30%',f:p=>p.fr.includes('kids')},
  'all-gifts':{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
  gifts:{t:'Cashmere Gifts',d:'Thoughtful cashmere gifts—scarves, beanies, socks, and soft layers.',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'gift')},
  scarves:{t:'Scarves',d:'',im:'live/gm-plp-brushed-hero.jpg',pos:'50% 50%',f:p=>has(p,'scarf')||has(p,'shawl')},

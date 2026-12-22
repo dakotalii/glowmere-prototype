@@ -21,6 +21,8 @@
     <div class="ttl"><div><h1 id="ct">All</h1></div></div>
   </section>
 
+  <nav class="tabs colltabs" id="products" aria-label="Shop by"></nav>
+
   <div class="coll-bar">
     <div class="l"><button class="lb more" id="ftog" aria-expanded="false">Filters <span id="fcount"></span></button></div>
     <div class="r"><span class="lb count" id="cnt"></span>
@@ -52,6 +54,9 @@ document.title=M.t+' — Glowmere';
 $('#cfi').src=I+M.im; $('#cfi').style.objectPosition=M.pos; $('#cfi').alt=M.t;
 $('#ct').textContent=M.t;
 const base=Object.values(P).filter(M.f||(()=>true));
+// All / Women / Men / Kids / Gifts: one tap between categories, landing on the products rather than the photo
+const TABS=[['all','All'],['women','Women'],['men','Men'],['kids','Kids'],['all-gifts','Gifts']],tab=key==='gifts'?'all-gifts':key;
+$('#products').innerHTML=TABS.map(([k,t])=>`<a class="tab${k===tab?' on':''}" href="collection.html?c=${k}#products"${k===tab?' aria-current="page"':''}>${t}</a>`).join('');
 const LB={ser:{brushed:'Brushed Cashmere',classic:'Classic Cashmere',merino:'Merino Wool'},fr:{women:'Women',men:'Men',kids:'Kids',unisex:'Unisex'}};
 const st={z:new Set(),fr:new Set(),ser:new Set(),t:new Set(),sort:'series'};
 $$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(p=>Array.isArray(p[k])?p[k]:[p[k]]))];
@@ -72,7 +77,7 @@ $$('.opts').forEach(o=>{const k=o.dataset.k;const vals=[...new Set(base.flatMap(
  document.addEventListener('click',()=>{m.hidden=true;b.setAttribute('aria-expanded',false)});}
 const ok=(k,p)=>!st[k].size||(Array.isArray(p[k])?p[k].some(v=>st[k].has(v)):st[k].has(p[k]));
 const order=Object.keys(P);
-let limit=12;
+let limit=key==='all'?0:12; // "All" shows the whole range at once
 $('#vm').onclick=()=>{limit=0;draw()};
 function draw(){
   const L=base.filter(p=>['z','fr','ser','t'].every(k=>ok(k,p)));
@@ -85,6 +90,7 @@ function draw(){
   GM.observe($('#grid'));
 }
 draw();
+if(location.hash==='#products')requestAnimationFrame(()=>$('#products').scrollIntoView());
 });
 </script>
 <script src="assets/js/mega.js"></script>

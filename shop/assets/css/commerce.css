@@ -40,3 +40,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input[type=checkbo
   padding: 40px 32px 32px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); text-align: center; font: 400 15px/1.6 var(--sans); }
 .handoff .btn { width: auto; min-width: 184px; padding: 0 24px; white-space: nowrap; color: var(--ink); border: 1px solid var(--ink); }
 .handoff button { background: none; border-width: 0 0 1px; cursor: pointer; }
+
+/* category row above the product grid */
+main > nav.colltabs { justify-content: center; gap: 40px; margin: var(--s3) var(--g) 0 !important; padding: 0 !important; scroll-margin-top: 96px; }
+.colltabs .tab { padding: 14px 0; }
+main > .colltabs + .coll-bar { margin-top: 0 !important; }
+@media (max-width: 760px) {
+  main > nav.colltabs { justify-content: space-between; gap: 0; scroll-margin-top: 76px; }
+}
