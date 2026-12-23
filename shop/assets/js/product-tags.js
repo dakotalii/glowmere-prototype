@@ -27,7 +27,8 @@
     });
 
     root.querySelectorAll(PHOTO).forEach((photo) => {
-      if (!photo.querySelector('.xt')) return;
+      if (!photo.querySelector('.xt') || photo.dataset.wired) return;
+        photo.dataset.wired = 1;
       const hide = () => photo.classList.remove('live');
       let y = 0;
       photo.addEventListener('pointermove', (e) => {
