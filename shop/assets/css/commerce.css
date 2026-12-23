@@ -156,3 +156,15 @@ html body header.hd { z-index: 60; }
   .co .pair.three > :first-child { grid-column: span 2; }
   .co .noprov .pair.three > :first-child { grid-column: auto; }
 }
+
+/* dropdowns inside form fields: underlined like the inputs beside them, the list opens below the line */
+.co .ddw { position: relative; display: block; }
+.co .ddnative { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+html body .co .ddbtn { width: 100%; height: auto !important; min-height: 32px !important; padding: 6px 0 0 !important; border: 0; background: none; }
+html body .co .field .ddbtn span { display: block; font: 400 var(--fs-body)/1.4 var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; }
+.co .ddbtn span:empty::before { content: "Select"; color: var(--mute); }
+.co .ddmenu { top: calc(100% + 1px); left: 0; right: 0; max-height: 308px; border: .5px solid var(--frame); overscroll-behavior: contain; }
+.co .field:has(.open) { position: relative; z-index: 30; }
+.ddmenu li.at { color: var(--ink); background: rgba(43, 37, 33, .05); }
+.ddbtn:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+.co .ddbtn:focus-visible { outline: 0; }                                      /* the field's line darkens instead */

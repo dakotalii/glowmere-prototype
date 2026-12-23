@@ -1,5 +1,6 @@
-/* "Pairs well with" on product pages: photos in which more than one Glowmere piece is really worn.
-   Only pieces visible in the photo are listed beside it, in the colour that is worn.
+/* "Pairs well with" on product pages. The picture always contains the product above it, in the chosen colour:
+   a photo where it is worn with other pieces if there is one, otherwise a sheet laid out from the product photos.
+   Only the other pieces in the picture are listed beside it.
    pieces: [product, colour, outline(s) in % of the photo]; light: white caption on a dark photo. */
 window.GMLOOKS = (() => {
   const SOPHIE = 'sophies-world-brushed-cashmere-triangle-scarf', CLOUD = 'cloud-brushed-cashmere-beanie',
@@ -7,7 +8,7 @@ window.GMLOOKS = (() => {
     JUNE = 'june-womens-cashmere-thermal-leggings', STEP = 'step-classic-cashmere-ankle-socks',
     CELLO = 'cello-brushed-cashmere-triangle-wrap', CHIMNEY = 'chimney-classic-cashmere-neck-warmer',
     SCORE = 'score-ribbed-cashmere-leg-warmers', PLANE = 'paper-plane-brushed-cashmere-scarf',
-    EDINBURGH = 'edinburgh-checked-brushed-cashmere-scarf', PINECONE = 'pinecone-cable-knit-cashmere-beanie', HEARTH = 'hearth-classic-cashmere-vest';
+    EDINBURGH = 'edinburgh-checked-brushed-cashmere-scarf', PINECONE = 'pinecone-cable-knit-cashmere-beanie';
   const looks = {
     winterWhite: { img: 'p/017.jpg', ratio: '1000/1333', light: 1, alt: 'A woman in a pearl brushed cashmere beanie and matching triangle scarf', pieces: [
       [CLOUD, 'Pearl', '23,9 32,5 50,4 64,9 70,18 71,26 60,21 45,20 35,26 27,31'],
@@ -37,34 +38,89 @@ window.GMLOOKS = (() => {
     armchair: { img: 'live/gm-hero-woman-selected-20261026.jpg', ratio: '3/4', light: 1, alt: 'A woman in an armchair, in a deep brown cashmere wrap over a cream cashmere top', pieces: [
       [CELLO, 'Coffee Brown', '56,36 43,40 37,43 43,54 57,60 64,62 77,69 81,70 85,64 87,59 83,44 80,36 73,35 64,48'],
       [PORTRAIT, 'Oatmeal', '59,37 72,36 64,48 59,44', '38,44 40,48 34,50 28,49 31,45', '74,55 78,57 63,66 57,64 63,59'] ] },
-    fireside: { img: 'hero-man.jpg', ratio: '1017/1445', light: 1, alt: 'A man by a fireplace, with an olive triangle scarf over a navy sweater', pieces: [
-      [SOPHIE, 'Olive', '40,31 47,28 51,28 54,31 53.5,43 50,36 49,32 45,37 41.5,42 40,37'] ] },
-    rust: { img: 'live/gm-restore-cmb-sc-tri-4df6afbe70f897be5673.jpg', ratio: '3/4', light: 1, alt: 'A woman in a rust brushed cashmere triangle scarf', pieces: [
-      [SOPHIE, 'Rust', '27,43 38,33 45,43 53,51 58,36 67,41 66,47 59,54 61,74 56,76 52,64 48,85 42,80 37,65 45,53 33,47'] ] },
-    brown: { img: 'cloud-on.jpg', ratio: '4/5', light: 1, alt: 'A woman in a coffee brown brushed cashmere beanie and a brown coat', pieces: [
-      [CLOUD, 'Coffee Brown', '25,10 35,4 55,2 68,8 73,20 72,28 60,25 45,25 30,29 25,25'] ] },
-    vest: { img: 'hearth-on.jpg', ratio: '3/4', alt: 'A man in a mid grey cashmere vest', pieces: [
-      [HEARTH, 'Mid Grey', '41,20 50,28 60,22 71,28 76,45 75,70 70,73 42,71 38,50 40,35'] ] },
   };
 
-  /* Which look a product shows. Best is a photo that contains the product in the chosen colour; otherwise the
-     photo in the same colour mood and the same cashmere series, so the two sit together. */
-  const MOOD = { winterWhite: ['white', 'pastel', 'black', 'grey'], park: ['white', 'black', 'green'], base: ['black', 'brown', 'neutral'],
-    wrap: ['brown', 'neutral', 'white'], sage: ['green', 'pastel', 'grey', 'black'], legs: ['white', 'brown', 'neutral'], kept: ['neutral', 'brown', 'black'],
-    snow: ['red', 'neutral', 'white'], armchair: ['red', 'brown'], fireside: ['green', 'black', 'grey'], rust: ['red', 'white'], brown: ['brown', 'red'], vest: ['grey', 'black', 'white'] };
-  const SERIES = { base: 'classic', sage: 'classic', legs: 'classic', vest: 'classic' };        // all others: brushed
   const mood = (c) => (/rust|wine|burgundy|holly/i.test(c) ? 'red' : /olive|green|sage|chartreuse/i.test(c) ? 'green'
     : /oat|sand/i.test(c) ? 'neutral' : /brown|camel|tobacco/i.test(c) ? 'brown' : /pearl|white|snow/i.test(c) ? 'white'
     : /black|midnight/i.test(c) ? 'black' : /blue|pink|blossom|lake|haze|lilac|purple|yellow|begonia/i.test(c) ? 'pastel' : 'grey');
-  // the pieces to list: worn in the photo, not this product, and not a second scarf beside a scarf
-  const rest = (look, p, P) => look.pieces.filter(([id]) => id !== p.id && P[id].z !== p.z);
-  const score = (key, p, colour, P) => {
-    const own = looks[key].pieces.find(([id]) => id === p.id), list = rest(looks[key], p, P);
-    if (!list.length) return -99;
-    const rank = MOOD[key].indexOf(mood(colour));
-    return (own ? (own[1] === colour ? 9 : 2) : 0) + ([5, 3, 1.5, 1][rank] || 0) + ((SERIES[key] || 'brushed') === p.ser ? 2.5 : 0)
-      + list.length * .5 - looks[key].pieces.filter(([id]) => id !== p.id && P[id].z === p.z).length * 2.5;
-  };
-  const pick = (p, colour, P) => Object.keys(looks).map((k) => [score(k, p, colour, P), k]).sort((a, b) => b[0] - a[0])[0][1];
-  return { for: (p, colour, P) => looks[pick(p, colour, P)], pick, rest, all: looks };
+
+  /* ---- composed looks: this product in the chosen colour, laid out with two pieces of the same series ---- */
+  const WITH = { 'Upper Body': ['Neck', 'Head'], Neck: ['Upper Body', 'Head'], Head: ['Neck', 'Upper Body'], Hands: ['Neck', 'Head'],
+    'Lower Body': ['Upper Body', 'Feet'], Legs: ['Upper Body', 'Feet'], Feet: ['Upper Body', 'Lower Body'] };
+  // which moods sit well beside a mood, best first
+  const TONES = { red: { neutral: 3, brown: 1.5, red: 1 }, green: { neutral: 2.5, white: 2.5, green: 1.5 }, pastel: { white: 3, grey: 2, neutral: 1.5 },
+    white: { neutral: 2.5, white: 2, grey: 2 }, neutral: { brown: 2.5, neutral: 2.5, white: 2.5 }, brown: { neutral: 3, brown: 2, white: 1.5 },
+    grey: { white: 2.5, grey: 2.5, black: 2 }, black: { grey: 2.5, white: 2, black: 1.5 } };
+  // where each area lies on the 3:4 sheet: centre x, centre y, largest width, largest height (%)
+  const PLACE = { top: { 'Upper Body': [47, 67, 72, 54], Head: [27, 21, 32, 25], Neck: [70, 23, 38, 31] },
+    hands: { Neck: [46, 66, 60, 50], Head: [27, 22, 34, 28], Hands: [73, 24, 34, 32] },
+    legs: { 'Upper Body': [36, 34, 60, 50], 'Lower Body': [73, 60, 36, 66], Legs: [74, 62, 32, 58], Feet: [32, 79, 34, 28] } };
+  const NOT_PARTNERS = [PORTRAIT, SCORE, 'handshake-kids-brushed-cashmere-scarf', 'stirrup-merino-wool-crew-socks', 'veil-knitted-cashmere-shawl', 'june-mens-cashmere-thermal-pants'];
+  const file = (p, c) => p.im[p.ci[c]];
+  // photographed on a person or on cloth: shown as a photo, not as a cut-out
+  const framed = (p, c) => p.id === PORTRAIT || p.id === SCORE || (p.id === CELLO && c === 'White') || (/^opera/.test(p.id) && c === 'White');
+  const far = (a, b) => { const v = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); const x = v(a), y = v(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+
+  function compose(p, colour, P, HEX) {
+    const m = mood(colour), series = p.ser === 'merino' ? 'classic' : p.ser, all = Object.values(P), at = all.findIndex((q) => q.id === p.id);
+    const chosen = [];
+    for (const area of WITH[p.z]) {
+      let best = null;
+      all.forEach((q, n) => {
+        if (q.z !== area || q.ser !== series || q.id === p.id || NOT_PARTNERS.includes(q.id)) return;
+        q.c.forEach((c) => {
+          if (framed(q, c) || (/^dawn/.test(q.id) && c === 'Pearl White')) return;      // that photo has a green cast
+          let v = TONES[m][mood(c)] || 0;
+          const d = HEX[colour] && HEX[c] ? far(HEX[colour], HEX[c]) : 200;
+          if (c === colour) v += 1.2;
+          else if ((m === 'green' || m === 'pastel') && mood(c) === m) v += d < 45 ? 1.5 : -2;      // two different brights never meet
+          if (chosen.length && mood(chosen[0][1]) === mood(c) && mood(c) === m) v -= .8;            // not three of one tone
+          v += ((n * 7 + at * 3) % 11) / 20;                                                       // let the partners vary between products
+          if (!best || v > best[0]) best = [v, q.id, c];
+        });
+      });
+      if (best) chosen.push([best[1], best[2]]);
+    }
+    const plan = PLACE[p.z === 'Hands' ? 'hands' : ['Lower Body', 'Legs', 'Feet'].includes(p.z) ? 'legs' : 'top'];
+    const lay = ([id, c]) => {
+      const q = P[id], f = file(q, c), photo = framed(q, c), [x, y, w0, h0] = plan[q.z];
+      const big = id === p.id && q.z !== 'Upper Body' && q.z !== 'Lower Body' ? 1.2 : 1, w = w0 * big, h = h0 * big;      // the product above leads
+      const ratio = photo ? .75 : GMPIECES[f.slice(2, 5)], W = Math.min(w, h * ratio * 4 / 3), H = W / ratio * .75;
+      return [id, c, { src: photo ? f : `c/${f.slice(2, 5)}.webp`, photo, box: [x - W / 2, y - H / 2, W, H] }];
+    };
+    return { key: p.id + colour, sheet: 1, ratio: '3/4', pieces: [[p.id, colour], ...chosen].map(lay) };
+  }
+
+  /* A real photo is used only when this product is worn in it in this very colour, together with other pieces. */
+  function pick(p, colour, P, HEX) {
+    let best = null;
+    for (const key in looks) {
+      const L = looks[key];
+      if (L.pieces.some(([id, c]) => id === p.id && c === colour) && L.pieces.length > 1 && (!best || L.pieces.length > best.pieces.length)) best = L;
+    }
+    return best || compose(p, colour, P, HEX);
+  }
+  return { for: pick, rest: (L, p) => L.pieces.filter(([id]) => id !== p.id), all: looks };
 })();
+
+/* Product pages open on a photo of the piece being worn, or a styled photo, and then show the product photos.
+   colour -> photo in assets/img. A colour that is not listed has no such photo yet and opens on its product photo. */
+window.GMLEAD = {
+  'cloud-brushed-cashmere-beanie': { Pearl: 'p/017.jpg', 'Coffee Brown': 'cloud-on.jpg' },
+  'sophies-world-brushed-cashmere-triangle-scarf': { Olive: 'sophie-on.jpg', Rust: 'live/gm-restore-cmb-sc-tri-4df6afbe70f897be5673.jpg', Pearl: 'live/gm-home-updated-women-park.jpg' },
+  'hug-brushed-cashmere-neck-warmer': { Haze: 'p/043.jpg' },
+  'cocoon-brushed-cashmere-balaclava': { Oat: 'on-cocoon-oat.jpg' },
+  'cello-brushed-cashmere-triangle-wrap': { 'Coffee Brown': 'cello-on.jpg', White: 'p/004.jpg' },
+  'letter-fingerless-brushed-cashmere-gloves': { Pearl: 'on-letter-pearl.jpg' },
+  'paper-plane-brushed-cashmere-scarf': { Oat: 'on-paper-plane-oat.jpg' },
+  'hearth-classic-cashmere-vest': { 'Mid Grey': 'hearth-on.jpg' },
+  'chimney-classic-cashmere-neck-warmer': { Sage: 'chimney-on.jpg', 'Natural Oat': 'p/005.jpg' },
+  'pinecone-cable-knit-cashmere-beanie': { 'Natural Oat': 'look-snow.jpg', Black: 'p/087.jpg' },
+  'edinburgh-checked-brushed-cashmere-scarf': { 'Rust Red': 'look-gift.jpg' },
+  'dawn-brushed-cashmere-sweater': { 'Pearl White': 'look-ivory.jpg' },
+  'harbor-brushed-cashmere-mock-neck-sweater': { 'Elephant Grey': 'look-grey.jpg' },
+  'june-womens-cashmere-thermal-leggings': { Black: 'felt-classic-legs.jpg' },
+  'step-classic-cashmere-ankle-socks': { 'Heather Camel': 'felt-classic-legs.jpg' },
+  'score-ribbed-cashmere-leg-warmers': { Snow: 'legs.jpg' },
+  'opera-long-classic-cashmere-gloves': { White: 'p/106.jpg' },
+};

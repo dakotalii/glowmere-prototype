@@ -15,7 +15,6 @@ html body .hero .hcopy h1 { margin: 12px 0 28px; line-height: 1.2; font-size: va
 .hero .hcopy .cta { position: static; }
 
 /* ---- screen 4: made to be felt ---- */
-.felt .head .k { margin-bottom: 14px; }
 .fpair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .fbig { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; background: #E9E3DA; }
 .fside { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
@@ -29,8 +28,6 @@ html body .hero .hcopy h1 { margin: 12px 0 28px; line-height: 1.2; font-size: va
 .ftrk::-webkit-scrollbar { display: none; }
 .ftrk .p { scroll-snap-align: start; }
 .ftrk .pi { aspect-ratio: 3/4; }
-.ftrk .ps { display: block; font: 400 var(--fs-meta)/1.6 var(--sans); color: var(--mute); }
-.ftrk .pp { margin-top: 6px; }
 .ftrk a.p .pcol { opacity: 1; }                       /* colours are always listed here, as on the store */
 .farw { position: absolute; top: -48px; width: 36px; height: 36px; border: 0; background: none; color: var(--ink); font: 400 22px/1 var(--sans); cursor: pointer; transition: opacity .25s; }
 .farw.l { right: 36px; }

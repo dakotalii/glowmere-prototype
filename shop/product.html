@@ -6,15 +6,15 @@
 <meta name="description" content="Brushed and classic cashmere by Glowmere.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FEFDFB">
-<link rel="stylesheet" href="assets/css/gm.css?v=20261223x">
-<script src="assets/js/catalog.js?v=20261223x"></script>
-<script src="assets/js/store.js?v=20261223x"></script>
-<script src="assets/js/gm.js?v=20261223x"></script>
-<link rel="stylesheet" href="assets/css/mega.css?v=20261223x">
-<link rel="stylesheet" href="assets/css/type.css?v=20261223x">
-<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261223x">
-<link rel="stylesheet" href="assets/css/product-tags.css?v=20261223x">
-<link rel="stylesheet" href="assets/css/commerce.css?v=20261223x">
+<link rel="stylesheet" href="assets/css/gm.css?v=20261224a">
+<script src="assets/js/catalog.js?v=20261224a"></script>
+<script src="assets/js/store.js?v=20261224a"></script>
+<script src="assets/js/gm.js?v=20261224a"></script>
+<link rel="stylesheet" href="assets/css/mega.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/type.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/product-tags.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/commerce.css?v=20261224a">
 </head>
 <body>
 <main>
@@ -65,7 +65,10 @@ if(p.ser==='merino'){const ab=$('#desc').parentElement;ab.previousElementSibling
 // structured data, so search engines can show price and availability
 {const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:`${p.n} — ${p.s}`,description:p.d,brand:{'@type':'Brand',name:'Glowmere'},image:p.im.map(x=>new URL(I+x,location.href).href),offers:{'@type':'Offer',price:p.pr,priceCurrency:'USD',availability:'https://schema.org/InStock',url:location.href}});document.head.append(ld);
  const md=document.querySelector('meta[name=description]');if(md)md.content=p.d}
-const ims=p.im;
+const lead=GMLEAD[p.id]||{},first=p.c.find(c=>c.toLowerCase()===(qs('colour')||'').toLowerCase()&&lead[c])||Object.keys(lead)[0];
+// worn or styled photos first (the chosen colour's before the others), then the product photos
+const worn=[first,...Object.keys(lead).filter(c=>c!==first)].filter(Boolean),ims=[...worn.map(c=>lead[c]),...p.im.filter(x=>!worn.some(c=>lead[c]===x))];
+const photoOf=c=>lead[c]?worn.indexOf(c):Math.max(0,ims.indexOf(p.ci&&c in p.ci?p.im[p.ci[c]]:p.im[0]));
 $('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img src="${I+s}" alt="${i?'':p.n+' — '+p.s}">`:media(p)}</div>`).join('');
 {const g=$('#gal'),n=g.children.length,step=()=>g.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(g).columnGap||0),
  max=()=>Math.max(1,Math.round((g.scrollWidth-g.clientWidth)/step())+1),cnt=()=>Math.min(n,Math.round(g.scrollLeft/step())+1);
@@ -78,13 +81,13 @@ $('#gal').innerHTML=(ims.length?ims:[null]).map((s,i)=>`<div class="s">${s?`<img
 let color=p.c[0], size=null, wrap=false;
 $('#sw').innerHTML=p.c.map((c,i)=>`<button class="${i?'':'on'} ${(h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255>.86})(C[c]||'#cccccc')?'lt':''}" style="background:${C[c]||'#ccc'}" aria-label="${c}" data-c="${c}"></button>`).join('');
 $('#cname').textContent=color;
-{const g=$('#gal'),btns=$$('#sw button'),nP=Math.max(1,p.im.length),toImg=(i,behavior='smooth')=>{const sl=g.children[Math.min(i,nP-1)];if(sl)g.scrollTo({left:sl.offsetLeft-g.offsetLeft,behavior})};
+{const g=$('#gal'),btns=$$('#sw button'),nP=Math.max(1,ims.length),toImg=(i,behavior='smooth')=>{const sl=g.children[Math.min(i,nP-1)];if(sl)g.scrollTo({left:sl.offsetLeft-g.offsetLeft,behavior})};
  // ?colour= from a link, otherwise the first photo's colour, so photo and selection always match
- {const c0=p.c.find(c=>c.toLowerCase()===(qs('colour')||'').toLowerCase())||p.c.find(c=>p.ci&&p.ci[c]===0)||p.c[0];color=c0;$('#cname').textContent=c0;btns.forEach(b=>b.classList.toggle('on',b.dataset.c===c0));const i0=p.ci&&c0 in p.ci?p.ci[c0]:0;if(i0)addEventListener('load',()=>toImg(i0,'instant'))}
- btns.forEach((b,i)=>{const ix=p.ci&&b.dataset.c in p.ci?p.ci[b.dataset.c]:i;
+ {const c0=p.c.find(c=>c.toLowerCase()===(qs('colour')||'').toLowerCase())||first||p.c.find(c=>p.ci&&p.ci[c]===0)||p.c[0];color=c0;$('#cname').textContent=c0;btns.forEach(b=>b.classList.toggle('on',b.dataset.c===c0));const i0=photoOf(c0);if(i0)addEventListener('load',()=>toImg(i0,'instant'))}
+ btns.forEach((b,i)=>{const ix=photoOf(b.dataset.c);
   b.onclick=()=>{btns.forEach(x=>x.classList.toggle('on',x===b));color=b.dataset.c;$('#cname').textContent=color;toImg(ix)};
   b.onmouseenter=()=>{$('#cname').textContent=b.dataset.c;toImg(ix)};
-  b.onmouseleave=()=>{$('#cname').textContent=color;{const o=btns.find(x=>x.classList.contains('on'));toImg(o&&p.ci&&o.dataset.c in p.ci?p.ci[o.dataset.c]:btns.indexOf(o))}};});}
+  b.onmouseleave=()=>{$('#cname').textContent=color;{const o=btns.find(x=>x.classList.contains('on'));toImg(photoOf(o.dataset.c))}};});}
 if(p.sz){const sel=$('#szsel');sel.innerHTML='<option value="" disabled selected>Select a size</option>'+p.sz.map(s=>`<option>${s}</option>`).join('');
   sel.onchange=()=>{size=sel.value;$('#szw').classList.remove('need')};}
 else $('#szw').remove();
@@ -106,14 +109,16 @@ $('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with'));
  const pos=()=>{const im=r.querySelector('.pi');if(im){const t=im.offsetTop+im.offsetHeight/2;L.style.top=R.style.top=(r.offsetTop+t)+'px'}};pos();addEventListener('resize',pos);setTimeout(pos,400);}
 // pairs well with: a photo of real pieces worn together; beside it, the other pieces in that photo
 let lookNow;
-function pairs(){const L=GMLOOKS.for(p,color,P);if(L===lookNow)return;lookNow=L;const fig=$('.pt-look'),link=(id,c)=>`product.html?p=${id}&amp;colour=${encodeURIComponent(c)}`;
+function pairs(){const L=GMLOOKS.for(p,color,P,C);if(lookNow&&(L.key||L.img)===(lookNow.key||lookNow.img))return;lookNow=L;const fig=$('.pt-look'),link=(id,c)=>`product.html?p=${id}&amp;colour=${encodeURIComponent(c)}`;
  const zone=(o,n,id,c,first)=>{const q=o.split(' ').map(s=>s.split(',').map(Number)),xs=q.map(v=>v[0]),ys=q.map(v=>v[1]),l=Math.min(...xs),t=Math.min(...ys),w=Math.max(...xs)-l,h=Math.max(...ys)-t;
   return `<a class="xh" data-n="${n}" href="${link(id,c)}" ${first?`aria-label="${P[id].n}, ${c}"`:'tabindex="-1" aria-hidden="true"'} style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;clip-path:polygon(${q.map(v=>`${(v[0]-l)/w*100}% ${(v[1]-t)/h*100}%`).join(',')})"></a>`};
- fig.style.aspectRatio=L.ratio;fig.classList.toggle('light',!!L.light);
- fig.firstElementChild.innerHTML=`<img src="assets/img/${L.img}" alt="${L.alt}">${L.pieces.map(([id,c,...os],n)=>os.map((o,k)=>zone(o,n,id,c,!k)).join('')).join('')}`;
+ fig.style.aspectRatio=L.ratio;fig.classList.toggle('light',!!L.light);fig.classList.toggle('sheet',!!L.sheet);
+ fig.firstElementChild.innerHTML=L.sheet
+  ?L.pieces.map(([id,c,o],n)=>`<a class="xh${o.photo?' framed':''}" data-n="${n}" href="${link(id,c)}" aria-label="${P[id].n}, ${c}" style="left:${o.box[0]}%;top:${o.box[1]}%;width:${o.box[2]}%;height:${o.box[3]}%"><img src="assets/img/${o.src}" alt="${P[id].n}, ${c}"></a>`).join('')
+  :`<img src="assets/img/${L.img}" alt="${L.alt}">${L.pieces.map(([id,c,...os],n)=>os.map((o,k)=>zone(o,n,id,c,!k)).join('')).join('')}`;
  $$('.xt',fig).forEach(x=>x.remove());fig.classList.remove('live');fig.insertAdjacentHTML('beforeend',L.pieces.map(([id,c],n)=>`<a class="xt${n?'':' cur'}" data-n="${n}" href="${link(id,c)}" tabindex="-1" aria-hidden="true"><b>${P[id].n}</b><em>${money(P[id].pr)}</em></a>`).join(''));
  GMTAGS(fig.parentElement);
- const rest=GMLOOKS.rest(L,p,P),grid=$('#partner');grid.className='pt-grid n'+rest.length;
+ const rest=GMLOOKS.rest(L,p),grid=$('#partner');grid.className='pt-grid n'+rest.length;
  grid.innerHTML=rest.map(([id])=>card(P[id])).join('');GM.observe(grid);
  // each card opens on the colour worn in the photo
  [...grid.children].forEach((el,i)=>{const [id,c]=rest[i];el.setAttribute('href',`product.html?p=${id}&colour=${encodeURIComponent(c)}`);
@@ -123,8 +128,9 @@ pairs();
 $('#sw').addEventListener('click',pairs);
 });
 </script>
-<script src="assets/js/looks.js?v=20261223x"></script>
-<script src="assets/js/product-tags.js?v=20261223x"></script>
-<script src="assets/js/mega.js?v=20261223x"></script>
-<script src="assets/js/mobile-nav.js?v=20261223x" defer></script>
+<script src="assets/js/pieces.js?v=20261224a"></script>
+<script src="assets/js/looks.js?v=20261224a"></script>
+<script src="assets/js/product-tags.js?v=20261224a"></script>
+<script src="assets/js/mega.js?v=20261224a"></script>
+<script src="assets/js/mobile-nav.js?v=20261224a" defer></script>
 </body></html>

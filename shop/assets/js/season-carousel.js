@@ -19,8 +19,9 @@
  *     mouse.
  *
  * Motion: each tile's left edge, visible width and image scale follow their
- * targets with a critically damped spring, integrated per animation frame,
- * so re-targeting mid-move keeps the current velocity. A photo that leaves on
+ * targets with a critically damped spring. The spring itself chases a softened
+ * goal, so a move eases in as gently as it eases out, and re-targeting mid-move
+ * keeps the current velocity. A photo that leaves on
  * one side comes back on the other only while it has no visible width.
  */
 (() => {
@@ -53,11 +54,13 @@
   const HOVER_INWARD_MS = 380;       // …longer while heading for the centre photo
   const HOVER_AGAIN_MS = 220;        // …or pause this long after moving within the same slot
   const HOVER_AGAIN_PX = 8;
-  const MOVE_MS = 700;               // a click this soon after a hover means the photo just opened
+  const MOVE_MS = 800;               // a click this soon after a hover means the photo just opened
   const SWIPE_PX = 40;
   const WHEEL_PX = 60;
   const WHEEL_LOCK_MS = 900;
-  const OMEGA = 6.2;                 // spring stiffness (≈ 4.6 / OMEGA s to settle)
+  const OMEGA = 6.4;                 // spring stiffness
+  const SOFTEN = 7.5;                // how fast the goal glides to the target: lower = softer start
+  const STEP = 1 / 240;              // fixed time step, so the motion is identical on every screen
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -70,6 +73,7 @@
   const state = tiles.map(() => ({
     x: 0, w: 0, s: REST_SCALE,
     vx: 0, vw: 0, vs: 0,
+    gx: 0, gw: 0, gs: REST_SCALE,    // softened goals
     tx: 0, tw: 0, ts: REST_SCALE,
     openW: 0,
   }));
@@ -139,7 +143,8 @@
         // coming back in from the other end: start from that edge, with no width
         if (st.w < 0.5 || (side && st.side && side !== st.side && !st.shown)) {
           st.x = side < 0 ? 0 : W;
-          st.w = st.vx = st.vw = 0;
+          st.gx = st.x;
+          st.w = st.gw = st.vx = st.vw = 0;
         }
         st.tx = slots[p].x;
         st.tw = slots[p].w;
@@ -167,11 +172,12 @@
   const dpr = () => window.devicePixelRatio || 1;
   const toDevicePx = (v) => Math.round(v * dpr()) / dpr();
 
-  /** Write a tile's current spring state to the DOM, snapped to device pixels. */
-  function paint(i) {
+  /** Write a tile's spring state to the DOM: sub-pixel while moving, on whole device pixels at rest. */
+  function paint(i, moving) {
+    const px = moving ? (v) => v : toDevicePx;
     const st = state[i];
-    const left = toDevicePx(st.x);
-    const width = Math.max(0, toDevicePx(st.x + st.w) - left);
+    const left = px(st.x);
+    const width = Math.max(0, px(st.x + st.w) - left);
     const box = st.openW + SEAM_OVERLAP;                 // element width
     const insetL = Math.max(0, (st.openW - width) / 2);  // keep each photo centred in its window
     // extend the window SEAM_OVERLAP px to the right (under the next tile)
@@ -186,28 +192,33 @@
 
   let raf = 0;
   let last = 0;
+  let lag = 0;
 
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); // clamp after tab switches
+    lag = Math.min(0.05, lag + (now - last) / 1000 || 0.016);   // clamp after tab switches
     last = now;
+    const steps = Math.floor(lag / STEP);
+    lag -= steps * STEP;
+    const glide = 1 - Math.exp(-SOFTEN * STEP);
     let moving = false;
 
-    state.forEach((st, i) => {
-      // critically damped spring: a = ω²(target − value) − 2ω·velocity
-      for (const [k, v, eps] of [['x', 'vx', 0.05], ['w', 'vw', 0.05], ['s', 'vs', 1e-4]]) {
+    state.forEach((st) => {
+      for (const [k, eps] of [['x', 0.04], ['w', 0.04], ['s', 1e-4]]) {
         const target = st['t' + k];
-        const a = OMEGA * OMEGA * (target - st[k]) - 2 * OMEGA * st[v];
-        st[v] += a * dt;
-        st[k] += st[v] * dt;
-        if (Math.abs(target - st[k]) > eps || Math.abs(st[v]) > eps) {
+        for (let n = 0; n < steps; n++) {
+          st['g' + k] += (target - st['g' + k]) * glide;
+          st['v' + k] += (OMEGA * OMEGA * (st['g' + k] - st[k]) - 2 * OMEGA * st['v' + k]) * STEP;
+          st[k] += st['v' + k] * STEP;
+        }
+        if (Math.abs(target - st[k]) > eps || Math.abs(st['v' + k]) > eps * 4) {
           moving = true;
         } else {
-          st[k] = target;
-          st[v] = 0;
+          st[k] = st['g' + k] = target;
+          st['v' + k] = 0;
         }
       }
-      paint(i);
     });
+    state.forEach((_, i) => paint(i, moving));
 
     raf = moving ? requestAnimationFrame(frame) : 0;
   }
@@ -219,6 +230,7 @@
     }
     if (!raf) {
       last = performance.now();
+      lag = 0;
       raf = requestAnimationFrame(frame);
     }
   }
@@ -228,9 +240,9 @@
     cancelAnimationFrame(raf);
     raf = 0;
     state.forEach((st, i) => {
-      st.x = st.tx;
-      st.w = st.tw;
-      st.s = st.ts;
+      st.x = st.gx = st.tx;
+      st.w = st.gw = st.tw;
+      st.s = st.gs = st.ts;
       st.vx = st.vw = st.vs = 0;
       paint(i);
     });

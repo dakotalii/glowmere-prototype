@@ -118,6 +118,7 @@ function initSearch(root){
     $$('.rv',grid).forEach(e=>e.classList.add('in'));
   }
   inp.addEventListener('input',run);run();
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&inp.value.trim()&&!e.isComposing){e.preventDefault();location.href='search.html?q='+encodeURIComponent(inp.value.trim())}});
   window.GM.runSearch=(v)=>{inp.value=v;run()};
 }
 
@@ -186,25 +187,45 @@ function parallax(){
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
   addEventListener('resize',run);run();
 }
-// every native <select> becomes the house dropdown: hairline frame, page-coloured menu, sentence case
+// every native <select> becomes the house dropdown: it always opens downwards, in the page's own type and colours.
+// The real <select> stays underneath, so forms, validation and the browser's autofill keep working.
+// Keys: arrows, Home/End, Enter/Space, Escape, or type the first letters.
+const ddClose=()=>$$('.ddmenu').forEach(x=>{x.hidden=true;const w=x.parentElement;w.classList.remove('open');w.querySelector('.ddbtn').setAttribute('aria-expanded','false')});
+let ddId=0;
 function enhance(sel){
   if(sel.dataset.dd)return;sel.dataset.dd=1;
   const w=document.createElement('div');w.className='ddw';
-  const b=document.createElement('button');b.type='button';b.className='ddbtn';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-label',sel.getAttribute('aria-label')||'');
+  const field=sel.closest('.field'),name=sel.getAttribute('aria-label')||'';
+  const b=document.createElement('button');b.type='button';b.className='ddbtn';b.setAttribute('role','combobox');b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
   const lbl=document.createElement('span');b.append(lbl);b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 12 12"><path d="M2 4.5l4 3.5 4-3.5"/></svg>');
-  const m=document.createElement('ul');m.className='ddmenu';m.setAttribute('role','listbox');m.hidden=true;
-  const paint=()=>{lbl.textContent=sel.options[sel.selectedIndex]?.text||'';
-    m.innerHTML=[...sel.options].map((o,i)=>o.disabled?'':`<li role="option" data-i="${i}"${i===sel.selectedIndex?' class="on" aria-selected="true"':''}>${o.text}</li>`).join('')};
+  const m=document.createElement('ul');m.className='ddmenu';m.id='dd'+(++ddId);m.setAttribute('role','listbox');m.hidden=true;b.setAttribute('aria-controls',m.id);
+  let cur=-1,typed='',tt=0;
+  const text=()=>sel.options[sel.selectedIndex]?.text||'';
+  const paint=()=>{lbl.textContent=text();b.setAttribute('aria-label',((field&&field.querySelector('span')?.textContent)||name)+(text()?', '+text():''));
+    m.innerHTML=[...sel.options].map((o,i)=>o.disabled||!o.text?'':`<li role="option" id="${m.id}-${i}" data-i="${i}" aria-selected="${i===sel.selectedIndex}"${i===sel.selectedIndex?' class="on"':''}>${o.text}</li>`).join('')};
+  const rows=()=>[...m.children];
+  const mark=n=>{const r=rows();if(!r.length)return;cur=Math.max(0,Math.min(r.length-1,n));r.forEach((x,i)=>x.classList.toggle('at',i===cur));b.setAttribute('aria-activedescendant',r[cur].id);
+    const t=r[cur];if(t.offsetTop<m.scrollTop)m.scrollTop=t.offsetTop;else if(t.offsetTop+t.offsetHeight>m.scrollTop+m.clientHeight)m.scrollTop=t.offsetTop+t.offsetHeight-m.clientHeight};
+  const open=()=>{ddClose();paint();m.hidden=false;w.classList.add('open');b.setAttribute('aria-expanded','true');const on=rows().findIndex(x=>x.classList.contains('on'));mark(on<0?0:on);if(on>0)m.scrollTop=rows()[on].offsetTop-m.clientHeight/2+24;
+    const r=m.getBoundingClientRect(),over=r.bottom-innerHeight+16;if(over>0)scrollBy({top:over,behavior:'smooth'})};
+  const choose=li=>{if(!li)return;sel.selectedIndex=+li.dataset.i;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));paint();ddClose();b.focus({preventScroll:true})};
+  const find=k=>{clearTimeout(tt);tt=setTimeout(()=>typed='',700);typed+=k.toLowerCase();const r=rows();let i=r.findIndex(x=>x.textContent.toLowerCase().startsWith(typed));if(i<0){typed=k.toLowerCase();i=r.findIndex(x=>x.textContent.toLowerCase().startsWith(typed))}if(i>=0)mark(i)};
   new MutationObserver(paint).observe(sel,{childList:true});
+  sel.addEventListener('change',paint);sel.addEventListener('focus',()=>b.focus());
   paint();
-  sel.after(w);w.append(sel,b,m);sel.classList.add('ddnative');
-  b.onclick=e=>{e.preventDefault();e.stopPropagation();paint();const open=m.hidden;$$('.ddmenu').forEach(x=>{x.hidden=true;x.parentElement.classList.remove('open')});m.hidden=!open;w.classList.toggle('open',open)};
-  m.onclick=e=>{const li=e.target.closest('li');if(!li)return;e.stopPropagation();sel.selectedIndex=+li.dataset.i;sel.dispatchEvent(new Event('change',{bubbles:true}));paint();m.hidden=true;w.classList.remove('open')};
+  sel.after(w);w.append(sel,b,m);sel.classList.add('ddnative');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();m.hidden?open():ddClose()};
+  b.onkeydown=e=>{const k=e.key,shut=m.hidden;
+    if(['ArrowDown','ArrowUp','Home','End'].includes(k)){e.preventDefault();e.stopPropagation();if(shut)return open();mark(k==='Home'?0:k==='End'?1e4:cur+(k==='ArrowDown'?1:-1))}
+    else if(k==='Enter'||k===' '){e.preventDefault();e.stopPropagation();shut?open():choose(rows()[cur])}
+    else if(k==='Tab')ddClose();
+    else if(k.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();e.stopPropagation();if(shut)open();find(k)}};
+  m.onmousemove=e=>{const li=e.target.closest('li');if(li)mark(rows().indexOf(li))};
+  m.onclick=e=>{e.preventDefault();e.stopPropagation();choose(e.target.closest('li'))};
 }
-// address fields keep the browser's own list, so autofill and typing a letter work
 function enhanceAll(root=document){$$('select:not([data-plain])',root).forEach(enhance)}
-document.addEventListener('click',()=>$$('.ddmenu').forEach(x=>{x.hidden=true;x.parentElement.classList.remove('open')}));
-addEventListener('keydown',e=>{if(e.key==='Escape')$$('.ddmenu').forEach(x=>{x.hidden=true;x.parentElement.classList.remove('open')})});
+document.addEventListener('click',ddClose);
+addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});
 document.addEventListener('DOMContentLoaded',()=>{captions();chrome();motion();parallax();enhanceAll();
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.tagName==='SELECT')enhance(n);else enhanceAll(n)}}))).observe(document.body,{childList:true,subtree:true});});
 })();

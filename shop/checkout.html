@@ -7,14 +7,14 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FEFDFB">
-<link rel="stylesheet" href="assets/css/gm.css?v=20261223x">
-<script src="assets/js/catalog.js?v=20261223x"></script>
-<script src="assets/js/store.js?v=20261223x"></script>
-<script src="assets/js/gm.js?v=20261223x"></script>
-<link rel="stylesheet" href="assets/css/mega.css?v=20261223x">
-<link rel="stylesheet" href="assets/css/type.css?v=20261223x">
-<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261223x">
-<link rel="stylesheet" href="assets/css/commerce.css?v=20261223x">
+<link rel="stylesheet" href="assets/css/gm.css?v=20261224a">
+<script src="assets/js/catalog.js?v=20261224a"></script>
+<script src="assets/js/store.js?v=20261224a"></script>
+<script src="assets/js/gm.js?v=20261224a"></script>
+<link rel="stylesheet" href="assets/css/mega.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/type.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261224a">
+<link rel="stylesheet" href="assets/css/commerce.css?v=20261224a">
 </head>
 <body>
 <main>
@@ -27,11 +27,11 @@
       <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
 
       <h2>Delivery</h2>
-      <label class="field"><span>Country / region</span><select name="country" autocomplete="country" data-plain><option value="AU">Australia</option><option value="AT">Austria</option><option value="BE">Belgium</option><option value="CA">Canada</option><option value="CZ">Czechia</option><option value="DK">Denmark</option><option value="FI">Finland</option><option value="FR">France</option><option value="DE">Germany</option><option value="HK">Hong Kong SAR</option><option value="IE">Ireland</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JP">Japan</option><option value="MY">Malaysia</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="NO">Norway</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="SG">Singapore</option><option value="KR">South Korea</option><option value="ES">Spain</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US" selected>United States</option></select></label>
+      <label class="field"><span>Country / region</span><select name="country" autocomplete="country"><option value="AU">Australia</option><option value="AT">Austria</option><option value="BE">Belgium</option><option value="CA">Canada</option><option value="CZ">Czechia</option><option value="DK">Denmark</option><option value="FI">Finland</option><option value="FR">France</option><option value="DE">Germany</option><option value="HK">Hong Kong SAR</option><option value="IE">Ireland</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JP">Japan</option><option value="MY">Malaysia</option><option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="NO">Norway</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="SG">Singapore</option><option value="KR">South Korea</option><option value="ES">Spain</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US" selected>United States</option></select></label>
       <div class="pair"><label class="field"><span>First name</span><input name="first_name" autocomplete="given-name" required></label><label class="field"><span>Last name</span><input name="last_name" autocomplete="family-name" required></label></div>
       <label class="field"><span>Address</span><input name="address1" autocomplete="address-line1" required></label>
       <label class="field"><span>Apartment, suite, etc. (optional)</span><input name="address2" autocomplete="address-line2"></label>
-      <div class="pair three"><label class="field"><span>City</span><input name="city" autocomplete="address-level2" required></label><label class="field" id="prov"><span></span><select name="province" autocomplete="address-level1" data-plain required></select></label><label class="field"><span id="zipl">ZIP code</span><input name="zip" autocomplete="postal-code" required></label></div>
+      <div class="pair three"><label class="field"><span>City</span><input name="city" autocomplete="address-level2" required></label><label class="field" id="prov"><span></span><select name="province" autocomplete="address-level1" required></select></label><label class="field"><span id="zipl">ZIP code</span><input name="zip" autocomplete="postal-code" required></label></div>
       <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
 
       <h2>Payment</h2>
@@ -68,7 +68,7 @@ const f=$('#cof'),e=f.elements;
 function country(){const r=R[e.country.value];$('#prov').hidden=!r;e.province.required=!!r;f.classList.toggle('noprov',!r);
   if(r){$('#prov span').textContent=r[0];e.province.innerHTML='<option value=""></option>'+r[1].split('|').map(t=>`<option value="${t.slice(0,2)}">${t.slice(3)}</option>`).join('')}else e.province.innerHTML='';
   $('#zipl').textContent=e.country.value==='US'?'ZIP code':'Postal code';e.zip.required=!['HK','AE','IE'].includes(e.country.value);}
-e.country.onchange=country;country();
+e.country.addEventListener('change',country);country();
 
 const mark=(i,bad)=>{i.closest('.field').classList.toggle('bad',bad);bad?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')};
 f.addEventListener('input',ev=>{if(ev.target.closest('.bad')&&ev.target.validity.valid)mark(ev.target,false)});
@@ -76,13 +76,13 @@ function send(ev){ev.preventDefault();
   const all=[...e].filter(i=>i.name),bad=all.filter(i=>!i.validity.valid);
   all.forEach(i=>mark(i,bad.includes(i)));
   $('#err').textContent=bad.length?(bad.length===1&&bad[0].name==='email'?'Please enter a valid email address.':'Please complete the marked fields.'):'';
-  if(bad.length)return bad[0].focus();
+  if(bad.length){const w=bad[0].closest('.ddw');return (w?w.querySelector('.ddbtn'):bad[0]).focus()}
   GMSTORE.pay(items,Object.fromEntries(all.map(i=>[i.name,i.value.trim()])));
 }
 f.noValidate=true;f.onsubmit=send;$('.btn',f).type='button';$('.btn',f).onclick=send;
 f.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('input')){ev.preventDefault();ev.stopPropagation();send(ev)}});
 });
 </script>
-<script src="assets/js/mega.js?v=20261223x"></script>
-<script src="assets/js/mobile-nav.js?v=20261223x" defer></script>
+<script src="assets/js/mega.js?v=20261224a"></script>
+<script src="assets/js/mobile-nav.js?v=20261224a" defer></script>
 </body></html>
