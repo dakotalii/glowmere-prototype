@@ -249,7 +249,10 @@
   function scheduleAutoplay() {
     clearTimeout(autoplayTimer);
     if (!visible || hovering || count < 2) return;
-    autoplayTimer = setTimeout(() => step(1), AUTOPLAY_MS);
+    autoplayTimer = setTimeout(() => {
+      if (root.querySelector('.xh.open')) scheduleAutoplay();   // a tag is being read
+      else step(1);
+    }, AUTOPLAY_MS);
   }
 
   /* ---- mouse: hover brings the photo under the cursor to the centre ---- */

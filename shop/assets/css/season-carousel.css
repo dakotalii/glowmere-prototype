@@ -53,33 +53,8 @@
   .xs { height: 52vh; }
 }
 
-/* ---- product tags on the open photo ---- */
+/* hover areas for the product tags (product-tags.css), laid over the photo by the script */
 .xm { position: absolute; display: block; pointer-events: none; }
-.xh { position: absolute; display: block; }
 .xi.on .xh { pointer-events: auto; cursor: pointer; }
-
-/* one tag for every product photo on the homepage */
-.xt {
-  --x: -30%; --y: -50%;                 /* beside the piece, touching it, so the cursor can reach the tag */
-  position: absolute; left: 100%; top: 50%; z-index: 2;
-  display: grid; justify-items: center; gap: 2px;
-  padding: 14px 22px 15px; white-space: nowrap; text-align: center;
-  background: var(--bg); color: var(--ink);
-  opacity: 0; transform: translate(calc(var(--x) - 8px), var(--y)); pointer-events: none;
-  transition: opacity .3s, transform .3s cubic-bezier(.4, 0, .2, 1);
-}
-.xt b { font: 400 var(--fs-lead)/1.3 var(--sans); }
-.xt em { font: 400 var(--fs-meta)/1.5 var(--sans); color: var(--mute); }
-.xt u { margin-top: 8px; padding-bottom: 2px; font: 400 var(--fs-label)/1.3 var(--sans); letter-spacing: var(--ls-label); text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; }
-.xi.on .xh:hover { z-index: 1; }
-.xi.on .xh:hover .xt, .fbig:hover > .xt, .fbig:focus-visible > .xt { opacity: 1; transform: translate(var(--x), var(--y)); }
-.xi.on .xh:hover .xt { pointer-events: auto; }
-.fbig > .xt { --x: -50%; left: 74%; top: 58%; }
-@media (max-width: 760px) { .xh .xt { --x: -50%; --y: -14%; left: 50%; top: 100%; } }
-
-/* no hover on touch screens: the open photo shows its main tag */
-@media (hover: none) {
-  .xi.on .xh:last-of-type .xt, .fbig > .xt { opacity: 1; transform: translate(var(--x), var(--y)); transition-delay: .5s; }
-  .xt { padding: 10px 16px 11px; }
-}
-@media (prefers-reduced-motion: reduce) { .xt { transition: none; } }
+.xi .xd { opacity: 0; transition: opacity .4s; }
+.xi.on .xd { opacity: 1; transition-delay: .35s; }

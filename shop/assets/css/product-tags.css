@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Product tags — one system for every photo on the homepage.
+   A white dot marks each piece. Pointing at the piece opens its card; clicking
+   the piece, the dot or the card opens the product.
+
+   <a|span class="xh">            the piece (hover area)
+     <span class="xd [up]">       the dot; "up" opens the card above on small screens
+       <span class="xt">          the card
+   Behaviour on touch screens: assets/js/product-tags.js
+   ========================================================================== */
+
+.xh { position: absolute; display: block; }
+/* only the dot and card rise, never the area, so pieces that overlap stay reachable */
+.xh:hover .xd, .xh.open .xd, .xh:focus-visible .xd { z-index: 2; }
+
+.xd { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+.xd::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .42), 0 0 10px 4px rgba(43, 37, 33, .22); transition: box-shadow .3s; }
+.xh:hover .xd::before, .xh.open .xd::before, .xh:focus-visible .xd::before { box-shadow: 0 0 0 8px rgba(255, 255, 255, .5), 0 0 12px 6px rgba(43, 37, 33, .22); }
+
+.xt {
+  --from: -8px, -50%; --to: 0, -50%;
+  position: absolute; left: 30px; top: 50%;
+  display: grid; justify-items: center; gap: 2px;
+  padding: 14px 22px 15px; white-space: nowrap; text-align: center;
+  background: var(--bg); color: var(--ink);
+  opacity: 0; transform: translate(var(--from)); pointer-events: none;
+  transition: opacity .3s, transform .3s cubic-bezier(.4, 0, .2, 1);
+}
+.xt::before { content: ""; position: absolute; inset: 0 100% 0 -30px; }     /* keeps the card open between dot and card */
+.xt b { font: 400 var(--fs-lead)/1.3 var(--sans); }
+.xt em { font: 400 var(--fs-meta)/1.5 var(--sans); color: var(--mute); }
+.xt u { margin-top: 8px; padding-bottom: 2px; font: 400 var(--fs-label)/1.3 var(--sans); letter-spacing: var(--ls-label); text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; }
+.xh.open .xt, .xh:focus-visible .xt { opacity: 1; transform: translate(var(--to)); pointer-events: auto; }
+@media (hover: hover) { .xh:hover .xt { opacity: 1; transform: translate(var(--to)); pointer-events: auto; } }
+
+/* narrow windows: the card opens under the dot (or above it) */
+@media (max-width: 1100px) {
+  .xt { --from: -50%, -8px; --to: -50%, 0; left: 50%; top: 26px; padding: 11px 18px 12px; }
+  .xt::before { inset: -26px 0 100%; }
+  .xd.up .xt { --from: -50%, 8px; top: auto; bottom: 26px; }
+  .xd.up .xt::before { inset: 100% 0 -26px; }
+}
+@media (prefers-reduced-motion: reduce) { .xt, .xd::before { transition: none; } }
