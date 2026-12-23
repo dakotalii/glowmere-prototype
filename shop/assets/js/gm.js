@@ -229,7 +229,7 @@ document.addEventListener('click',e=>{
 });
 // "Pairs well with" look: drifts left/right with the cursor, matching the site's side-to-side gestures
 document.addEventListener('DOMContentLoaded',()=>{
-  const sec=document.querySelector('.partner'),img=document.querySelector('.pt-look img');
+  const sec=document.querySelector('.partner'),img=document.querySelector('.pt-look .pt-cam');
   if(!sec||!img||matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   img.style.transform='scale(1.12)';img.style.willChange='transform';
   let target=0,x=0,raf=0;

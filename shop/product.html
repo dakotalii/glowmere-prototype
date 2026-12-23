@@ -6,14 +6,15 @@
 <meta name="description" content="Brushed and classic cashmere by Glowmere.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#FEFDFB">
-<link rel="stylesheet" href="assets/css/gm.css?v=20261223v">
-<script src="assets/js/catalog.js?v=20261223v"></script>
-<script src="assets/js/store.js?v=20261223v"></script>
-<script src="assets/js/gm.js?v=20261223v"></script>
-<link rel="stylesheet" href="assets/css/mega.css?v=20261223v">
-<link rel="stylesheet" href="assets/css/type.css?v=20261223v">
-<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261223v">
-<link rel="stylesheet" href="assets/css/commerce.css?v=20261223v">
+<link rel="stylesheet" href="assets/css/gm.css?v=20261223w">
+<script src="assets/js/catalog.js?v=20261223w"></script>
+<script src="assets/js/store.js?v=20261223w"></script>
+<script src="assets/js/gm.js?v=20261223w"></script>
+<link rel="stylesheet" href="assets/css/mega.css?v=20261223w">
+<link rel="stylesheet" href="assets/css/type.css?v=20261223w">
+<link rel="stylesheet" href="assets/css/mobile-nav.css?v=20261223w">
+<link rel="stylesheet" href="assets/css/product-tags.css?v=20261223w">
+<link rel="stylesheet" href="assets/css/commerce.css?v=20261223w">
 </head>
 <body>
 <main>
@@ -44,7 +45,7 @@
     </div>
   </section>
 
-  <section class="sec partner"><div class="head"><h2>Pairs well with</h2></div><div class="pt-wrap"><figure class="pt-look"><img id="ptlook" src="" alt=""></figure><div class="pt-grid" id="partner"></div></div></section>
+  <section class="sec partner"><div class="head"><h2>Pairs well with</h2></div><div class="pt-wrap"><figure class="pt-look"><div class="pt-cam"></div></figure><div class="pt-grid" id="partner"></div></div></section>
   <section class="sec"><div class="head"><h2>You may also like</h2><a class="more lb" href="collection.html?c=all">Discover the collections</a></div><div class="grid" id="with"></div></section>
 </main>
 
@@ -103,13 +104,23 @@ $('#with').innerHTML=w.map(x=>card(x)).join(''); GM.observe($('#with'));
  L.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});R.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
  r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
  const pos=()=>{const im=r.querySelector('.pi');if(im){const t=im.offsetTop+im.offsetHeight/2;L.style.top=R.style.top=(r.offsetTop+t)+'px'}};pos();addEventListener('resize',pos);setTimeout(pos,400);}
-// pairs well with: four pieces of other types, one of each, not already shown above
-{const seen=new Set(w.map(x=>x.id).concat(p.id)),types=new Set([p.t]),pick=[];
- for(const x of Object.values(P).sort((a,b)=>(b.ser===p.ser)-(a.ser===p.ser))){if(pick.length>=4)break;if(seen.has(x.id)||types.has(x.t)||!x.im.length)continue;types.add(x.t);pick.push(x)}
- $('#partner').innerHTML=pick.map(x=>card(x)).join('');GM.observe($('#partner'));
- const t=(p.t||'').toLowerCase();$('#ptlook').src='assets/img/live/'+(/scarf|shawl|stole|wrap|capelet/.test(t)?'gm-restore-cmb-sc-tri-4df6afbe70f897be5673':/beanie|hat|balaclava|headband/.test(t)?'cmb-bn-cld-coffee-brown-v06':(p.tg.includes('men')&&!p.tg.includes('women'))?'gm-home-updated-men-interior-20261020':'gm-hero-woman-selected-20261026')+'.jpg';}
+// pairs well with: a photo of real pieces worn together; beside it, the other pieces in that photo
+{const L=GMLOOKS.for(p),fig=$('.pt-look'),link=(id,c)=>`product.html?p=${id}&amp;colour=${encodeURIComponent(c)}`;
+ const zone=(o,n,id,c,first)=>{const q=o.split(' ').map(s=>s.split(',').map(Number)),xs=q.map(v=>v[0]),ys=q.map(v=>v[1]),l=Math.min(...xs),t=Math.min(...ys),w=Math.max(...xs)-l,h=Math.max(...ys)-t;
+  return `<a class="xh" data-n="${n}" href="${link(id,c)}" ${first?`aria-label="${P[id].n}, ${c}"`:'tabindex="-1" aria-hidden="true"'} style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;clip-path:polygon(${q.map(v=>`${(v[0]-l)/w*100}% ${(v[1]-t)/h*100}%`).join(',')})"></a>`};
+ fig.style.aspectRatio=L.ratio;fig.classList.toggle('light',!!L.light);
+ fig.firstElementChild.innerHTML=`<img src="assets/img/${L.img}" alt="${L.alt}">${L.pieces.map(([id,c,...os],n)=>os.map((o,k)=>zone(o,n,id,c,!k)).join('')).join('')}`;
+ fig.insertAdjacentHTML('beforeend',L.pieces.map(([id,c],n)=>`<a class="xt${n?'':' cur'}" data-n="${n}" href="${link(id,c)}" tabindex="-1" aria-hidden="true"><b>${P[id].n}</b><em>${money(P[id].pr)}</em></a>`).join(''));
+ GMTAGS(fig.parentElement);
+ const rest=L.pieces.filter(([id])=>id!==p.id),grid=$('#partner');grid.classList.add('n'+rest.length);
+ grid.innerHTML=rest.map(([id])=>card(P[id])).join('');GM.observe(grid);
+ // each card opens on the colour worn in the photo
+ [...grid.children].forEach((el,i)=>{const [id,c]=rest[i];el.setAttribute('href',`product.html?p=${id}&colour=${encodeURIComponent(c)}`);
+  const trk=el.querySelector('.trk'),at=()=>trk.scrollTo({left:(P[id].ci[c]||0)*trk.clientWidth,behavior:'instant'});at();addEventListener('load',at)});}
 });
 </script>
-<script src="assets/js/mega.js?v=20261223v"></script>
-<script src="assets/js/mobile-nav.js?v=20261223v" defer></script>
+<script src="assets/js/looks.js?v=20261223w"></script>
+<script src="assets/js/product-tags.js?v=20261223w"></script>
+<script src="assets/js/mega.js?v=20261223w"></script>
+<script src="assets/js/mobile-nav.js?v=20261223w" defer></script>
 </body></html>
