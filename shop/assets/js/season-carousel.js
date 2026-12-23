@@ -12,8 +12,8 @@
  *     brings in the next photo. On the way back to the centre the cursor may
  *     cross a side photo without opening it.
  *   - touch or keyboard: a side photo moves to the centre first.
- *   - on the centre photo, hovering a piece shows its tag; clicking the piece
- *     or the tag opens that product. The rest of the photo opens its main piece.
+ *   - on the centre photo, hovering a piece names it at the foot of the photo;
+ *     clicking the piece or its name opens that product. The rest of the photo opens its main piece.
  *   - swipe or two-finger horizontal scroll: one photo at a time.
  *   - autoplay: one photo every AUTOPLAY_MS while on screen, paused under the
  *     mouse.
@@ -153,6 +153,7 @@
       st.ts = i === active ? 1 : REST_SCALE;
 
       tile.classList.toggle('on', i === active);
+      if (i !== active) tile.classList.remove('live');
       tile.setAttribute('aria-hidden', String(!onScreen));
       tile.tabIndex = onScreen ? 0 : -1;
     });
@@ -250,7 +251,7 @@
     clearTimeout(autoplayTimer);
     if (!visible || hovering || count < 2) return;
     autoplayTimer = setTimeout(() => {
-      if (root.querySelector('.xh.open')) scheduleAutoplay();   // a tag is being read
+      if (root.querySelector('.xi.on.live')) scheduleAutoplay();   // a caption is being read
       else step(1);
     }, AUTOPLAY_MS);
   }
@@ -319,7 +320,7 @@
         if (performance.now() - hoverOpenedAt < MOVE_MS) location.href = tiles[active].href;
         else open(i);
       } else {
-        const piece = e.target.closest('.xh');
+        const piece = e.target.closest('.xh, .xt');
         if (!piece) return;                  // the link itself: the photo's main piece
         e.preventDefault();
         location.href = piece.dataset.href;

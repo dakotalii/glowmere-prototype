@@ -1,51 +1,35 @@
 /* ==========================================================================
-   Product tags — one system for every photo on the homepage.
-   Photos are clean at rest. When the pointer is on a photo, a soft white point
-   of light fades in on each piece and breathes slowly: no outline, no hard
-   edge. Pointing at the piece brings up its name and price, set straight on
-   the photo. Clicking the piece, light or name opens the product.
+   Product captions — one system for every photo on the homepage.
+   Photos are clean at rest. When the pointer is on a photo, a small white point
+   of light breathes on each piece, and one quiet line at the foot of the photo
+   gives its name (left) and price (right), clear of the piece itself. Clicking the piece or
+   the line opens the product.
 
-   <a|span class="xh h|v [up] [rw] [tw]">   the piece (hover area)
-     <i class="xd">   light       rw: on a dark piece (others get a faint shade behind the light)
-     <i class="xl">   invisible path that keeps the tag open on the way to the name
-     <span class="xt"> name, price  tw: white text (default ink)
-   h / v: on small screens the name sits beside / under (over) the light.
-   Positions come from the inline --x, --y … values, all relative to the photo.
-   Touch behaviour: assets/js/product-tags.js
+   .xh   a piece (hover area)      .pale  light-coloured piece: faint shade behind the light
+   .xd   its light
+   .xt   its caption               .cur   the caption being shown
+   Which caption shows, and touch screens: assets/js/product-tags.js
    ========================================================================== */
 
-.xh { --text: var(--ink); position: absolute; display: block; }
-.xh.tw { --text: #fff; }
-
-/* light */
-.xd { position: absolute; left: var(--x); top: var(--y); width: 52px; height: 52px; margin: -26px 0 0 -26px; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+.xh { position: absolute; display: block; }
+.xd { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
 .xd::before, .xd::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
-.xd::before { background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, .96) 9%, rgba(255, 255, 255, .62) 20%, rgba(255, 255, 255, .34) 34%, rgba(255, 255, 255, .13) 52%, rgba(255, 255, 255, 0) 70%); z-index: 1; animation: breathe 4s ease-in-out infinite; }
-.xh:not(.rw) .xd::after { inset: -8px; background: radial-gradient(circle, rgba(84, 66, 50, .34) 0, rgba(84, 66, 50, .2) 32%, rgba(84, 66, 50, 0) 68%); }
-@keyframes breathe { 0%, 100% { opacity: .5; transform: scale(.78); } 50% { opacity: 1; transform: scale(1.06); } }
+.xd::before { z-index: 1; background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, .95) 10%, rgba(255, 255, 255, .55) 22%, rgba(255, 255, 255, .26) 38%, rgba(255, 255, 255, .08) 56%, rgba(255, 255, 255, 0) 70%); animation: breathe 4.5s ease-in-out infinite; }
+.xh.pale .xd::after { inset: -6px; background: radial-gradient(circle, rgba(84, 66, 50, .32) 0, rgba(84, 66, 50, .16) 36%, rgba(84, 66, 50, 0) 68%); }
+@keyframes breathe { 0%, 100% { opacity: .45; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.05); } }
 
-/* name and price */
-.xl { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: var(--w); height: 36px; margin-top: -18px; pointer-events: none; }
-.xt { position: absolute; z-index: 2; left: var(--x2); top: var(--y); transform: translate(-6px, -50%); white-space: nowrap; color: var(--text); opacity: 0; transition: opacity .4s ease, transform .7s cubic-bezier(.2, .6, .2, 1); pointer-events: none; }
-.xt b { display: block; font: 400 var(--fs-subtitle)/1.2 var(--serif); letter-spacing: var(--ls-title); }
-.xt em { display: block; margin-top: 3px; font: 400 var(--fs-meta)/1.3 var(--sans); letter-spacing: .04em; opacity: .8; }
+.xt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 16px; padding: 20px 28px 24px; color: var(--ink); font: 400 var(--fs-body)/1.4 var(--sans); white-space: nowrap; opacity: 0; transition: opacity .6s ease; pointer-events: none; cursor: pointer; }
+.xt b, .xt em { font: inherit; }
+.fbig .xh[href*="sophies"] ~ .xt { color: var(--paper); }                     /* on the dark coat */
+.fim .xt { justify-content: flex-start; gap: 12px; padding: 10px 14px 12px; font-size: var(--fs-meta); }
 
-.xh.open .xd, .xh:focus-visible .xd { opacity: 1; }
-.xh.open .xl, .xh:focus-visible .xl { pointer-events: auto; }
-.xh.open .xt, .xh:focus-visible .xt { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.xi.on.live .xd, .fbig.live .xd, .fim.live .xd { opacity: 1; }
+.xi.on.live .xt.cur, .fbig.live .xt.cur, .fim.live .xt.cur { opacity: 1; pointer-events: auto; }
 @media (hover: hover) {
   .xi.on:hover .xd, .fbig:hover .xd, .fim:hover .xd { opacity: 1; }
-  .xh:hover .xl { pointer-events: auto; }
-  .xh:hover .xt { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+  .xi.on:hover .xt.cur, .fbig:hover .xt.cur, .fim:hover .xt.cur { opacity: 1; pointer-events: auto; }
 }
+.fbig:focus-within .xt.cur, .fim:focus-within .xt.cur { opacity: 1; }
 
-@media (max-width: 1100px) {
-  .xh.h .xl { width: var(--sw); }
-  .xh.h .xt { left: var(--sx2); }
-  .xh.v .xl { left: var(--x); top: var(--y); width: 36px; margin: 0 0 0 -18px; height: var(--sh); }
-  .xh.v .xt, .xh.v.open .xt, .xh.v:focus-visible .xt { left: var(--x); top: var(--sy2); transform: translateX(-50%); text-align: center; }
-  .xh.v.up .xl { top: auto; bottom: calc(100% - var(--y)); }
-  .xh.v.up .xt, .xh.v.up.open .xt, .xh.v.up:focus-visible .xt { transform: translate(-50%, -100%); }
-}
-@media (max-width: 1100px) and (hover: hover) { .xh.v:hover .xt { transform: translateX(-50%); } .xh.v.up:hover .xt { transform: translate(-50%, -100%); } }
+@media (max-width: 760px) { .xt { padding: 12px 16px 10px; font-size: var(--fs-meta); } .fim .xt { padding: 8px 10px; } }
 @media (prefers-reduced-motion: reduce) { .xd::before { animation: none; } .xd, .xt { transition: none; } }
