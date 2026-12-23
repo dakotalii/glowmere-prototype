@@ -1,52 +1,51 @@
 /* ==========================================================================
    Product tags — one system for every photo on the homepage.
-   A fine, hollow ring breathes slowly on each piece. Pointing at the piece
-   steadies the ring and draws a hairline to its name and price, set straight
-   on the photo. Clicking the piece, ring or name opens the product.
+   Photos are clean at rest. When the pointer is on a photo, a soft white point
+   of light fades in on each piece and breathes slowly: no outline, no hard
+   edge. Pointing at the piece brings up its name and price, set straight on
+   the photo. Clicking the piece, light or name opens the product.
 
    <a|span class="xh h|v [up] [rw] [tw]">   the piece (hover area)
-     <i class="xd">   ring        rw: white ring (default ink)
-     <i class="xl">   hairline
+     <i class="xd">   light       rw: on a dark piece (others get a faint shade behind the light)
+     <i class="xl">   invisible path that keeps the tag open on the way to the name
      <span class="xt"> name, price  tw: white text (default ink)
-   h / v: on small screens the line runs sideways / down (up). Positions come
-   from the inline --x, --y … values, all relative to the photo.
+   h / v: on small screens the name sits beside / under (over) the light.
+   Positions come from the inline --x, --y … values, all relative to the photo.
    Touch behaviour: assets/js/product-tags.js
    ========================================================================== */
 
-.xh { --ring: var(--ink); --text: var(--ink); position: absolute; display: block; }
-.xh.rw { --ring: #fff; }
+.xh { --text: var(--ink); position: absolute; display: block; }
 .xh.tw { --text: #fff; }
 
-/* ring */
-.xd { position: absolute; left: var(--x); top: var(--y); width: 26px; height: 26px; margin: -13px 0 0 -13px; }
-.xd::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--ring); border-radius: 50%; animation: breathe 3.6s ease-in-out infinite; }
-.xh.rw .xd::before { box-shadow: 0 0 10px rgba(255, 255, 255, .45), inset 0 0 6px rgba(255, 255, 255, .25); }
-@keyframes breathe { 0%, 100% { opacity: .3; transform: scale(.86); } 50% { opacity: 1; transform: scale(1); } }
+/* light */
+.xd { position: absolute; left: var(--x); top: var(--y); width: 52px; height: 52px; margin: -26px 0 0 -26px; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+.xd::before, .xd::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.xd::before { background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, .96) 9%, rgba(255, 255, 255, .62) 20%, rgba(255, 255, 255, .34) 34%, rgba(255, 255, 255, .13) 52%, rgba(255, 255, 255, 0) 70%); z-index: 1; animation: breathe 4s ease-in-out infinite; }
+.xh:not(.rw) .xd::after { inset: -8px; background: radial-gradient(circle, rgba(84, 66, 50, .34) 0, rgba(84, 66, 50, .2) 32%, rgba(84, 66, 50, 0) 68%); }
+@keyframes breathe { 0%, 100% { opacity: .5; transform: scale(.78); } 50% { opacity: 1; transform: scale(1.06); } }
 
-/* hairline and text */
-.xl { position: absolute; z-index: 2; left: calc(var(--x) + 13px); top: var(--y); width: calc(var(--w) - 25px); height: 1px; background: var(--text); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.4, 0, .2, 1); pointer-events: none; }
-.xl::before { content: ""; position: absolute; inset: -16px -14px; }          /* keeps the tag open on the way to the name */
-.xt { position: absolute; z-index: 2; left: var(--x2); top: var(--y); transform: translateY(-50%); white-space: nowrap; color: var(--text); opacity: 0; transition: opacity .3s; pointer-events: none; }
+/* name and price */
+.xl { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: var(--w); height: 36px; margin-top: -18px; pointer-events: none; }
+.xt { position: absolute; z-index: 2; left: var(--x2); top: var(--y); transform: translate(-6px, -50%); white-space: nowrap; color: var(--text); opacity: 0; transition: opacity .4s ease, transform .7s cubic-bezier(.2, .6, .2, 1); pointer-events: none; }
 .xt b { display: block; font: 400 var(--fs-subtitle)/1.2 var(--serif); letter-spacing: var(--ls-title); }
-.xt em { display: block; margin-top: 3px; font: 400 var(--fs-meta)/1.3 var(--sans); letter-spacing: .04em; }
+.xt em { display: block; margin-top: 3px; font: 400 var(--fs-meta)/1.3 var(--sans); letter-spacing: .04em; opacity: .8; }
 
-.xh.open .xd::before, .xh:focus-visible .xd::before { animation: none; }
-.xh.open .xl, .xh:focus-visible .xl { transform: none; pointer-events: auto; }
-.xh.open .xt, .xh:focus-visible .xt { opacity: 1; transition: opacity .5s .28s; pointer-events: auto; }
+.xh.open .xd, .xh:focus-visible .xd { opacity: 1; }
+.xh.open .xl, .xh:focus-visible .xl { pointer-events: auto; }
+.xh.open .xt, .xh:focus-visible .xt { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
 @media (hover: hover) {
-  .xh:hover .xd::before { animation: none; }
-  .xh:hover .xl { transform: none; pointer-events: auto; }
-  .xh:hover .xt { opacity: 1; transition: opacity .5s .28s; pointer-events: auto; }
+  .xi.on:hover .xd, .fbig:hover .xd, .fim:hover .xd { opacity: 1; }
+  .xh:hover .xl { pointer-events: auto; }
+  .xh:hover .xt { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
 }
 
 @media (max-width: 1100px) {
-  .xh.h .xl { width: calc(var(--sw) - 23px); }
+  .xh.h .xl { width: var(--sw); }
   .xh.h .xt { left: var(--sx2); }
-  .xh.v .xl { left: var(--x); top: calc(var(--y) + 13px); width: 1px; height: calc(var(--sh) - 21px); transform: scaleY(0); transform-origin: 50% 0; }
-  .xh.v .xt { left: var(--x); top: var(--sy2); transform: translateX(-50%); text-align: center; }
-  .xh.v.up .xl { top: auto; bottom: calc(100% - var(--y) + 13px); transform-origin: 50% 100%; }
-  .xh.v.up .xt { transform: translate(-50%, -100%); }
-  .xh.v.open .xl, .xh.v:focus-visible .xl { transform: none; }
+  .xh.v .xl { left: var(--x); top: var(--y); width: 36px; margin: 0 0 0 -18px; height: var(--sh); }
+  .xh.v .xt, .xh.v.open .xt, .xh.v:focus-visible .xt { left: var(--x); top: var(--sy2); transform: translateX(-50%); text-align: center; }
+  .xh.v.up .xl { top: auto; bottom: calc(100% - var(--y)); }
+  .xh.v.up .xt, .xh.v.up.open .xt, .xh.v.up:focus-visible .xt { transform: translate(-50%, -100%); }
 }
-@media (max-width: 1100px) and (hover: hover) { .xh.v:hover .xl { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .xd::before { animation: none; } .xl, .xt { transition: none !important; } }
+@media (max-width: 1100px) and (hover: hover) { .xh.v:hover .xt { transform: translateX(-50%); } .xh.v.up:hover .xt { transform: translate(-50%, -100%); } }
+@media (prefers-reduced-motion: reduce) { .xd::before { animation: none; } .xd, .xt { transition: none; } }

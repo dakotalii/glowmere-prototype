@@ -56,5 +56,3 @@
 /* hover areas for the product tags (product-tags.css), laid over the photo by the script */
 .xm { position: absolute; display: block; pointer-events: none; }
 .xi.on .xh { pointer-events: auto; cursor: pointer; }
-.xi .xd { opacity: 0; transition: opacity .4s; }
-.xi.on .xd { opacity: 1; transition-delay: .35s; }
