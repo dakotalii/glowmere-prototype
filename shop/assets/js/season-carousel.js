@@ -12,7 +12,8 @@
  *     brings in the next photo. On the way back to the centre the cursor may
  *     cross a side photo without opening it.
  *   - touch or keyboard: a side photo moves to the centre first.
- *   - click or tap the centre photo: go to its product.
+ *   - on the centre photo, hovering a piece shows its tag; clicking the piece
+ *     or the tag opens that product. The rest of the photo opens its main piece.
  *   - swipe or two-finger horizontal scroll: one photo at a time.
  *   - autoplay: one photo every AUTOPLAY_MS while on screen, paused under the
  *     mouse.
@@ -30,6 +31,7 @@
 
   const tiles = Array.from(root.children);
   const imgs = tiles.map((t) => t.querySelector('img'));
+  const maps = tiles.map((t) => t.querySelector('.xm'));   // hover areas, in % of the photo
   const count = tiles.length;
   if (!count) return;
 
@@ -97,6 +99,20 @@
     return { W, openW, slots };
   }
 
+  /** Lay each tile's hover areas exactly over its photo (object-fit: cover crops it). */
+  function placeMaps(openW) {
+    const w = Math.ceil(openW) + SEAM_OVERLAP;
+    const h = root.clientHeight;
+    imgs.forEach((img, i) => {
+      if (!maps[i] || !img.naturalWidth) return;
+      const k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const [px, py] = (img.style.objectPosition || '50% 50%').split(' ').map((v) => parseFloat(v) / 100);
+      const pw = img.naturalWidth * k;
+      const ph = img.naturalHeight * k;
+      maps[i].style.cssText = `left:${(w - pw) * px}px;top:${(h - ph) * py}px;width:${pw}px;height:${ph}px`;
+    });
+  }
+
   /** Slot index under a viewport x-coordinate, or null if outside. */
   function slotAt(clientX) {
     const x = clientX - root.getBoundingClientRect().left;
@@ -107,6 +123,7 @@
   /** Recompute every tile's target from `active`. */
   function setTargets() {
     const { W, openW, slots } = geometry();
+    placeMaps(openW);
 
     tiles.forEach((tile, i) => {
       const st = state[i];
@@ -298,6 +315,11 @@
         clearTimeout(hoverTimer);
         if (performance.now() - hoverOpenedAt < MOVE_MS) location.href = tiles[active].href;
         else open(i);
+      } else {
+        const piece = e.target.closest('.xh');
+        if (!piece) return;                  // the link itself: the photo's main piece
+        e.preventDefault();
+        location.href = piece.dataset.href;
       }
     });
   });
@@ -368,6 +390,8 @@
       scheduleAutoplay();
     });
   }, { threshold: 0.3 }).observe(root);
+
+  imgs.forEach((img) => img.addEventListener('load', () => placeMaps(geometry().openW)));
 
   // first paint: place everything without animation
   setTargets();
