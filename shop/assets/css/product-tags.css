@@ -37,16 +37,19 @@
 /* laid out edge to edge: no drift, nothing cropped */
 .pt-look.sheet .pt-cam { transform: none !important; }
 .pt-look.sheet .framed img { object-fit: cover; }
-/* the picture and the list beside it start and end on the same lines, for one, two or three pieces */
-.pt-look { height: auto !important; align-self: start; }
+/* the picture and the item photos form one centred block and share the same top and bottom line;
+   names sit under the photos, as on every other card */
+.pt-look { height: auto !important; }
 @media (min-width: 761px) {
-  .pt-wrap { align-items: stretch !important; }
-  .pt-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: minmax(0, 1fr); gap: 20px !important; height: 0; min-height: 100%; }
-  .pt-grid .p { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; height: 100%; min-height: 0; }
-  .pt-grid .pi { height: 100%; aspect-ratio: 3/4; }
-  .pt-grid .pmeta { align-self: end; padding: 0 !important; }
-  .pt-grid.n1 .p { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; }
-  .pt-grid.n1 .pi { aspect-ratio: auto; width: 100%; }
-  .pt-grid.n1 .pmeta { padding-top: 14px !important; }
+  .partner { --ph: clamp(420px, min(100vh - 210px, 54vw), 680px); --cap: 92px; }
+  .pt-wrap { display: flex !important; justify-content: center; align-items: flex-start !important; gap: 24px !important; max-width: none !important; padding: 0 !important; }
+  .pt-look { flex: none; height: var(--ph) !important; }
+  .pt-grid { display: block !important; flex: none; padding: 0 !important; margin: 0 !important; width: auto !important; }
+  .pt-grid .p { display: block; width: min-content; }
+  .pt-grid .pi { height: var(--ph); aspect-ratio: 3/4; }
+  .pt-grid .pmeta { padding: 12px 0 0 !important; }
+  .pt-grid.n2 .pi { height: calc((var(--ph) - var(--cap)) / 2); }
+  .pt-grid.n2 .p:first-child { height: calc((var(--ph) + var(--cap)) / 2); overflow: hidden; }
 }
 @media (max-width: 760px) { .pt-look { aspect-ratio: 3/4; } }
+@media (max-width: 760px) { .pt-grid.n1 { grid-template-columns: minmax(0, 1fr); width: 64%; margin: 0 auto; } }
