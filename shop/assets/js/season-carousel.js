@@ -321,7 +321,7 @@
         else open(i);
       } else {
         const piece = e.target.closest('.xh, .xt');
-        if (!piece) return;                  // the link itself: the photo's main piece
+        if (!piece) { if (e.detail) e.preventDefault(); return; }   // the snow is not a link; the keyboard opens the main piece
         e.preventDefault();
         location.href = piece.dataset.href;
       }

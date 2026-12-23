@@ -1,41 +1,26 @@
 /* ==========================================================================
    Product captions — one system for every photo on the homepage.
-   Photos are clean at rest. When the pointer is on a photo, a hairline
-   white ring slowly glows into view on each piece and fades away again, and one quiet line at the foot of the photo
-   gives its name (left) and price (right), clear of the piece itself. Clicking the piece or
-   the line opens the product.
+   Nothing is drawn on the photo. When the pointer is on a product, one quiet line
+   at the photo's foot gives its name (left) and price (right). Clicking the piece
+   or the line opens the product.
 
-   .xh   a piece (hover area)      .pale  light-coloured piece: a faint shade around the ring
-   .xd   its ring of light
+   .xh   a piece (its outline is the hover and click area)
    .xt   its caption               .cur   the caption being shown
    Which caption shows, and touch screens: assets/js/product-tags.js
    ========================================================================== */
 
 .xh { position: absolute; display: block; }
-.xd { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
-.xd::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  border: .75px solid rgba(255, 255, 255, .8);
-  filter: blur(.45px);                    /* light, not a drawn line */
-  box-shadow: 0 0 8px rgba(255, 255, 255, .55), inset 0 0 6px rgba(255, 255, 255, .35);
-  animation: breathe 5s ease-in-out infinite;
-}
-.xh.pale .xd::before { box-shadow: 0 0 3px rgba(255, 255, 255, .9), 0 0 9px 2px rgba(84, 66, 50, .34), inset 0 0 6px rgba(84, 66, 50, .22); }
-/* fully gone, then slowly lit, then gone again */
-@keyframes breathe { 0%, 12%, 100% { opacity: 0; transform: scale(.9); } 56% { opacity: .9; transform: scale(1); } }
-
 .xt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 16px; padding: 20px 28px 24px; color: var(--ink); font: 400 var(--fs-body)/1.4 var(--sans); white-space: nowrap; opacity: 0; transition: opacity .6s ease; pointer-events: none; cursor: pointer; }
 .xt b, .xt em { font: inherit; }
+.xt b { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 .5px no-repeat; transition: background-size .45s cubic-bezier(.22, .61, .36, 1); }
+.xt:hover b { background-size: 100% .5px; }                                    /* the site's link hairline */
 .fbig .xh[href*="sophies"] ~ .xt { color: var(--paper); }                     /* on the dark coat */
 .fim .xt { justify-content: flex-start; gap: 12px; padding: 10px 14px 12px; font-size: var(--fs-meta); }
 
-.xi.on.live .xd, .fbig.live .xd, .fim.live .xd { opacity: 1; }
-.xi.on.live .xt.cur, .fbig.live .xt.cur, .fim.live .xt.cur { opacity: 1; pointer-events: auto; }
-@media (hover: hover) {
-  .xi.on:hover .xd, .fbig:hover .xd, .fim:hover .xd { opacity: 1; }
-  .xi.on:hover .xt.cur, .fbig:hover .xt.cur, .fim:hover .xt.cur { opacity: 1; pointer-events: auto; }
-}
+.xi.on.live .xt.cur, .fbig.live .xt.cur, .fim.live .xt.cur { opacity: 1; }
+.live .xt.cur b, .live .xt.cur em { pointer-events: auto; }
+.xi.on { cursor: default; } .xi.on .xh, .xt { cursor: pointer; }
 .fbig:focus-within .xt.cur, .fim:focus-within .xt.cur { opacity: 1; }
 
 @media (max-width: 760px) { .xt { padding: 12px 16px 10px; font-size: var(--fs-meta); } .fim .xt { padding: 8px 10px; } }
-@media (prefers-reduced-motion: reduce) { .xd::before { animation: none; opacity: .8; } .xd, .xt { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .xt, .xt b { transition: none; } }
