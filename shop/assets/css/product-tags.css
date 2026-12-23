@@ -10,14 +10,14 @@
    ========================================================================== */
 
 .xh { position: absolute; display: block; }
-.xt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 16px; padding: 20px 28px 24px; color: var(--ink); font: 400 var(--fs-body)/1.4 var(--sans); white-space: nowrap; opacity: 0; transition: opacity .6s ease; pointer-events: none; cursor: pointer; }
+.xt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 16px; padding: 20px 28px 24px; color: var(--ink); font: 400 var(--fs-body)/1.4 var(--sans); white-space: nowrap; opacity: 0; transition: opacity .12s linear; pointer-events: none; cursor: pointer; }
 .xt b, .xt em { font: inherit; }
 .xt b { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 .5px no-repeat; transition: background-size .45s cubic-bezier(.22, .61, .36, 1); }
 .xt:hover b { background-size: 100% .5px; }                                    /* the site's link hairline */
 .fbig .xh[href*="sophies"] ~ .xt { color: var(--paper); }                     /* on the dark coat */
 .fim .xt { justify-content: flex-start; gap: 12px; padding: 10px 14px 12px; font-size: var(--fs-meta); }
 
-.xi.on.live .xt.cur, .fbig.live .xt.cur, .fim.live .xt.cur { opacity: 1; }
+.xi.on.live .xt.cur, .fbig.live .xt.cur, .fim.live .xt.cur { opacity: 1; transition: opacity .35s ease; }      /* in softly, out at once */
 .live .xt.cur b, .live .xt.cur em { pointer-events: auto; }
 .xi.on { cursor: default; } .xi.on .xh, .xt { cursor: pointer; }
 .fbig:focus-within .xt.cur, .fim:focus-within .xt.cur { opacity: 1; }

@@ -1,11 +1,11 @@
 /* Product captions: the line shows only while the pointer is on a product, never on the snow or background.
-   It waits a moment while the pointer travels down to it, so the words can be clicked.
+   It goes at once when the pointer leaves, and stays only while the pointer is moving down to the words.
    Touch screens: the first tap on a product shows its caption, the second opens it. */
 (() => {
   const PHOTO = '.xi, .fbig, .fim';
   const SWITCH_MS = 160;     // a second piece only passed over does not take the caption over
-  const LEAVE_MS = 200;      // off the product
-  const TRAVEL_MS = 380;     // still moving down towards the words
+  const LEAVE_MS = 50;       // off the product: gone at once
+  const TRAVEL_MS = 120;     // unless the pointer is still moving down towards the words
   const touch = matchMedia('(hover: none)');
   let timer;
 
@@ -31,7 +31,7 @@
     let y = 0;
     photo.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
-      const down = e.clientY > y;
+      const down = e.clientY > y, up = e.clientY < y;
       const on = e.target.closest('.xh, .xt b, .xt em');
       y = e.clientY;
       if (on && on.matches('.xh')) {            // resting on a piece, also after the carousel has moved it here
@@ -40,6 +40,7 @@
       }
       if (on) clearTimeout(timer);
       else if (photo.matches('.live') && down) after(TRAVEL_MS, hide);
+      else if (up) { clearTimeout(timer); hide(); }
     });
     photo.addEventListener('pointerout', (e) => {
       if (e.pointerType !== 'mouse' || !photo.matches('.live')) return;
