@@ -37,6 +37,8 @@
   const GAP_BELOW_FRAME = 24;      // px between the framed photo and the caption / gift links
   const MIN_PAD = 32;              // px of space kept above and below the framed block
 
+  const DIM = 0.84;                // the house stays faintly visible behind the memories, never plain black
+
   const PAPER = [246, 243, 238];
   const INK = [14, 10, 8];
 
@@ -87,7 +89,7 @@
     // stage background darkens while the frame is open
     const dark = smooth(clamp(p / (FALL_END * 0.8))) * (1 - smooth(clamp((p - RISE_START) / (1 - RISE_START - 0.06))));
     stage.style.background = `rgb(${PAPER.map((c, i) => Math.round(mix(c, INK[i], dark))).join(',')})`;
-    scrim.style.opacity = smooth(clamp((p - (SHOTS_START - 0.09)) / 0.08)) * (1 - smooth(clamp((p - RISE_START) / 0.05)));
+    scrim.style.opacity = DIM * smooth(clamp((p - (SHOTS_START - 0.09)) / 0.08)) * (1 - smooth(clamp((p - RISE_START) / 0.05)));
 
     // memories: each photo cross-fades with the next and settles from 1.06 to 1.
     // Text never cross-fades: across each change the outgoing word and product
