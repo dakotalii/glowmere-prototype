@@ -4,10 +4,13 @@
    ========================================================================== */
 
 /* ---- screen 1: split hero ---- */
-.hero .hsplit { grid-template-columns: 1fr 1fr !important; }
-.hero .hsplit img { display: block !important; }
-.hero .hsplit img:nth-child(1) { object-position: 62% 30%; }
-.hero .hsplit img:nth-child(2) { object-position: 50% 42%; }
+/* one room: the two photos overlap, and his dark panelling fades in over her window, so there is no seam */
+.hero .hsplit { display: block !important; background: #14100e; }
+.hero .hsplit img { position: absolute; top: 0; width: 58% !important; height: 100%; display: block !important; }
+.hero .hsplit img:nth-child(1) { left: 0; object-position: 62% 30%; }
+.hero .hsplit img:nth-child(2) { right: 0; object-position: 50% 42%;
+  -webkit-mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, .12) 5%, rgba(0, 0, 0, .5) 14%, rgba(0, 0, 0, .88) 23%, #000 28%);
+  mask-image: linear-gradient(to right, transparent, rgba(0, 0, 0, .12) 5%, rgba(0, 0, 0, .5) 14%, rgba(0, 0, 0, .88) 23%, #000 28%); }
 .hero.split2:after { height: 60%; background: linear-gradient(transparent, rgba(14, 10, 8, .62)); }
 /* shade behind the header, so the logo reads over the bright window */
 .hero.split2 .hsplit::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(14, 10, 8, .72), rgba(14, 10, 8, .5) 70px, rgba(14, 10, 8, .12) 200px); pointer-events: none; }
@@ -48,8 +51,9 @@ html body .hero .hcopy h1 { margin: 12px 0 28px; line-height: 1.2; font-size: va
 .spot:hover span, .spot:focus-visible span { opacity: 1; }
 
 @media (max-width: 760px) {
-  .hero .hsplit img:nth-child(1) { object-position: 66% 30%; }
-  .hero .hsplit img:nth-child(2) { object-position: 49% 40%; }
+  .hero .hsplit img { width: 64% !important; }
+  .hero .hsplit img:nth-child(1) { object-position: 90% 30%; }
+  .hero .hsplit img:nth-child(2) { object-position: 34% 40%; }
   .fpair { grid-template-columns: 1fr; }
   .fpair.rev .fbig { order: -1; }
   .fside { padding: 32px 8px 0; }
