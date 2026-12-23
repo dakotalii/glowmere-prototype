@@ -16,6 +16,7 @@
 .xt:hover b { background-size: 100% .5px; }                                    /* the site's link hairline */
 .fbig .xh[href*="sophies"] ~ .xt { color: var(--paper); }                     /* on the dark coat */
 .fim .xt { justify-content: flex-start; gap: 12px; padding: 10px 14px 12px; font-size: var(--fs-meta); }
+.fim .xt[href*="portrait"] { justify-content: flex-end; padding-right: 15%; }                   /* she looks left and the knit fills the right: the words sit on the knit */
 
 .xi.on.live .xt.cur, .fbig.live .xt.cur, .fim.live .xt.cur { opacity: 1; transition: opacity .35s ease; }      /* in softly, out at once */
 .live .xt.cur b, .live .xt.cur em { pointer-events: auto; }
