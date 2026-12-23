@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Homepage, screens 1 and 4 — content from the live store, in this site's type,
+   colours and spacing.
+   ========================================================================== */
+
+/* ---- screen 1: split hero ---- */
+.hero .hsplit { grid-template-columns: 1fr 1fr !important; }
+.hero .hsplit img { display: block !important; }
+.hero .hsplit img:nth-child(1) { object-position: 62% 30%; }
+.hero .hsplit img:nth-child(2) { object-position: 50% 42%; }
+.hero.split2:after { height: 60%; background: linear-gradient(transparent, rgba(14, 10, 8, .62)); }
+/* shade behind the header, so the logo reads over the bright window */
+.hero.split2 .hsplit::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(14, 10, 8, .72), rgba(14, 10, 8, .5) 70px, rgba(14, 10, 8, .12) 200px); pointer-events: none; }
+.hero .hcopy { position: absolute; left: var(--g); right: var(--g); bottom: 56px; z-index: 2; text-align: center; color: var(--paper); }
+html body .hero .hcopy h1 { margin: 12px 0 28px; line-height: 1.2; font-size: var(--fs-display) !important; }
+.hero .hcopy .cta { position: static; }
+
+/* ---- screen 4: made to be felt ---- */
+.felt .head .k { margin-bottom: 14px; }
+.fpair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fbig { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; background: #E9E3DA; }
+.fside { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+.fim { position: relative; display: block; width: min(250px, 60%); aspect-ratio: 3/4; margin-bottom: 32px; }
+.fside h3 { margin-bottom: 12px; line-height: 1.3; }
+.fside p { max-width: 24em; font: 400 var(--fs-body)/1.65 var(--sans); color: var(--mute); margin-bottom: 14px; }
+.fside .more { margin-top: 14px; }
+
+.frail { position: relative; margin-top: 88px; }
+.ftrk { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 60px) / 3.5); gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-right: calc(-1 * var(--g)); }
+.ftrk::-webkit-scrollbar { display: none; }
+.ftrk .p { scroll-snap-align: start; }
+.ftrk .pi { aspect-ratio: 3/4; }
+.ftrk .ps { display: block; font: 400 var(--fs-meta)/1.6 var(--sans); color: var(--mute); }
+.ftrk .pp { margin-top: 6px; }
+.ftrk a.p .pcol { opacity: 1; }                       /* colours are always listed here, as on the store */
+.farw { position: absolute; top: -48px; width: 36px; height: 36px; border: 0; background: none; color: var(--ink); font: 400 22px/1 var(--sans); cursor: pointer; transition: opacity .25s; }
+.farw.l { right: 36px; }
+.farw.r { right: 0; }
+.farw:disabled { opacity: .25; cursor: default; }
+
+.fsub { margin-top: 96px; }
+
+.spot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; }
+.spot i { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .38), 0 0 8px rgba(43, 37, 33, .25); transition: box-shadow .3s; }
+.spot:hover i, .spot:focus-visible i { box-shadow: 0 0 0 8px rgba(255, 255, 255, .45), 0 0 8px rgba(43, 37, 33, .25); }
+.spot span { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); white-space: nowrap; padding: 9px 14px; background: var(--bg); color: var(--ink); font: 400 var(--fs-meta)/1.3 var(--sans); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.spot b { font-weight: 400; color: var(--mute); margin-left: 10px; }
+.spot:hover span, .spot:focus-visible span { opacity: 1; }
+
+@media (max-width: 760px) {
+  .hero .hsplit img:nth-child(1) { object-position: 66% 30%; }
+  .hero .hsplit img:nth-child(2) { object-position: 49% 40%; }
+  .fpair { grid-template-columns: 1fr; }
+  .fpair.rev .fbig { order: -1; }
+  .fside { padding: 32px 8px 0; }
+  .fim { width: 52%; margin-bottom: 24px; }
+  .ftrk { grid-auto-columns: 68%; gap: 12px; }
+  .fsub { margin-top: 72px; }
+}
